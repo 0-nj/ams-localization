@@ -1,0 +1,424 @@
+{
+  "_about": "Sports terms and sports idioms used in sports and everyday dialogue. Supports variants/when/unless/cross_genre.",
+  "out of left field": {
+    "means": "فجأة وبلا أي مقدمات",
+    "ar": [
+      "فجأة",
+      "بلا مقدمات"
+    ],
+    "forbidden": [
+      "الملعب الايسر"
+    ],
+    "cross_genre": true
+  },
+  "ballpark figure": {
+    "means": "رقم تقريبي / تقدير مبدئي",
+    "ar": [
+      "رقم تقريبي"
+    ],
+    "forbidden": [
+      "ملعب"
+    ],
+    "variants": [
+      "in the ballpark",
+      "ballpark estimate"
+    ],
+    "cross_genre": true
+  },
+  "threw me a curveball": {
+    "means": "فاجأني بأمر غير متوقع وصعب",
+    "ar": [
+      "فاجأني بأمر صعب",
+      "قلب الموازين"
+    ],
+    "forbidden": [
+      "منحنية"
+    ],
+    "variants": [
+      "curveball",
+      "throw a curveball",
+      "threw a curveball",
+      "threw us a curveball",
+      "curve ball"
+    ],
+    "cross_genre": true
+  },
+  "step up to the plate": {
+    "means": "يتحمّل المسؤولية ويتقدم للمواجهة",
+    "ar": [
+      "يتحمل المسؤولية",
+      "يتقدم للمهمة"
+    ],
+    "forbidden": [
+      "الطبق",
+      "الصحن",
+      "صحن"
+    ],
+    "variants": [
+      "stepped up to the plate",
+      "stepping up to the plate",
+      "steps up to the plate"
+    ],
+    "cross_genre": true
+  },
+  "touch base": {
+    "means": "نتواصل سريعاً للاطمئنان أو التنسيق",
+    "ar": [
+      "نتواصل",
+      "أطمئن عليك"
+    ],
+    "forbidden": [
+      "قاعدة"
+    ],
+    "variants": [
+      "touching base",
+      "touched base"
+    ],
+    "unless": [
+      "first base",
+      "second base",
+      "third base",
+      "home plate"
+    ],
+    "cross_genre": true
+  },
+  "struck out": {
+    "means": "فشل تماماً / أُقصي",
+    "ar": [
+      "فشل",
+      "أُقصي"
+    ],
+    "forbidden": [
+      "اضراب"
+    ],
+    "variants": [
+      "strike out",
+      "striking out",
+      "strikes out",
+      "strikeout"
+    ],
+    "cross_genre": true
+  },
+  "hail mary": {
+    "means": "محاولة أخيرة يائسة عالية المخاطرة",
+    "ar": [
+      "محاولة أخيرة يائسة"
+    ],
+    "forbidden": [
+      "مريم"
+    ],
+    "variants": [
+      "hail mary pass"
+    ],
+    "unless": [
+      "pray",
+      "prayer",
+      "church",
+      "rosary",
+      "priest",
+      "catholic",
+      "nun"
+    ],
+    "cross_genre": true
+  },
+  "throw in the towel": {
+    "means": "يستسلم ويعلن الهزيمة",
+    "ar": [
+      "يستسلم",
+      "يرفع الراية"
+    ],
+    "forbidden": [
+      "منشفة"
+    ],
+    "variants": [
+      "threw in the towel",
+      "throwing in the towel"
+    ],
+    "cross_genre": true
+  },
+  "on the ropes": {
+    "means": "في مأزق شديد وعلى وشك الانهيار",
+    "ar": [
+      "في مأزق",
+      "على وشك الانهيار"
+    ],
+    "forbidden": [
+      "حبال"
+    ],
+    "unless": [
+      "climb",
+      "climbing",
+      "bridge",
+      "rigging",
+      "ship",
+      "knot"
+    ],
+    "cross_genre": true
+  },
+  "pull punches": {
+    "means": "يتساهل ويخفف الضرب/النقد",
+    "ar": [
+      "يتساهل",
+      "يخفف وطأته"
+    ],
+    "forbidden": [
+      "يسحب"
+    ],
+    "variants": [
+      "pull any punches",
+      "pulled his punches",
+      "pulled any punches",
+      "pulling punches",
+      "pull your punches",
+      "don't pull punches"
+    ],
+    "cross_genre": true
+  },
+  "whole new ballgame": {
+    "means": "وضع مختلف تماماً وقواعد جديدة",
+    "ar": [
+      "وضع مختلف تماماً"
+    ],
+    "forbidden": [
+      "مباراة"
+    ],
+    "variants": [
+      "whole different ballgame"
+    ],
+    "cross_genre": true
+  },
+  "in the bag": {
+    "means": "مضمون ومحسوم تماماً",
+    "ar": [
+      "مضمون",
+      "محسوم"
+    ],
+    "forbidden": [
+      "حقيبة",
+      "كيس"
+    ],
+    "unless": [
+      "put it in the bag",
+      "what's in the bag",
+      "left in the bag",
+      "groceries",
+      "trash",
+      "body"
+    ]
+  },
+  "par for the course": {
+    "means": "أمر معتاد ومتوقع تماماً",
+    "ar": [
+      "أمر متوقع",
+      "هذا المعتاد"
+    ],
+    "forbidden": [
+      "معدل الملعب"
+    ],
+    "cross_genre": true
+  },
+  "knock it out of the park": {
+    "means": "ينجح نجاحاً باهراً فاق كل التوقعات",
+    "ar": [
+      "نجاح باهر",
+      "أبدع بامتياز"
+    ],
+    "forbidden": [
+      "الحديقة",
+      "المنتزه"
+    ],
+    "variants": [
+      "knocked it out of the park"
+    ],
+    "cross_genre": true
+  },
+  "dropped the ball": {
+    "means": "أخطأ خطأً فادحاً وأضاع الفرصة",
+    "ar": [
+      "أخفق إخفاقاً ذريعاً",
+      "أضاع الفرصة"
+    ],
+    "forbidden": [
+      "اسقط الكرة"
+    ],
+    "variants": [
+      "drop the ball"
+    ],
+    "unless": [
+      "basketball court",
+      "catch the ball",
+      "pick up the ball"
+    ],
+    "cross_genre": true
+  },
+  "call an audible": {
+    "means": "يغيّر الخطة ارتجالياً في اللحظة الأخيرة",
+    "ar": [
+      "يغيّر الخطة في اللحظة الأخيرة"
+    ],
+    "forbidden": [
+      "مسموع"
+    ],
+    "cross_genre": true
+  },
+  "home run": {
+    "means": "ضربة كاملة (في البيسبول) أو نجاح باهر مجازاً",
+    "ar": [
+      "ضربة كاملة",
+      "نجاح باهر"
+    ],
+    "variants": [
+      "hit a home run",
+      "hit one home run",
+      "homer"
+    ],
+    "cross_genre": true
+  },
+  "walk": {
+    "means": "في البيسبول: يتأهّل للقاعدة الأولى مجاناً (بعد 4 رميات خاطئة)، لا «يمشي/مشى»",
+    "ar": [
+      "قاعدة مجانية",
+      "تأهّل للقاعدة الأولى"
+    ],
+    "forbidden": [
+      "مشى",
+      "يمشي",
+      "سار",
+      "يسير"
+    ],
+    "variants": [
+      "walk once",
+      "drew a walk",
+      "intentional walk",
+      "walks"
+    ],
+    "when": [
+      "home run",
+      "homer",
+      "doubles",
+      "double",
+      "triple",
+      "inning",
+      "innings",
+      "pitch",
+      "pitcher",
+      "batter",
+      "base on balls",
+      "strikeout",
+      "struck out",
+      "outfield",
+      "dugout"
+    ],
+    "cross_genre": true
+  },
+  "doubles": {
+    "means": "في البيسبول: ضربة للقاعدة الثانية؛ وفي التنس: مباراة زوجي",
+    "ar": [
+      "ضربتان مزدوجتان",
+      "زوجي"
+    ],
+    "when": [
+      "home run",
+      "inning",
+      "tennis",
+      "ping pong",
+      "badminton",
+      "base",
+      "batting",
+      "walk",
+      "hit",
+      "match"
+    ]
+  },
+  "touchdown": {
+    "means": "هدف في كرة القدم الأمريكية",
+    "ar": [
+      "هدف",
+      "تاتش داون"
+    ]
+  },
+  "quarterback": {
+    "means": "صانع اللعب (الوسط المهاجم في كرة القدم الأمريكية)",
+    "ar": [
+      "صانع اللعب",
+      "لاعب الوسط"
+    ]
+  },
+  "fumble": {
+    "means": "يفلت الكرة / يتعثر ويخفق",
+    "ar": [
+      "أخفق",
+      "أفلت الكرة"
+    ]
+  },
+  "slam dunk": {
+    "means": "أمر مضمون 100% (مجازاً) أو تسديدة ساحقة في السلة",
+    "ar": [
+      "أمر مضمون",
+      "تسديدة ساحقة"
+    ],
+    "cross_genre": true
+  },
+  "buzzer beater": {
+    "means": "في الثانية الأخيرة قبل صافرة النهاية",
+    "ar": [
+      "في اللحظة الأخيرة"
+    ],
+    "cross_genre": true
+  },
+  "down for the count": {
+    "means": "سقط وخسر المواجهة / خارج المنافسة",
+    "ar": [
+      "خارج المنافسة",
+      "سقط مهزوماً"
+    ],
+    "cross_genre": true
+  },
+  "below the belt": {
+    "means": "تصرف دنيء وغير شريف (ضربة مخالفة)",
+    "ar": [
+      "ضربة تحت الحزام",
+      "تصرف غير شريف"
+    ],
+    "variants": [
+      "hit below the belt"
+    ],
+    "cross_genre": true
+  },
+  "saved by the bell": {
+    "means": "أنقذته الظروف في اللحظة الأخيرة",
+    "ar": [
+      "أنقذه الحظ في اللحظة الأخيرة"
+    ],
+    "cross_genre": true
+  },
+  "sudden death": {
+    "means": "في الرياضة: شوط كسر التعادل الحاسم (الهدف الذهبي)",
+    "ar": [
+      "الشوط الحاسم"
+    ],
+    "when": [
+      "overtime",
+      "match",
+      "game",
+      "goal",
+      "score",
+      "round",
+      "tournament",
+      "playoffs"
+    ]
+  },
+  "benchwarmer": {
+    "means": "لاعب احتياطي ملازم لدكة البدلاء",
+    "ar": [
+      "احتياطي",
+      "ملازم للدكة"
+    ]
+  },
+  "overtime": {
+    "means": "الوقت الإضافي (رياضة) أو ساعات عمل إضافية",
+    "ar": [
+      "الوقت الإضافي"
+    ]
+  }
+}

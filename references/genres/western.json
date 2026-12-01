@@ -1,0 +1,340 @@
+{
+  "_about": "Westerns, frontier and cowboy speech. Supports variants/when/unless/cross_genre.",
+  "draw!": {
+    "means": "استلّ مسدسك! (نداء مبارزة)",
+    "ar": [
+      "استلّ سلاحك!"
+    ],
+    "forbidden": [
+      "ارسم"
+    ],
+    "variants": [
+      "draw your gun",
+      "draw your weapon",
+      "quick draw"
+    ]
+  },
+  "slap leather": {
+    "means": "استلّ مسدسه من الجراب بسرعة",
+    "ar": [
+      "استلّ سلاحك"
+    ],
+    "forbidden": [
+      "جلد",
+      "صفع"
+    ],
+    "variants": [
+      "slapped leather"
+    ]
+  },
+  "hightail it": {
+    "means": "يفرّ هارباً بأقصى سرعة",
+    "ar": [
+      "يفرّ مسرعاً",
+      "يولّي الأدبار"
+    ],
+    "forbidden": [
+      "ذيل"
+    ],
+    "variants": [
+      "hightailed it",
+      "hightailing it"
+    ]
+  },
+  "bite the dust": {
+    "means": "يلقى حتفه / يسقط قتيلاً",
+    "ar": [
+      "يلقى حتفه",
+      "يسقط قتيلاً"
+    ],
+    "forbidden": [
+      "غبار"
+    ],
+    "variants": [
+      "bit the dust",
+      "bites the dust",
+      "biting the dust"
+    ],
+    "cross_genre": true
+  },
+  "bite the bullet": {
+    "means": "يتحمّل الألم ويواجه الأمر الصعب بشجاعة",
+    "ar": [
+      "يتحمل الألم",
+      "يواجه الأمر الصعب"
+    ],
+    "forbidden": [
+      "يعض الرصاصة",
+      "عض الرصاصة"
+    ],
+    "variants": [
+      "bit the bullet",
+      "biting the bullet"
+    ],
+    "cross_genre": true
+  },
+  "necktie party": {
+    "means": "حفلة إعدام شنقاً (عامية الغرب الأمريكي)",
+    "ar": [
+      "حبل المشنقة",
+      "إعدام شنقاً"
+    ],
+    "forbidden": [
+      "ربطة عنق",
+      "حفلة ربطة"
+    ]
+  },
+  "snake oil": {
+    "means": "دواء زائف / كلام خدّاع لا نفع فيه",
+    "ar": [
+      "دجل",
+      "وهم مخادع"
+    ],
+    "forbidden": [
+      "زيت ثعبان",
+      "زيت افعى"
+    ],
+    "variants": [
+      "snake oil salesman"
+    ],
+    "cross_genre": true
+  },
+  "riding shotgun": {
+    "means": "راكب في المقعد الأمامي بجانب السائق (أو الحارس المسلح للعربة)",
+    "ar": [
+      "في المقعد الأمامي",
+      "حارس العربة"
+    ],
+    "forbidden": [
+      "يركب البندقية",
+      "يمتطي البندقية"
+    ],
+    "variants": [
+      "ride shotgun"
+    ],
+    "cross_genre": true
+  },
+  "greenhorn": {
+    "means": "مبتدئ غرّ قليل الخبرة",
+    "ar": [
+      "مبتدئ",
+      "غرّ"
+    ],
+    "forbidden": [
+      "قرن"
+    ],
+    "variants": [
+      "greenhorns"
+    ]
+  },
+  "tenderfoot": {
+    "means": "مبتدئ / غريب وافد حديثاً",
+    "ar": [
+      "مبتدئ",
+      "غريب"
+    ],
+    "forbidden": [
+      "قدم ناعمة",
+      "قدم طرية",
+      "اقدام طرية",
+      "اقدام ناعمة"
+    ]
+  },
+  "yellow-bellied": {
+    "means": "جبان رعديد",
+    "ar": [
+      "جبان"
+    ],
+    "forbidden": [
+      "بطن"
+    ],
+    "variants": [
+      "yellow belly"
+    ]
+  },
+  "saddle up": {
+    "means": "أسرِجوا الخيول / لننطلق",
+    "ar": [
+      "أسرِجوا الخيول",
+      "لننطلق"
+    ],
+    "variants": [
+      "saddled up",
+      "saddling up"
+    ]
+  },
+  "circle the wagons": {
+    "means": "تكاتفوا للدفاع عن أنفسكم عند الخطر",
+    "ar": [
+      "تكاتفوا للدفاع",
+      "تأهبوا للدفاع"
+    ],
+    "variants": [
+      "circled the wagons"
+    ],
+    "cross_genre": true
+  },
+  "what in tarnation": {
+    "means": "ما هذا بحق الجحيم؟ / ما خطب هذا؟",
+    "ar": [
+      "ما هذا بحق الجحيم؟"
+    ],
+    "variants": [
+      "tarnation"
+    ]
+  },
+  "city slicker": {
+    "means": "ابن المدينة المتعالي الساذج في البادية",
+    "ar": [
+      "ابن المدينة الساذج",
+      "المتحذلق"
+    ]
+  },
+  "pardner": {
+    "means": "يا صاحبي / يا رفيق",
+    "ar": [
+      "يا صاحبي",
+      "يا رفيق"
+    ]
+  },
+  "howdy": {
+    "means": "مرحباً",
+    "ar": [
+      "مرحباً"
+    ]
+  },
+  "varmint": {
+    "means": "وغد حقير / حيوان مؤذٍ",
+    "ar": [
+      "حقير",
+      "وغد"
+    ],
+    "variants": [
+      "varmints"
+    ]
+  },
+  "critter": {
+    "means": "دابة / مخلوق",
+    "ar": [
+      "مخلوق",
+      "دابة"
+    ],
+    "variants": [
+      "critters"
+    ]
+  },
+  "yonder": {
+    "means": "هناك (في الجهة البعيدة)",
+    "ar": [
+      "هناك",
+      "في ذلك الجانب"
+    ]
+  },
+  "posse": {
+    "means": "فرقة مطاردة مسلحة",
+    "ar": [
+      "فرقة مطاردة"
+    ]
+  },
+  "outlaw": {
+    "means": "خارج عن القانون",
+    "ar": [
+      "خارج عن القانون"
+    ],
+    "variants": [
+      "outlaws"
+    ]
+  },
+  "bounty hunter": {
+    "means": "صائد الجوائز المطلوبين",
+    "ar": [
+      "صائد جوائز"
+    ]
+  },
+  "showdown": {
+    "means": "مواجهة حاسمة أخيرة",
+    "ar": [
+      "مواجهة حاسمة",
+      "نزال أخير"
+    ]
+  },
+  "Mexican standoff": {
+    "means": "مأزق مسلح متكافئ لا يتراجع فيه أحد",
+    "ar": [
+      "مواجهة مسلحة متكافئة"
+    ]
+  },
+  "reckon": {
+    "means": "أظن / أحسب (لهجة ريفية)",
+    "ar": [
+      "أظن",
+      "أحسب"
+    ]
+  },
+  "boot hill": {
+    "means": "مقبرة البلدة",
+    "ar": [
+      "مقبرة البلدة"
+    ]
+  },
+  "rustler": {
+    "means": "سارق مواشٍ",
+    "ar": [
+      "سارق مواشٍ"
+    ],
+    "variants": [
+      "cattle rustler"
+    ]
+  },
+  "claim jumper": {
+    "means": "مغتصب أراضي التنقيب عن الذهب",
+    "ar": [
+      "سارق أراضي التنقيب"
+    ]
+  },
+  "maverick": {
+    "means": "مستقل متمرّد لا يتبع القطيع",
+    "ar": [
+      "متمرد مستقل",
+      "جامح"
+    ]
+  },
+  "ornery": {
+    "means": "عنيد / شكس الطباع",
+    "ar": [
+      "عنيد",
+      "مشاكس"
+    ]
+  },
+  "stagecoach": {
+    "means": "عربة البريد والركاب",
+    "ar": [
+      "عربة السفر"
+    ]
+  },
+  "saloon": {
+    "means": "حانة البلدة",
+    "ar": [
+      "الحانة"
+    ]
+  },
+  "holster": {
+    "means": "جراب المسدس",
+    "ar": [
+      "جراب المسدس"
+    ]
+  },
+  "gallows": {
+    "means": "المشنقة / حبل الإعدام",
+    "ar": [
+      "المشنقة"
+    ]
+  },
+  "high noon": {
+    "means": "الظهيرة تماماً (موعد النزال)",
+    "ar": [
+      "منتصف النهار",
+      "الظهيرة تماماً"
+    ]
+  }
+}

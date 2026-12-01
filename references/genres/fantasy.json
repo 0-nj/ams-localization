@@ -1,0 +1,359 @@
+{
+  "_about": "Fantasy, medieval, historical and archaic speech. Supports variants/when/unless/cross_genre.",
+  "your grace": {
+    "means": "سموّك / جلالتك (لقب ملكي/دوقي)",
+    "ar": [
+      "سموّك",
+      "جلالتك"
+    ],
+    "forbidden": [
+      "نعمتك"
+    ],
+    "cross_genre": true
+  },
+  "godspeed": {
+    "means": "رافقتك السلامة / بالتوفيق في رحلتك",
+    "ar": [
+      "رافقتك السلامة",
+      "في أمان الله"
+    ],
+    "forbidden": [
+      "سرعة الله"
+    ],
+    "cross_genre": true
+  },
+  "goeth": {
+    "means": "يذهب / يرحل (عتيقة، على عكس cometh = يأتي)",
+    "ar": [
+      "يرحل",
+      "يمضي"
+    ],
+    "forbidden": [
+      "قادم",
+      "ياتي"
+    ],
+    "variants": [
+      "goeth for"
+    ],
+    "cross_genre": true
+  },
+  "cometh": {
+    "means": "يأتي / يقبل (عتيقة، مقابل goeth = يرحل)",
+    "ar": [
+      "يأتي",
+      "مقبل"
+    ],
+    "cross_genre": true
+  },
+  "my liege": {
+    "means": "مولاي",
+    "ar": [
+      "مولاي"
+    ],
+    "variants": [
+      "liege"
+    ]
+  },
+  "milady": {
+    "means": "سيدتي",
+    "ar": [
+      "سيدتي"
+    ],
+    "variants": [
+      "m'lady"
+    ]
+  },
+  "sire": {
+    "means": "مولاي / جلالتك",
+    "ar": [
+      "مولاي"
+    ]
+  },
+  "your highness": {
+    "means": "سموّك",
+    "ar": [
+      "سموّك"
+    ],
+    "variants": [
+      "his highness",
+      "her highness"
+    ]
+  },
+  "your majesty": {
+    "means": "جلالتك",
+    "ar": [
+      "جلالتك"
+    ]
+  },
+  "squire": {
+    "means": "مرافق الفارس / حامل درعه",
+    "ar": [
+      "مرافق الفارس"
+    ]
+  },
+  "the realm": {
+    "means": "المملكة / الديار",
+    "ar": [
+      "المملكة"
+    ]
+  },
+  "quest": {
+    "means": "مهمة نبيلة / رحلة بحث",
+    "ar": [
+      "مهمة",
+      "رحلة"
+    ],
+    "variants": [
+      "quests",
+      "on a quest"
+    ]
+  },
+  "fare thee well": {
+    "means": "وداعاً / رافقتك السلامة",
+    "ar": [
+      "وداعاً",
+      "في أمان الله"
+    ],
+    "cross_genre": true
+  },
+  "thee": {
+    "means": "ضمير مخاطَب عتيق: استعمل فصحى رصينة",
+    "ar": [
+      "أنتَ/أنتِ"
+    ]
+  },
+  "thou": {
+    "means": "ضمير مخاطَب عتيق: استعمل فصحى رصينة",
+    "ar": [
+      "أنتَ/أنتِ"
+    ]
+  },
+  "thy": {
+    "means": "ملكك (عتيقة): استعمل فصحى رصينة",
+    "ar": [
+      "ـكَ/ـكِ"
+    ],
+    "variants": [
+      "thine"
+    ]
+  },
+  "ye": {
+    "means": "أنتم (عتيقة في خطاب الجمع/النداء): «يا أيها» أو ضمير جمع",
+    "ar": [
+      "أنتم",
+      "يا"
+    ]
+  },
+  "forsooth": {
+    "means": "حقاً / لعمري (عتيقة)",
+    "ar": [
+      "حقاً",
+      "لعمري"
+    ]
+  },
+  "prithee": {
+    "means": "أرجوك / أستحلفك (عتيقة)",
+    "ar": [
+      "أرجوك",
+      "أستحلفك"
+    ]
+  },
+  "hark": {
+    "means": "أنصت! / اسمع!",
+    "ar": [
+      "أنصت",
+      "اسمع"
+    ]
+  },
+  "nay": {
+    "means": "كلا / بل",
+    "ar": [
+      "كلا"
+    ]
+  },
+  "aye": {
+    "means": "نعم / أجل (عتيقة أو بحرية)",
+    "ar": [
+      "أجل",
+      "نعم"
+    ]
+  },
+  "verily": {
+    "means": "حقاً / يقيناً (عتيقة)",
+    "ar": [
+      "حقاً",
+      "يقيناً"
+    ]
+  },
+  "alas": {
+    "means": "واأسفاه / يا للأسف",
+    "ar": [
+      "واأسفاه",
+      "للأسف"
+    ]
+  },
+  "tarry": {
+    "means": "يتمهّل / يمكث (عتيقة)",
+    "ar": [
+      "تتمهّل",
+      "تمكث"
+    ],
+    "variants": [
+      "tarrying"
+    ]
+  },
+  "beseech": {
+    "means": "أتوسل إليك / أناشدك",
+    "ar": [
+      "أتوسل إليك",
+      "أناشدك"
+    ],
+    "variants": [
+      "beseech thee",
+      "beseech you"
+    ]
+  },
+  "heed": {
+    "means": "يصغي إلى / يأبه لـ / يحذر",
+    "ar": [
+      "أصغِ",
+      "احذر"
+    ],
+    "variants": [
+      "heed my words",
+      "take heed"
+    ]
+  },
+  "hither": {
+    "means": "إلى هنا / تعالَ (عتيقة)",
+    "ar": [
+      "إلى هنا"
+    ],
+    "variants": [
+      "thither",
+      "hence",
+      "whence"
+    ]
+  },
+  "ere long": {
+    "means": "عما قريب / قبل أن يمضي وقت طويل (عتيقة)",
+    "ar": [
+      "عما قريب"
+    ]
+  },
+  "familiar": {
+    "means": "في الفانتازيا والسحر: تابع سحري / قرين حيواني للساحر (لا «مألوف»)",
+    "ar": [
+      "تابع سحري",
+      "قرين"
+    ],
+    "forbidden": [
+      "مالوف",
+      "معروف"
+    ],
+    "when": [
+      "witch",
+      "wizard",
+      "warlock",
+      "sorcerer",
+      "mage",
+      "demon",
+      "summon",
+      "spirit",
+      "his familiar",
+      "her familiar",
+      "my familiar"
+    ]
+  },
+  "cast a spell": {
+    "means": "يلقي تعويذة سحرية",
+    "ar": [
+      "يلقي تعويذة",
+      "ألقى تعويذة"
+    ],
+    "variants": [
+      "casts a spell",
+      "casting a spell",
+      "cast the spell"
+    ]
+  },
+  "swear fealty": {
+    "means": "يبايع / يؤدي قسم الولاء",
+    "ar": [
+      "يبايع",
+      "يقسم بالولاء"
+    ],
+    "variants": [
+      "fealty",
+      "oath of fealty"
+    ]
+  },
+  "usurper": {
+    "means": "مغتصب العرش",
+    "ar": [
+      "مغتصب العرش"
+    ]
+  },
+  "regent": {
+    "means": "الوصي على العرش",
+    "ar": [
+      "الوصي على العرش"
+    ]
+  },
+  "mead": {
+    "means": "شراب العسل المخمّر",
+    "ar": [
+      "شراب العسل"
+    ]
+  },
+  "wench": {
+    "means": "فتاة / خادمة (لفظ تحقير قديم)",
+    "ar": [
+      "يا فتاة",
+      "خادمة"
+    ]
+  },
+  "potion": {
+    "means": "جرعة سحرية / إكسير",
+    "ar": [
+      "إكسير",
+      "جرعة"
+    ],
+    "variants": [
+      "potions"
+    ]
+  },
+  "grimoire": {
+    "means": "كتاب تعاويذ سحرية",
+    "ar": [
+      "كتاب التعاويذ",
+      "مخطوط سحري"
+    ]
+  },
+  "steed": {
+    "means": "جواد أصيل / حصان الحرب",
+    "ar": [
+      "جواد"
+    ]
+  },
+  "scabbard": {
+    "means": "غمد السيف",
+    "ar": [
+      "غمد"
+    ],
+    "variants": [
+      "hilt",
+      "pommel"
+    ]
+  },
+  "tavern": {
+    "means": "حانة / نُزُل",
+    "ar": [
+      "الحانة",
+      "النزل"
+    ],
+    "variants": [
+      "innkeeper"
+    ]
+  }
+}

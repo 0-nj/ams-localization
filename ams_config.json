@@ -1,0 +1,52 @@
+{
+  "max_cpl": 40,
+  "max_lines": 2,
+  "target_cps": 17.0,
+  "max_cps": 19.0,
+  "scene_gap": 3.5,
+  "fold_gap": 0.1,
+  "match_tolerance": 0.4,
+  "allow_dialect": false,
+  "latin_allow": [
+    "OK",
+    "CEO",
+    "FBI",
+    "CIA",
+    "DNA",
+    "GPS",
+    "TV"
+  ],
+  "banned_phrases": [],
+  "dialect_phrases": [],
+  "sign_styles": [
+    "sign",
+    "signs",
+    "os",
+    "on top",
+    "ontop",
+    "on screen",
+    "onscreen",
+    "title",
+    "note",
+    "typeset",
+    "ts"
+  ],
+  "ass_dialogue_font": "Dubai",
+  "ass_sign_font": "Dubai Bold",
+  "ass_font_scale": 1.3,
+  "user_prefs_path": "~/.ams/user_preferences.json",
+  "sync_warn_median_shift": 30.0,
+  "sync_max_median_shift": 600.0,
+  "sync_max_shift_spread": 90.0,
+  "dialogue_dash_position": "end",
+  "tools": {
+    "ffmpeg": "",
+    "ffprobe": "",
+    "lapse": "",
+    "alass": "",
+    "ffsubsync": "",
+    "autosubsync": ""
+  },
+  "golden_dir": "",
+  "api_keys_file": "~/.ams/api_keys.json"
+}

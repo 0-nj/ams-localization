@@ -1,0 +1,552 @@
+{
+  "_about": "Dating, love, heartbreak and relationships. Supports variants/when/unless/cross_genre.",
+  "have a crush": {
+    "means": "معجب / مغرم بشخص سراً",
+    "ar": [
+      "معجب بـ",
+      "مغرم بـ"
+    ],
+    "forbidden": [
+      "سحق"
+    ],
+    "variants": [
+      "has a crush",
+      "had a crush",
+      "having a crush",
+      "crushing on"
+    ]
+  },
+  "broke up": {
+    "means": "انفصلا / أنهيا علاقتهما",
+    "ar": [
+      "انفصلنا",
+      "انفصلا"
+    ],
+    "forbidden": [
+      "كسرنا",
+      "انكسر"
+    ],
+    "variants": [
+      "break up",
+      "breaking up",
+      "broken up",
+      "breaks up"
+    ],
+    "cross_genre": true
+  },
+  "dumped me": {
+    "means": "هجرتني / تركني وتخلّى عني",
+    "ar": [
+      "هجرني",
+      "تركتني"
+    ],
+    "forbidden": [
+      "رمتني",
+      "رماني",
+      "رمته",
+      "رمتها",
+      "رمى بي",
+      "نفاية",
+      "مكب"
+    ],
+    "variants": [
+      "dump me",
+      "dumped her",
+      "dumped him",
+      "dumped you",
+      "dumping me",
+      "dumping her",
+      "dumping him"
+    ],
+    "cross_genre": true
+  },
+  "head over heels": {
+    "means": "مغرم حد الجنون",
+    "ar": [
+      "مغرم جداً",
+      "واقع في الحب"
+    ],
+    "forbidden": [
+      "كعب"
+    ],
+    "cross_genre": true
+  },
+  "butterflies in my stomach": {
+    "means": "خفقان وارتباك من فرط الحب والحماس",
+    "ar": [
+      "خفقان في قلبي",
+      "ارتباك من الحماس"
+    ],
+    "forbidden": [
+      "فراشات في بطني",
+      "فراشات في معدتي",
+      "فراشات"
+    ],
+    "variants": [
+      "butterflies in her stomach",
+      "butterflies in his stomach",
+      "gave me butterflies"
+    ],
+    "cross_genre": true
+  },
+  "cheating on": {
+    "means": "يخون شريكه عاطفياً",
+    "ar": [
+      "يخونني",
+      "تخونني",
+      "يخونها"
+    ],
+    "forbidden": [
+      "يغش",
+      "تغش",
+      "غش"
+    ],
+    "variants": [
+      "cheated on",
+      "cheating on me",
+      "cheated on me"
+    ],
+    "unless": [
+      "exam",
+      "test",
+      "quiz",
+      "homework",
+      "cards",
+      "poker",
+      "game",
+      "taxes"
+    ],
+    "cross_genre": true
+  },
+  "two-timing": {
+    "means": "يخون / يواعد شخصين في الخفاء",
+    "ar": [
+      "يخون",
+      "يلعب على الحبلين"
+    ],
+    "forbidden": [
+      "توقيت"
+    ]
+  },
+  "she's the one": {
+    "means": "هي فتاة أحلامي / النصيب المنشود",
+    "ar": [
+      "هي المنشودة",
+      "هي فتاة أحلامي"
+    ],
+    "forbidden": [
+      "الواحدة"
+    ],
+    "unless": [
+      "who",
+      "that",
+      "to blame"
+    ]
+  },
+  "he's the one": {
+    "means": "هو رجل أحلامي / الشريك المنشود",
+    "ar": [
+      "هو المنشود",
+      "فارس أحلامي"
+    ],
+    "forbidden": [
+      "الواحد"
+    ],
+    "unless": [
+      "who",
+      "that",
+      "to blame"
+    ]
+  },
+  "make out": {
+    "means": "يتبادلان القبل بحرارة (في سياق الرومانسية؛ أو «يفهم/يميّز»)",
+    "ar": [
+      "يتبادلان القبل"
+    ],
+    "forbidden": [
+      "يصنع"
+    ],
+    "variants": [
+      "making out",
+      "made out"
+    ],
+    "unless": [
+      "can't make out",
+      "couldn't make out",
+      "hard to make out",
+      "make out what",
+      "make out the",
+      "make out of",
+      "check",
+      "prescription",
+      "will"
+    ]
+  },
+  "hitting on": {
+    "means": "يغازل / يتودد إلى",
+    "ar": [
+      "يغازل",
+      "يتودد إلى"
+    ],
+    "forbidden": [
+      "يضرب"
+    ],
+    "unless": [
+      "cylinders",
+      "curb",
+      "brake",
+      "wall",
+      "floor",
+      "nail",
+      "head",
+      "target"
+    ]
+  },
+  "hit on me": {
+    "means": "غازلني / حاول التودد إليّ",
+    "ar": [
+      "غازلني"
+    ],
+    "forbidden": [
+      "ضربني",
+      "ضربها",
+      "ضربه"
+    ],
+    "variants": [
+      "hit on her",
+      "hit on him",
+      "hit on you",
+      "hitting on me",
+      "hitting on her"
+    ]
+  },
+  "pop the question": {
+    "means": "يطلب يدها للزواج",
+    "ar": [
+      "يطلب يدها",
+      "يتقدم لخطبتها"
+    ],
+    "forbidden": [
+      "يطرح السؤال",
+      "فرقع"
+    ],
+    "variants": [
+      "popped the question",
+      "popping the question"
+    ],
+    "cross_genre": true
+  },
+  "tie the knot": {
+    "means": "يتزوجان / يعقدان قرانهما",
+    "ar": [
+      "يتزوجان",
+      "يعقدان قرانهما"
+    ],
+    "forbidden": [
+      "عقدة"
+    ],
+    "variants": [
+      "tied the knot",
+      "tying the knot"
+    ],
+    "cross_genre": true
+  },
+  "on the rocks": {
+    "means": "علاقة متعثرة (أو مشروب بالثلج)، لا «على الصخور» في هذا السياق",
+    "ar": [
+      "علاقة متعثرة",
+      "بالثلج"
+    ],
+    "forbidden": [
+      "صخور"
+    ],
+    "when": [
+      "marriage",
+      "relationship",
+      "whiskey",
+      "whisky",
+      "scotch",
+      "bourbon",
+      "vodka",
+      "gin",
+      "rum",
+      "tequila",
+      "drink",
+      "cocktail",
+      "glass",
+      "ice"
+    ],
+    "unless": [
+      "beach",
+      "cliff",
+      "shore",
+      "ocean",
+      "sea",
+      "waves",
+      "tide",
+      "crashed"
+    ]
+  },
+  "swept off her feet": {
+    "means": "سحرها وأوقعها في غرامه",
+    "ar": [
+      "سحرها",
+      "أوقعها في حبه"
+    ],
+    "forbidden": [
+      "كنس",
+      "اكتسح"
+    ],
+    "variants": [
+      "swept off my feet",
+      "swept me off my feet",
+      "sweep me off my feet",
+      "swept off his feet"
+    ]
+  },
+  "play hard to get": {
+    "means": "يتمنّع / يتدلل ليزيد الشغف",
+    "ar": [
+      "يتمنّع",
+      "يتظاهر بعدم الاهتمام"
+    ],
+    "forbidden": [
+      "يلعب بصعوبة"
+    ],
+    "variants": [
+      "playing hard to get",
+      "played hard to get"
+    ]
+  },
+  "stringing me along": {
+    "means": "يماطلني ويعلّقني بأمل كاذب",
+    "ar": [
+      "يماطلني",
+      "يعلّقني بوهم"
+    ],
+    "forbidden": [
+      "خيط"
+    ],
+    "variants": [
+      "string me along",
+      "strung me along",
+      "stringing him along",
+      "stringing her along"
+    ]
+  },
+  "rebound": {
+    "means": "علاقة تعويضية عابرة بعد الانفصال",
+    "ar": [
+      "علاقة تعويضية",
+      "علاقة عابرة بعد الفراق"
+    ],
+    "forbidden": [
+      "ارتداد"
+    ],
+    "unless": [
+      "basketball",
+      "ball",
+      "court",
+      "economy",
+      "stock"
+    ]
+  },
+  "puppy love": {
+    "means": "حب مراهقة بريء",
+    "ar": [
+      "حب مراهقة"
+    ],
+    "forbidden": [
+      "جرو"
+    ]
+  },
+  "blind date": {
+    "means": "موعد تعارف مدبّر مع شخص غريب",
+    "ar": [
+      "موعد مدبّر"
+    ],
+    "forbidden": [
+      "اعمى",
+      "عمياء"
+    ],
+    "cross_genre": true
+  },
+  "third wheel": {
+    "means": "الشخص الزائد بين عاشقين",
+    "ar": [
+      "الشخص الزائد",
+      "الطرف الثالث"
+    ],
+    "forbidden": [
+      "عجلة"
+    ],
+    "cross_genre": true
+  },
+  "chemistry": {
+    "means": "انسجام وتجاذب عاطفي بين شخصين (لا «كيمياء» إلا في حصة/مختبر العلوم)",
+    "ar": [
+      "انسجام",
+      "تجاذب"
+    ],
+    "forbidden": [
+      "كيمياء"
+    ],
+    "when": [
+      "between us",
+      "between them",
+      "have chemistry",
+      "great chemistry",
+      "crazy chemistry",
+      "no chemistry",
+      "feel the chemistry"
+    ],
+    "unless": [
+      "class",
+      "lab",
+      "laboratory",
+      "teacher",
+      "professor",
+      "homework",
+      "test",
+      "exam",
+      "degree",
+      "major",
+      "formula",
+      "biology",
+      "physics"
+    ]
+  },
+  "one-night stand": {
+    "means": "علاقة عابرة لليلة واحدة",
+    "ar": [
+      "علاقة ليلة واحدة"
+    ],
+    "forbidden": [
+      "منصة",
+      "حامل"
+    ]
+  },
+  "want the ID": {
+    "means": "في سياق الغزل والعلاقة الحميمة: الرغبة الغريزية (Id عند فرويد)، لا بطاقة الهوية",
+    "ar": [
+      "الغريزة",
+      "الرغبة"
+    ],
+    "forbidden": [
+      "الهوية"
+    ],
+    "when": [
+      "be held",
+      "wanna be held",
+      "hold me",
+      "make love",
+      "sex"
+    ],
+    "cross_genre": true
+  },
+  "ask her out": {
+    "means": "يدعوها لمواعدة",
+    "ar": [
+      "يدعوها للخروج",
+      "يطلب مواعدتها"
+    ],
+    "variants": [
+      "ask him out",
+      "ask you out",
+      "ask me out",
+      "asked me out",
+      "asked her out",
+      "asked him out",
+      "asking her out"
+    ]
+  },
+  "leading me on": {
+    "means": "يوهمني بالحب دون نية جادة",
+    "ar": [
+      "يوهمني",
+      "يتلاعب بمشاعري"
+    ],
+    "variants": [
+      "lead me on",
+      "led me on",
+      "leading him on",
+      "leading her on"
+    ]
+  },
+  "catch feelings": {
+    "means": "تتولد لديه مشاعر حب رغماً عنه",
+    "ar": [
+      "يقع في الحب",
+      "تتولد لديه مشاعر"
+    ],
+    "variants": [
+      "caught feelings"
+    ]
+  },
+  "friend zone": {
+    "means": "خانة الصداقة (رفض الحب بالاكتفاء بالصداقة)",
+    "ar": [
+      "خانة الصداقة"
+    ],
+    "variants": [
+      "friendzone",
+      "friend-zoned"
+    ]
+  },
+  "settle down": {
+    "means": "يستقر ويتزوج",
+    "ar": [
+      "يستقر",
+      "يتزوج ويستقر"
+    ]
+  },
+  "my ex": {
+    "means": "حبيبي/حبيبتي السابقة أو طليقي/طليقتي",
+    "ar": [
+      "حبيبي السابق",
+      "حبيبتي السابقة"
+    ],
+    "variants": [
+      "your ex",
+      "his ex",
+      "her ex"
+    ],
+    "unless": [
+      "ex-cop",
+      "ex-con",
+      "ex-convict",
+      "ex-partner",
+      "ex-boss",
+      "ex-agent",
+      "ex-military"
+    ]
+  },
+  "soulmate": {
+    "means": "توأم الروح",
+    "ar": [
+      "توأم الروح"
+    ],
+    "variants": [
+      "soul mate"
+    ]
+  },
+  "mixed signals": {
+    "means": "إشارات عاطفية متناقضة",
+    "ar": [
+      "إشارات متناقضة"
+    ]
+  },
+  "match made in heaven": {
+    "means": "ثنائي مثالي خُلق أحدهما للآخر",
+    "ar": [
+      "ثنائي مثالي"
+    ]
+  },
+  "in-laws": {
+    "means": "أهل الزوج أو الزوجة (الأصهار)",
+    "ar": [
+      "أهل زوجي",
+      "الأصهار"
+    ]
+  }
+}

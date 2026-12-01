@@ -1,0 +1,883 @@
+{
+ "_about": "Street, hip-hop and AAVE slang (crime, hood, action and comedy films 1970+). Supports variants/when/unless/cross_genre.",
+ "shot a blank": {
+  "means": "خرجوا بلا نتيجة / لم يعثروا على شيء",
+  "ar": [
+   "لم يجدوا شيئاً",
+   "خرجوا خاليي الوفاض"
+  ],
+  "forbidden": [
+   "في الهواء",
+   "طلقة فارغة"
+  ],
+  "variants": [
+   "shoot a blank",
+   "shooting blanks",
+   "shoot blanks",
+   "shot blanks",
+   "firing blanks",
+   "fired a blank"
+  ],
+  "cross_genre": true
+ },
+ "get these nuts": {
+  "means": "شتيمة استفزازية بذيئة (لا «هؤلاء المجانين»)",
+  "ar": [
+   "خذوا هذه",
+   "تعالوا خذوها"
+  ],
+  "forbidden": [
+   "مجانين",
+   "مكسرات",
+   "جوز الهند",
+   "جوزة"
+  ],
+  "variants": [
+   "deez nuts"
+  ],
+  "cross_genre": true
+ },
+ "word up": {
+  "means": "صدقني / فعلاً / تماماً",
+  "ar": [
+   "صدقني",
+   "فعلاً"
+  ],
+  "forbidden": [
+   "كلمة"
+  ],
+  "unless": [
+   "the word",
+   "my word",
+   "your word",
+   "a word",
+   "his word",
+   "her word",
+   "last word",
+   "good word",
+   "bad word",
+   "keep your word",
+   "word of"
+  ]
+ },
+ "word is bond": {
+  "means": "عهد لا أخلفه / كلمتي شرف",
+  "ar": [
+   "عهدٌ عليّ",
+   "كلمتي عهد"
+  ],
+  "forbidden": [
+   "سند دين",
+   "سند مالي",
+   "الكلمة سند",
+   "كلمتي سند"
+  ],
+  "variants": [
+   "word is my bond",
+   "my word is bond"
+  ]
+ },
+ "my man": {
+  "means": "يا صاحبي / رفيقي (في النداء والثناء: that's my man = هذا صاحبي، لا «رجلي»)",
+  "ar": [
+   "يا صاحبي",
+   "يا صديقي"
+  ],
+  "forbidden": [
+   "رجلي"
+  ],
+  "variants": [
+   "that's my man",
+   "my main man"
+  ],
+  "unless": [
+   "my leg",
+   "in the leg",
+   "hurt my leg",
+   "broke my leg",
+   "you're my man"
+  ]
+ },
+ "dawg": {
+  "means": "يا صاحبي / يا أخي (نداء ود عامي، لا «كلب»)",
+  "ar": [
+   "يا صاحبي",
+   "يا أخي"
+  ],
+  "forbidden": [
+   "كلب"
+  ],
+  "variants": [
+   "my dawg",
+   "dawgs"
+  ]
+ },
+ "all right, dog": {
+  "means": "حسناً يا صاحبي (dog هنا نداء، لا كلب)",
+  "ar": [
+   "حسناً يا صاحبي"
+  ],
+  "forbidden": [
+   "كلب"
+  ],
+  "variants": [
+   "okay, dog",
+   "yo, dog",
+   "what's up, dog"
+  ]
+ },
+ "shawty": {
+  "means": "حبيبتي / يا جميلة (عامية الهيب هوب، لا «قصيرة»)",
+  "ar": [
+   "يا فتاة",
+   "حبيبتي"
+  ],
+  "forbidden": [
+   "قصيرة",
+   "القزمة"
+  ]
+ },
+ "shorty": {
+  "means": "في عامية الشارع: فتاة جميلة أو شاب صغير السن (حسب السياق)",
+  "ar": [
+   "يا فتاة",
+   "يا صغير"
+  ]
+ },
+ "homeboy": {
+  "means": "صديقي / ابن الحي",
+  "ar": [
+   "صديقي",
+   "ابن حيّنا"
+  ],
+  "forbidden": [
+   "ولد البيت",
+   "المنزل"
+  ],
+  "variants": [
+   "homeboys",
+   "homegirl"
+  ]
+ },
+ "homie": {
+  "means": "صديقي المقرّب / ابن الحي",
+  "ar": [
+   "صديقي",
+   "يا صاح"
+  ],
+  "forbidden": [
+   "منزلي",
+   "بيتي"
+  ],
+  "variants": [
+   "homies"
+  ]
+ },
+ "five-oh": {
+  "means": "الشرطة (تحذير عند قدوم الدوريات)",
+  "ar": [
+   "الشرطة"
+  ],
+  "forbidden": [
+   "خمسة"
+  ],
+  "variants": [
+   "five-o",
+   "5-0"
+  ]
+ },
+ "the jakes": {
+  "means": "الشرطة (عامية شوارع نيويورك)",
+  "ar": [
+   "الشرطة",
+   "رجال الشرطة"
+  ],
+  "variants": [
+   "two jakes",
+   "them jakes"
+  ]
+ },
+ "phat": {
+  "means": "رائع / مذهل / جذّاب",
+  "ar": [
+   "رائع",
+   "مذهل"
+  ],
+  "forbidden": [
+   "سمين",
+   "بدين"
+  ]
+ },
+ "chill out": {
+  "means": "اهدأ / استرخِ",
+  "ar": [
+   "اهدأ",
+   "استرخِ"
+  ],
+  "forbidden": [
+   "تبرد",
+   "بارد",
+   "برودة"
+  ],
+  "variants": [
+   "chilling out",
+   "chilled out",
+   "chillax"
+  ],
+  "unless": [
+   "freezer",
+   "fridge",
+   "weather",
+   "temperature",
+   "cold outside"
+  ]
+ },
+ "let's bounce": {
+  "means": "لنرحل / لنغادر المكان",
+  "ar": [
+   "لنرحل",
+   "لننصرف"
+  ],
+  "forbidden": [
+   "نقفز",
+   "نرتد",
+   "ارتداد",
+   "يقفز"
+  ],
+  "variants": [
+   "gotta bounce",
+   "time to bounce",
+   "about to bounce",
+   "let us bounce"
+  ]
+ },
+ "let's roll": {
+  "means": "لننطلق / هيا بنا",
+  "ar": [
+   "لننطلق",
+   "هيا بنا"
+  ],
+  "forbidden": [
+   "نتدحرج",
+   "يتدحرج",
+   "لفافة"
+  ],
+  "variants": [
+   "let us roll",
+   "time to roll",
+   "ready to roll"
+  ]
+ },
+ "strapped": {
+  "means": "مسلّح / يحمل سلاحاً",
+  "ar": [
+   "مسلّح"
+  ],
+  "forbidden": [
+   "مربوط"
+  ],
+  "unless": [
+   "seatbelt",
+   "seat belt",
+   "chair",
+   "gurney",
+   "strap in",
+   "strapped in",
+   "cash",
+   "time"
+  ]
+ },
+ "packing heat": {
+  "means": "يحمل سلاحاً نارياً",
+  "ar": [
+   "يحمل سلاحاً"
+  ],
+  "forbidden": [
+   "حرارة"
+  ]
+ },
+ "bust a cap": {
+  "means": "يطلق النار (عليه)",
+  "ar": [
+   "أطلق النار",
+   "أفجّر رأسك"
+  ],
+  "forbidden": [
+   "قبعة",
+   "غطاء"
+  ],
+  "variants": [
+   "busting a cap",
+   "busted a cap",
+   "pop a cap",
+   "popped a cap"
+  ]
+ },
+ "beef with": {
+  "means": "خلاف / عداوة مع",
+  "ar": [
+   "خلاف مع",
+   "مشكلة مع"
+  ],
+  "forbidden": [
+   "لحم"
+  ],
+  "variants": [
+   "got beef",
+   "have beef",
+   "no beef",
+   "bad beef"
+  ],
+  "unless": [
+   "steak",
+   "burger",
+   "taco",
+   "stew",
+   "roast",
+   "menu",
+   "rice",
+   "cheese",
+   "noodles",
+   "grill",
+   "dinner",
+   "lunch"
+  ]
+ },
+ "rat out": {
+  "means": "يشي بـ / يفضح شريكه للشرطة",
+  "ar": [
+   "يشي بـ",
+   "يبلّغ عن"
+  ],
+  "forbidden": [
+   "فأر",
+   "جرذ"
+  ],
+  "variants": [
+   "ratted out",
+   "ratting out",
+   "rats out",
+   "ratted me out",
+   "ratted him out",
+   "ratted us out",
+   "rat me out",
+   "rat him out",
+   "rat on"
+  ]
+ },
+ "on the down low": {
+  "means": "سرّاً / في الخفاء",
+  "ar": [
+   "سراً",
+   "في الخفاء"
+  ],
+  "forbidden": [
+   "منخفض"
+  ],
+  "variants": [
+   "on the dl",
+   "on the d.l."
+  ]
+ },
+ "you feel me": {
+  "means": "أتفهمني؟ / هل تستوعب قصدي؟",
+  "ar": [
+   "أتفهمني؟",
+   "فاهمني؟"
+  ],
+  "forbidden": [
+   "تشعر بي",
+   "تلمسني"
+  ],
+  "variants": [
+   "ya feel me",
+   "feel me?",
+   "you feeling me",
+   "you feelin' me",
+   "you feelin me"
+  ],
+  "cross_genre": true
+ },
+ "i feel you": {
+  "means": "أفهمك / معك حق",
+  "ar": [
+   "أفهمك",
+   "معك حق"
+  ],
+  "forbidden": [
+   "اشعر بك"
+  ],
+  "variants": [
+   "feel you",
+   "i feel ya",
+   "we feel you"
+  ]
+ },
+ "can you dig it": {
+  "means": "أتفهم؟ / أتعجبك الفكرة؟",
+  "ar": [
+   "أتفهم؟",
+   "مفهوم؟"
+  ],
+  "forbidden": [
+   "تحفر"
+  ],
+  "variants": [
+   "can ya dig it",
+   "you dig?",
+   "ya dig?"
+  ]
+ },
+ "i can dig it": {
+  "means": "فهمت / أوافقك الرأي",
+  "ar": [
+   "فهمت",
+   "يعجبني ذلك"
+  ],
+  "forbidden": [
+   "احفر"
+  ],
+  "variants": [
+   "we can dig it"
+  ],
+  "unless": [
+   "hole",
+   "grave",
+   "tunnel",
+   "shovel",
+   "dirt",
+   "garden"
+  ]
+ },
+ "you're tripping": {
+  "means": "أنت تهذي / تبالغ / فقدت صوابك",
+  "ar": [
+   "أنت تهذي",
+   "تبالغ"
+  ],
+  "forbidden": [
+   "تتعثر",
+   "رحلة"
+  ],
+  "variants": [
+   "you tripping",
+   "you're trippin",
+   "you're trippin'",
+   "you trippin",
+   "stop tripping",
+   "stop trippin'",
+   "he's tripping",
+   "she's tripping",
+   "they're tripping",
+   "trippin'"
+  ],
+  "unless": [
+   "wire",
+   "cord",
+   "step",
+   "stairs",
+   "shoe",
+   "lace",
+   "alarm"
+  ]
+ },
+ "cracker": {
+  "means": "لقب تحقيري للرجل الأبيض",
+  "ar": [
+   "أبيض",
+   "يا أبيض"
+  ],
+  "forbidden": [
+   "بسكويت",
+   "مقرمش"
+  ],
+  "unless": [
+   "cheese",
+   "soup",
+   "barrel",
+   "animal cracker",
+   "graham",
+   "biscuit",
+   "peanut butter",
+   "saltine"
+  ]
+ },
+ "props": {
+  "means": "تحية وتقدير واحترام",
+  "ar": [
+   "تحية",
+   "احترامي"
+  ],
+  "forbidden": [
+   "دعائم"
+  ],
+  "unless": [
+   "stage",
+   "theater",
+   "theatre",
+   "movie set",
+   "costume",
+   "studio",
+   "airplane",
+   "plane",
+   "propeller"
+  ]
+ },
+ "shot caller": {
+  "means": "الزعيم الآمر الناهي",
+  "ar": [
+   "الزعيم",
+   "صاحب القرار"
+  ],
+  "forbidden": [
+   "متصل"
+  ]
+ },
+ "the hood": {
+  "means": "الحيّ الشعبي",
+  "ar": [
+   "الحي",
+   "حيّنا"
+  ],
+  "forbidden": [
+   "قلنسوة",
+   "غطاء الرأس"
+  ],
+  "unless": [
+   "car",
+   "engine",
+   "pop the hood",
+   "under the hood",
+   "open the hood",
+   "jacket",
+   "coat",
+   "sweatshirt",
+   "hoodie",
+   "monk",
+   "cape",
+   "cloak",
+   "red riding"
+  ]
+ },
+ "crib": {
+  "means": "البيت / الشقة (في عامية الشارع؛ أو مهد الطفل في سياق الرضيع)",
+  "ar": [
+   "بيتي",
+   "المنزل"
+  ],
+  "forbidden": [
+   "مهد"
+  ],
+  "unless": [
+   "baby",
+   "infant",
+   "newborn",
+   "nursery",
+   "mattress",
+   "cradle",
+   "toddler"
+  ]
+ },
+ "keep it real": {
+  "means": "كن صادقاً على طبيعتك",
+  "ar": [
+   "كن على طبيعتك",
+   "كن صادقاً"
+  ],
+  "forbidden": [
+   "ابقه حقيقيا"
+  ],
+  "variants": [
+   "kept it real",
+   "keeping it real"
+  ]
+ },
+ "soul brother": {
+  "means": "يا أخي (نداء أخوّة وتآزر)",
+  "ar": [
+   "يا أخي"
+  ],
+  "forbidden": [
+   "اخ الروح",
+   "اخو الروح",
+   "شقيق الروح"
+  ],
+  "variants": [
+   "soul sister"
+  ]
+ },
+ "roll, soul": {
+  "means": "soul هنا نداء بمعنى «يا أخي»، لا اسم «سول»",
+  "ar": [
+   "لننطلق يا أخي"
+  ],
+  "forbidden": [
+   "سول"
+  ],
+  "variants": [
+   "come on, soul",
+   "hey, soul",
+   "right, soul"
+  ]
+ },
+ "dead presidents": {
+  "means": "أوراق الدولار / الأموال (تُكنى بصور الرؤساء عليها)",
+  "ar": [
+   "الأموال",
+   "النقود",
+   "الدولارات"
+  ],
+  "forbidden": [
+   "رؤساء اموات",
+   "رؤساء موتى",
+   "اموات"
+  ]
+ },
+ "dead broke": {
+  "means": "مفلس تماماً لا يملك قرشاً",
+  "ar": [
+   "مفلس تماماً"
+  ],
+  "forbidden": [
+   "ميت",
+   "مكسور"
+  ],
+  "variants": [
+   "flat broke",
+   "stone broke"
+  ],
+  "cross_genre": true
+ },
+ "talk trash": {
+  "means": "يتبجح / يستفز بالكلام الفارغ",
+  "ar": [
+   "يتبجح",
+   "يستفز بالكلام"
+  ],
+  "forbidden": [
+   "قمامة",
+   "نفايات",
+   "زبالة"
+  ],
+  "variants": [
+   "talking trash",
+   "talked trash",
+   "trash talk",
+   "trash talking",
+   "trash-talking"
+  ],
+  "cross_genre": true
+ },
+ "no sweat": {
+  "means": "لا عليك / بكل سهولة",
+  "ar": [
+   "لا عليك",
+   "بكل سهولة",
+   "ولا يهمك"
+  ],
+  "forbidden": [
+   "عرق",
+   "تعرق"
+  ],
+  "cross_genre": true
+ },
+ "pissed off": {
+  "means": "غاضب بشدة / مستاء",
+  "ar": [
+   "غاضب جداً",
+   "مستاء"
+  ],
+  "forbidden": [
+   "تبول",
+   "بول"
+  ],
+  "variants": [
+   "piss off",
+   "pisses me off",
+   "pissing me off"
+  ],
+  "cross_genre": true
+ },
+ "clock out": {
+  "means": "ينهي نوبة عمله / يسجل انصرافه",
+  "ar": [
+   "ننهي نوبتنا",
+   "ينهي دوامه"
+  ],
+  "variants": [
+   "clocked out",
+   "clocking out",
+   "clock in",
+   "clocked in"
+  ],
+  "cross_genre": true
+ },
+ "sweet tooth": {
+  "means": "يحب الحلويات بشراهة",
+  "ar": [
+   "يحب الحلويات"
+  ],
+  "forbidden": [
+   "سن حلو",
+   "اسنان حلوة"
+  ],
+  "cross_genre": true
+ },
+ "in a pinch": {
+  "means": "في مأزق حرج / وقت الضيق",
+  "ar": [
+   "في مأزق",
+   "وقت الضيق"
+  ],
+  "forbidden": [
+   "قرصة"
+  ],
+  "cross_genre": true
+ },
+ "watch your mouth": {
+  "means": "الزم حدودك في الكلام / انتبه لألفاظك",
+  "ar": [
+   "انتبه لكلامك",
+   "الزم أدبك"
+  ],
+  "forbidden": [
+   "شاهد فمك",
+   "راقب فمك"
+  ],
+  "variants": [
+   "watch his mouth",
+   "watch her mouth"
+  ]
+ },
+ "we're tight": {
+  "means": "علاقتنا قوية جداً / نحن مقرّبان",
+  "ar": [
+   "مقرّبان جداً",
+   "علاقتنا قوية"
+  ],
+  "variants": [
+   "we tight",
+   "real tight"
+  ]
+ },
+ "punk-ass": {
+  "means": "جبان حقير",
+  "ar": [
+   "جبان",
+   "حقير"
+  ],
+  "variants": [
+   "punk ass",
+   "bitch-ass",
+   "bitch ass"
+  ]
+ },
+ "cornbread": {
+  "means": "لقب ساخر لشخص أسود في بعض السياقات",
+  "ar": [
+   "كورن بريد (لقب)"
+  ]
+ },
+ "brah": {
+  "means": "يا أخي / يا صاح",
+  "ar": [
+   "يا أخي",
+   "يا صاح"
+  ]
+ },
+ "OG": {
+  "means": "المخضرم / الأصيل في الشارع",
+  "ar": [
+   "المخضرم"
+  ]
+ },
+ "snitch": {
+  "means": "واشٍ / مخبر",
+  "ar": [
+   "واشٍ",
+   "مخبر"
+  ],
+  "variants": [
+   "snitching",
+   "snitched",
+   "snitches"
+  ]
+ },
+ "playa": {
+  "means": "زير نساء / متلاعب في الشارع",
+  "ar": [
+   "زير نساء",
+   "ماكر"
+  ]
+ },
+ "frontin'": {
+  "means": "يتظاهر بالشجاعة أو الثراء كذباً",
+  "ar": [
+   "يتظاهر",
+   "يتباهى"
+  ],
+  "variants": [
+   "frontin",
+   "fronting"
+  ],
+  "unless": [
+   "in front"
+  ]
+ },
+ "holla": {
+  "means": "نادِني / تواصل معي",
+  "ar": [
+   "تواصل معي",
+   "نادِني"
+  ],
+  "variants": [
+   "holla at",
+   "holler at"
+  ]
+ },
+ "step off": {
+  "means": "تراجع / ابتعد عني",
+  "ar": [
+   "تراجع",
+   "ابتعد"
+  ],
+  "variants": [
+   "stepped off"
+  ]
+ },
+ "dope": {
+  "means": "رائع وممتاز (صفة) أو مخدرات (اسم): حسب السياق",
+  "ar": [
+   "رائع",
+   "مخدرات"
+  ]
+ },
+ "watch your backs, ladies": {
+  "means": "سخرية من رجال (رجال الشرطة مثلاً) بمناداتهم «سيدات»: الخطاب لرجال، فلا يُترجم بالمؤنث",
+  "ar": [
+   "انتبهوا يا رفاق",
+   "احذروا يا حلوين"
+  ],
+  "forbidden": [
+   "انتبهن",
+   "احذرن"
+  ],
+  "variants": [
+   "ladies"
+  ],
+  "when": [
+   "guys",
+   "cops",
+   "boys",
+   "man",
+   "fellas",
+   "watch"
+  ],
+  "unless": [
+   "ladies and gentlemen",
+   "ladies room",
+   "ladies' room",
+   "ladies first"
+  ]
+ }
+}

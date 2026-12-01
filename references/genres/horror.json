@@ -1,0 +1,333 @@
+{
+  "_about": "Horror, occult and supernatural vocabulary. Supports variants/when/unless/cross_genre.",
+  "possessed": {
+    "means": "ممسوس (بالجن أو الشيطان)؛ وتأتي بمعنى «يمتلك» في غير الرعب",
+    "ar": [
+      "ممسوس",
+      "تلبّسه شيطان"
+    ],
+    "forbidden": [
+      "مملوك"
+    ],
+    "variants": [
+      "is possessed",
+      "was possessed",
+      "demonic possession"
+    ],
+    "unless": [
+      "qualities",
+      "skills",
+      "wealth",
+      "talent",
+      "powers",
+      "beauty",
+      "charm"
+    ]
+  },
+  "gives me the creeps": {
+    "means": "يثير قشعريرتي / يرعبني",
+    "ar": [
+      "يثير قشعريرتي",
+      "يقشعر بدني"
+    ],
+    "forbidden": [
+      "زواحف"
+    ],
+    "variants": [
+      "gave me the creeps",
+      "giving me the creeps",
+      "get the creeps",
+      "the creeps"
+    ],
+    "cross_genre": true
+  },
+  "makes my skin crawl": {
+    "means": "يقشعرّ بدني / يثير اشمئزازي ورعبي",
+    "ar": [
+      "يقشعر بدني",
+      "يثير اشمئزازي"
+    ],
+    "forbidden": [
+      "يزحف جلدي",
+      "بشرتي تزحف",
+      "جلدي يزحف"
+    ],
+    "variants": [
+      "make my skin crawl",
+      "made my skin crawl",
+      "skin crawl"
+    ],
+    "cross_genre": true
+  },
+  "freak out": {
+    "means": "يفزع / ينهار أعصابه / يرتعب",
+    "ar": [
+      "يفزع",
+      "ينفعل بجنون",
+      "يرتعب"
+    ],
+    "forbidden": [
+      "غريب الاطوار",
+      "غريبي الاطوار"
+    ],
+    "variants": [
+      "freaked out",
+      "freaking out",
+      "freaks out"
+    ],
+    "cross_genre": true
+  },
+  "haunted": {
+    "means": "مسكون بالأشباح والأرواح",
+    "ar": [
+      "مسكون"
+    ],
+    "forbidden": [
+      "مطارد"
+    ],
+    "variants": [
+      "haunted house"
+    ],
+    "unless": [
+      "by memories",
+      "by guilt",
+      "by the past",
+      "by regrets",
+      "by his past",
+      "by her past"
+    ],
+    "cross_genre": true
+  },
+  "boogeyman": {
+    "means": "البُعبُع / شبح مخيف للأطفال",
+    "ar": [
+      "البعبع"
+    ],
+    "forbidden": [
+      "بوغي"
+    ],
+    "variants": [
+      "bogeyman"
+    ],
+    "cross_genre": true
+  },
+  "dead meat": {
+    "means": "في عداد الموتى / هالك لا محالة",
+    "ar": [
+      "في عداد الموتى",
+      "انتهى أمرك"
+    ],
+    "forbidden": [
+      "لحم"
+    ],
+    "unless": [
+      "rotten",
+      "spoiled",
+      "butcher",
+      "cow",
+      "deer",
+      "carcass"
+    ],
+    "cross_genre": true
+  },
+  "graveyard shift": {
+    "means": "نوبة العمل الليلية المتأخرة",
+    "ar": [
+      "نوبة الليل",
+      "المناوبة الليلية"
+    ],
+    "forbidden": [
+      "مقبرة"
+    ],
+    "cross_genre": true
+  },
+  "bloodcurdling": {
+    "means": "يجمّد الدماء في العروق / مفزع للغاية",
+    "ar": [
+      "مرعب",
+      "يجمّد الدماء"
+    ],
+    "forbidden": [
+      "تخثر الدم",
+      "متخثر"
+    ],
+    "variants": [
+      "blood-curdling"
+    ]
+  },
+  "skeletons in the closet": {
+    "means": "أسرار ماضية مُخجلة مخفية",
+    "ar": [
+      "أسرار مخفية",
+      "فضائح الماضي"
+    ],
+    "forbidden": [
+      "دولاب",
+      "خزانة"
+    ],
+    "variants": [
+      "skeleton in the closet"
+    ],
+    "cross_genre": true
+  },
+  "resting place": {
+    "means": "مثواه الأخير (القبر)",
+    "ar": [
+      "مثواه الأخير"
+    ],
+    "forbidden": [
+      "مكان راحة",
+      "مكان للراحة"
+    ],
+    "variants": [
+      "final resting place"
+    ]
+  },
+  "medium": {
+    "means": "في أفلام الرعب والأشباح: وسيط روحاني يتواصل مع الموتى (لا «متوسط»)",
+    "ar": [
+      "وسيط روحاني",
+      "وسيطة روحانية"
+    ],
+    "forbidden": [
+      "متوسط"
+    ],
+    "when": [
+      "spirit",
+      "spirits",
+      "ghost",
+      "ghosts",
+      "seance",
+      "séance",
+      "psychic",
+      "ouija",
+      "dead",
+      "communicate",
+      "entity"
+    ]
+  },
+  "exorcism": {
+    "means": "طقس طرد الأرواح الشريرة",
+    "ar": [
+      "طرد الأرواح الشريرة"
+    ],
+    "variants": [
+      "exorcist",
+      "exorcise"
+    ]
+  },
+  "seance": {
+    "means": "جلسة تحضير الأرواح",
+    "ar": [
+      "جلسة تحضير أرواح"
+    ],
+    "variants": [
+      "séance"
+    ]
+  },
+  "ouija": {
+    "means": "لوح ويجا (لاستحضار الأرواح)",
+    "ar": [
+      "لوح ويجا"
+    ],
+    "variants": [
+      "ouija board"
+    ]
+  },
+  "poltergeist": {
+    "means": "شبح صاخب يحرّك الأشياء",
+    "ar": [
+      "روح صاخبة",
+      "شبح"
+    ]
+  },
+  "the undead": {
+    "means": "الموتى الأحياء",
+    "ar": [
+      "الموتى الأحياء"
+    ],
+    "variants": [
+      "undead"
+    ]
+  },
+  "trick or treat": {
+    "means": "حلوى أم خدعة! (عيد الهالوين)",
+    "ar": [
+      "حلوى أم خدعة!"
+    ]
+  },
+  "spooky": {
+    "means": "مخيف / مرعب / مريب",
+    "ar": [
+      "مخيف",
+      "مريب"
+    ]
+  },
+  "apparition": {
+    "means": "طيف / شبح ظاهر",
+    "ar": [
+      "طيف",
+      "شبح"
+    ]
+  },
+  "banshee": {
+    "means": "شبح أنثوي صرختُه نذير موت",
+    "ar": [
+      "طيف نذير شؤم",
+      "بانشي"
+    ]
+  },
+  "wraith": {
+    "means": "طيف / شبح مظلم",
+    "ar": [
+      "طيف",
+      "شبح"
+    ]
+  },
+  "coven": {
+    "means": "محفل ساحرات / طائفة سحر",
+    "ar": [
+      "محفل الساحرات",
+      "طائفة"
+    ]
+  },
+  "pentagram": {
+    "means": "نجمة خماسية (رمز طقسي)",
+    "ar": [
+      "نجمة خماسية"
+    ]
+  },
+  "occult": {
+    "means": "علوم خفية / سحر أسود وطقوس شيطانية",
+    "ar": [
+      "طقوس خفية",
+      "سحر أسود"
+    ]
+  },
+  "cursed": {
+    "means": "ملعون / مسكون بلعنة",
+    "ar": [
+      "ملعون"
+    ]
+  },
+  "sleep paralysis": {
+    "means": "شلل النوم (الجاثوم)",
+    "ar": [
+      "شلل النوم",
+      "الجاثوم"
+    ]
+  },
+  "body count": {
+    "means": "عدد القتلى / الضحايا",
+    "ar": [
+      "عدد الضحايا",
+      "حصيلة القتلى"
+    ]
+  },
+  "jump scare": {
+    "means": "فزعة مفاجئة",
+    "ar": [
+      "فزعة مفاجئة"
+    ]
+  }
+}

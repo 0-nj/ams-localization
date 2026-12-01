@@ -1,0 +1,426 @@
+{
+ "_about": "General terms and idioms for every work: fighting, weapons, police and radio talk, computers, and English idioms that must not be translated word for word. arabic_post_qa.py reads this file on every run. A rule fires only when the English line has the term AND the Arabic line has a forbidden word. 'ar' lists the right renderings shown in the flag. Add terms the same way; terms specific to one work go in that work's glossary.json.",
+ "jab": {
+  "ar": [
+   "لكمة مستقيمة",
+   "لكمة سريعة"
+  ],
+  "forbidden": [
+   "خطافية",
+   "خطافي",
+   "صاعدة"
+  ]
+ },
+ "jabs": {
+  "ar": [
+   "لكمات مستقيمة",
+   "لكمات سريعة"
+  ],
+  "forbidden": [
+   "خطافية",
+   "صاعدة"
+  ]
+ },
+ "uppercut": {
+  "ar": [
+   "لكمة صاعدة"
+  ],
+  "forbidden": [
+   "خطافية",
+   "مستقيمة"
+  ]
+ },
+ "hook": {
+  "ar": [
+   "لكمة خطافية",
+   "خطاف"
+  ],
+  "forbidden": [
+   "مستقيمة",
+   "صاعدة"
+  ]
+ },
+ "kick": {
+  "ar": [
+   "ركلة",
+   "اركل"
+  ],
+  "forbidden": [
+   "لكمة",
+   "الكم"
+  ]
+ },
+ "punch": {
+  "ar": [
+   "لكمة",
+   "الكم"
+  ],
+  "forbidden": [
+   "ركلة",
+   "اركل"
+  ]
+ },
+ "dagger": {
+  "ar": [
+   "خنجر"
+  ],
+  "forbidden": [
+   "سيف"
+  ]
+ },
+ "rifle": {
+  "ar": [
+   "بندقية"
+  ],
+  "forbidden": [
+   "مسدس"
+  ]
+ },
+ "pistol": {
+  "ar": [
+   "مسدس"
+  ],
+  "forbidden": [
+   "بندقية"
+  ]
+ },
+ "handgun": {
+  "ar": [
+   "مسدس"
+  ],
+  "forbidden": [
+   "بندقية"
+  ]
+ },
+ "shotgun": {
+  "ar": [
+   "بندقية صيد",
+   "بندقية خرطوش"
+  ],
+  "forbidden": [
+   "مسدس"
+  ]
+ },
+ "copy that": {
+  "ar": [
+   "علم",
+   "مفهوم",
+   "تلقيت"
+  ],
+  "forbidden": [
+   "انسخ",
+   "نسخ"
+  ]
+ },
+ "freeze!": {
+  "ar": [
+   "لا تتحرك",
+   "قف مكانك",
+   "اثبت"
+  ],
+  "forbidden": [
+   "تجمد",
+   "اتجمد",
+   "تجمدوا"
+  ]
+ },
+ "backup": {
+  "ar": [
+   "دعم",
+   "مؤازرة",
+   "تعزيزات"
+  ],
+  "forbidden": [
+   "نسخة احتياطية",
+   "نسخ احتياطي"
+  ]
+ },
+ "stand down": {
+  "ar": [
+   "تراجعوا",
+   "انسحبوا",
+   "توقفوا"
+  ],
+  "forbidden": [
+   "قفوا",
+   "انزلوا"
+  ]
+ },
+ "cover me": {
+  "ar": [
+   "احمني",
+   "غط ظهري"
+  ],
+  "forbidden": [
+   "غطني",
+   "غطيني"
+  ]
+ },
+ "warrant": {
+  "ar": [
+   "مذكرة"
+  ],
+  "forbidden": [
+   "ضمان",
+   "كفالة"
+  ]
+ },
+ "firewall": {
+  "ar": [
+   "جدار حماية"
+  ],
+  "forbidden": [
+   "جدار ناري",
+   "جدار النار"
+  ]
+ },
+ "not a soul": {
+  "ar": [
+   "لا أحد",
+   "ولا مخلوق",
+   "أي أحد"
+  ],
+  "forbidden": [
+   "روح"
+  ]
+ },
+ "a soul": {
+  "ar": [
+   "أحد",
+   "مخلوق"
+  ],
+  "forbidden": [
+   "روح واحدة",
+   "اي روح"
+  ]
+ },
+ "piece of cake": {
+  "ar": [
+   "سهل جداً",
+   "في غاية السهولة"
+  ],
+  "forbidden": [
+   "كعكة",
+   "كعك",
+   "قطعة من"
+  ]
+ },
+ "break a leg": {
+  "ar": [
+   "حظاً موفقاً",
+   "بالتوفيق"
+  ],
+  "forbidden": [
+   "اكسر",
+   "ساق"
+  ]
+ },
+ "hold your horses": {
+  "ar": [
+   "على رسلك",
+   "تمهل"
+  ],
+  "forbidden": [
+   "خيول",
+   "احصنة"
+  ]
+ },
+ "raining cats and dogs": {
+  "ar": [
+   "تمطر بغزارة"
+  ],
+  "forbidden": [
+   "قطط",
+   "كلاب"
+  ]
+ },
+ "cold feet": {
+  "ar": [
+   "تردد",
+   "تراجع",
+   "خاف"
+  ],
+  "forbidden": [
+   "اقدام باردة",
+   "قدم باردة",
+   "قدمان باردتان"
+  ]
+ },
+ "spill the beans": {
+  "ar": [
+   "أفشى السر",
+   "اعترف"
+  ],
+  "forbidden": [
+   "فول",
+   "فاصوليا",
+   "حبوب"
+  ]
+ },
+ "kick the bucket": {
+  "ar": [
+   "مات",
+   "فارق الحياة"
+  ],
+  "forbidden": [
+   "دلو"
+  ]
+ },
+ "beat around the bush": {
+  "ar": [
+   "تراوغ",
+   "تلف وتدور"
+  ],
+  "forbidden": [
+   "شجيرة",
+   "الادغال",
+   "الشجر"
+  ]
+ },
+ "pain in the neck": {
+  "ar": [
+   "مزعج",
+   "مصدر إزعاج"
+  ],
+  "forbidden": [
+   "رقبة",
+   "عنق"
+  ]
+ },
+ "on the house": {
+  "ar": [
+   "مجاناً",
+   "على حساب المحل"
+  ],
+  "forbidden": [
+   "على المنزل",
+   "على البيت"
+  ]
+ },
+ "beats me": {
+  "ar": [
+   "لا أدري",
+   "لا فكرة لدي"
+  ],
+  "forbidden": [
+   "يضربني",
+   "تضربني",
+   "يهزمني"
+  ]
+ },
+ "my bad": {
+  "ar": [
+   "خطئي",
+   "غلطتي"
+  ],
+  "forbidden": [
+   "سيئتي"
+  ]
+ },
+ "you bet": {
+  "ar": [
+   "بالتأكيد",
+   "طبعاً"
+  ],
+  "forbidden": [
+   "تراهن"
+  ]
+ },
+ "cut it out": {
+  "ar": [
+   "كفى",
+   "توقف"
+  ],
+  "forbidden": [
+   "اقطعه",
+   "اقطعها",
+   "قصه"
+  ]
+ },
+ "knock it off": {
+  "ar": [
+   "كفى",
+   "توقف"
+  ],
+  "forbidden": [
+   "اطرق",
+   "اسقطه"
+  ]
+ },
+ "hang in there": {
+  "ar": [
+   "اصمد",
+   "تماسك"
+  ],
+  "forbidden": [
+   "تعلق",
+   "معلق"
+  ]
+ },
+ "under the weather": {
+  "ar": [
+   "متوعك",
+   "مريض قليلاً"
+  ],
+  "forbidden": [
+   "تحت الطقس"
+  ]
+ },
+ "once in a blue moon": {
+  "ar": [
+   "نادراً"
+  ],
+  "forbidden": [
+   "قمر ازرق"
+  ]
+ },
+ "costs an arm and a leg": {
+  "ar": [
+   "باهظ الثمن"
+  ],
+  "forbidden": [
+   "ذراع",
+   "ساق"
+  ]
+ },
+ "let the cat out of the bag": {
+  "ar": [
+   "أفشى السر"
+  ],
+  "forbidden": [
+   "قطة",
+   "القط",
+   "الكيس"
+  ]
+ },
+ "get a grip": {
+  "ar": [
+   "تمالك نفسك",
+   "تماسك"
+  ],
+  "forbidden": [
+   "قبضة",
+   "امسك"
+  ]
+ },
+ "drop dead": {
+  "ar": [
+   "اغرب عن وجهي",
+   "تباً لك"
+  ],
+  "forbidden": [
+   "مت",
+   "اسقط ميتا"
+  ]
+ },
+ "big shot": {
+  "ar": [
+   "شخص مهم",
+   "متنفذ"
+  ],
+  "forbidden": [
+   "طلقة كبيرة",
+   "رصاصة"
+  ]
+ }
+}

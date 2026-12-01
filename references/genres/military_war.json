@@ -1,0 +1,456 @@
+{
+  "_about": "Military radio, tactical comms and warfare vocabulary. Supports variants/when/unless/cross_genre.",
+  "over and out": {
+    "means": "انتهى الاتصال (إغلاق البث اللاسلكي)",
+    "ar": [
+      "انتهى",
+      "انتهى الاتصال"
+    ],
+    "forbidden": [
+      "فوق وخارج",
+      "فوق والى الخارج"
+    ],
+    "cross_genre": true
+  },
+  "charlie mike": {
+    "means": "نواصل المهمة (Continue Mission)",
+    "ar": [
+      "نواصل المهمة"
+    ],
+    "forbidden": [
+      "تشارلي"
+    ],
+    "cross_genre": true
+  },
+  "oscar mike": {
+    "means": "في الطريق / نتحرك (On the Move)",
+    "ar": [
+      "نتحرك",
+      "في الطريق"
+    ],
+    "forbidden": [
+      "اوسكار"
+    ],
+    "cross_genre": true
+  },
+  "tango down": {
+    "means": "سقط الهدف / تمت تصفية المعادي",
+    "ar": [
+      "سقط الهدف",
+      "تمت تصفيته"
+    ],
+    "forbidden": [
+      "تانغو",
+      "تانجو"
+    ],
+    "cross_genre": true
+  },
+  "fire in the hole": {
+    "means": "احترسوا، انفجار / قنبلة!",
+    "ar": [
+      "احترسوا، قنبلة!",
+      "انبطحوا، انفجار!"
+    ],
+    "forbidden": [
+      "حفرة",
+      "ثقب"
+    ],
+    "cross_genre": true
+  },
+  "on your six": {
+    "means": "خلفك تماماً (الساعة السادسة = الظهْر)",
+    "ar": [
+      "خلفك",
+      "وراءك"
+    ],
+    "forbidden": [
+      "ستة",
+      "السادسة"
+    ],
+    "variants": [
+      "on my six",
+      "on our six"
+    ],
+    "cross_genre": true
+  },
+  "check your six": {
+    "means": "انتبه لظهرك / راقب خلفك",
+    "ar": [
+      "انتبه لظهرك",
+      "راقب خلفك"
+    ],
+    "forbidden": [
+      "ستة",
+      "السادسة"
+    ],
+    "variants": [
+      "watch your six"
+    ],
+    "cross_genre": true
+  },
+  "friendly fire": {
+    "means": "نيران صديقة (قصف قواتنا بالخطأ)",
+    "ar": [
+      "نيران صديقة"
+    ],
+    "forbidden": [
+      "نار ودودة",
+      "نيران ودودة",
+      "نار لطيفة"
+    ],
+    "cross_genre": true
+  },
+  "fire at will": {
+    "means": "أطلقوا النار متى شئتم / بحرية",
+    "ar": [
+      "أطلقوا النار بحرية",
+      "أطلقوا النار متى شئتم"
+    ],
+    "forbidden": [
+      "ويل",
+      "على ويل",
+      "في الارادة"
+    ],
+    "cross_genre": true
+  },
+  "hold your fire": {
+    "means": "لا تطلقوا النار / أوقفوا الرمي",
+    "ar": [
+      "لا تطلقوا النار",
+      "أوقفوا إطلاق النار"
+    ],
+    "forbidden": [
+      "امسك نارك",
+      "امسكوا ناركم",
+      "احمل نارك"
+    ],
+    "variants": [
+      "hold fire"
+    ],
+    "cross_genre": true
+  },
+  "lock and load": {
+    "means": "جهّزوا الأسلحة وتأهّبوا",
+    "ar": [
+      "جهّزوا الأسلحة",
+      "تأهبوا"
+    ],
+    "forbidden": [
+      "اقفل",
+      "قفل"
+    ],
+    "variants": [
+      "locked and loaded"
+    ],
+    "cross_genre": true
+  },
+  "read you five by five": {
+    "means": "أسمعك بوضوح تام",
+    "ar": [
+      "أسمعك بوضوح تام"
+    ],
+    "forbidden": [
+      "خمسة في خمسة",
+      "خمسة بخمسة"
+    ],
+    "variants": [
+      "five by five",
+      "5 by 5"
+    ]
+  },
+  "dog tags": {
+    "means": "لوحة الهوية العسكرية المعدنية",
+    "ar": [
+      "قلادة الهوية العسكرية",
+      "بطاقة الهوية العسكرية"
+    ],
+    "forbidden": [
+      "بطاقة كلب",
+      "بطاقات الكلب"
+    ],
+    "variants": [
+      "dog tag"
+    ]
+  },
+  "foxhole": {
+    "means": "خندق قتال فردي",
+    "ar": [
+      "خندق",
+      "حفرة قتال"
+    ],
+    "forbidden": [
+      "جحر ثعلب",
+      "جحر الثعلب"
+    ],
+    "variants": [
+      "foxholes"
+    ]
+  },
+  "shell-shocked": {
+    "means": "مصدوم نفسياً من أهوال القصف",
+    "ar": [
+      "مصدوم من القصف",
+      "مذهول من الصدمة"
+    ],
+    "forbidden": [
+      "صدفة"
+    ],
+    "variants": [
+      "shell shock",
+      "shellshocked"
+    ],
+    "cross_genre": true
+  },
+  "point blank": {
+    "means": "من مسافة قريبة جداً ومباشرة (مسافة صفر)",
+    "ar": [
+      "من مسافة قريبة جداً",
+      "من مسافة صفر"
+    ],
+    "forbidden": [
+      "نقطة فارغة"
+    ],
+    "variants": [
+      "point-blank"
+    ],
+    "cross_genre": true
+  },
+  "top brass": {
+    "means": "كبار الضباط / القيادة العليا",
+    "ar": [
+      "كبار القادة",
+      "القيادة العليا"
+    ],
+    "forbidden": [
+      "نحاس"
+    ],
+    "variants": [
+      "the brass"
+    ]
+  },
+  "bogeys": {
+    "means": "طائرات معادية / أهداف مجهولة على الرادار",
+    "ar": [
+      "طائرات معادية",
+      "أهداف مجهولة"
+    ],
+    "forbidden": [
+      "بوغي"
+    ],
+    "variants": [
+      "bogey"
+    ]
+  },
+  "mayday": {
+    "means": "نداء استغاثة جوي/بحري",
+    "ar": [
+      "نداء استغاثة",
+      "استغاثة"
+    ],
+    "forbidden": [
+      "مايو"
+    ],
+    "cross_genre": true
+  },
+  "grunt": {
+    "means": "جندي مشاة (في الجيش)؛ وتأتي فعلاً بمعنى تأوّه/همهمة ألم",
+    "ar": [
+      "جندي مشاة"
+    ],
+    "forbidden": [
+      "نخر",
+      "شخير"
+    ],
+    "variants": [
+      "grunts"
+    ],
+    "when": [
+      "just a grunt",
+      "grunts",
+      "infantry",
+      "marine",
+      "marines",
+      "soldier",
+      "army",
+      "platoon",
+      "rifleman"
+    ]
+  },
+  "boots on the ground": {
+    "means": "قوات برية ميدانية",
+    "ar": [
+      "قوات برية",
+      "جنود على الأرض"
+    ],
+    "forbidden": [
+      "احذية"
+    ],
+    "cross_genre": true
+  },
+  "engage the enemy": {
+    "means": "اشتبكوا مع العدو",
+    "ar": [
+      "اشتبكوا مع العدو",
+      "اشتبكوا"
+    ],
+    "forbidden": [
+      "خطوبة"
+    ],
+    "variants": [
+      "engaging the enemy",
+      "engaged the enemy"
+    ]
+  },
+  "extraction": {
+    "means": "إجلاء وانتشال الفريق/الرهينة (في المهمات العسكرية، لا «استخراج»)",
+    "ar": [
+      "الإجلاء",
+      "عملية الانتشال"
+    ],
+    "forbidden": [
+      "استخراج"
+    ],
+    "variants": [
+      "exfil",
+      "extract point",
+      "extraction point"
+    ],
+    "when": [
+      "team",
+      "squad",
+      "chopper",
+      "LZ",
+      "hostage",
+      "mission",
+      "operative",
+      "unit",
+      "point"
+    ]
+  },
+  "collateral damage": {
+    "means": "أضرار جانبية / خسائر مدنية عرضية",
+    "ar": [
+      "أضرار جانبية",
+      "خسائر مدنية"
+    ],
+    "cross_genre": true
+  },
+  "wilco": {
+    "means": "علم وسأنفّذ (Will Comply)",
+    "ar": [
+      "سأنفذ",
+      "علم وسأنفذ"
+    ]
+  },
+  "sitrep": {
+    "means": "تقرير الوضع الميداني",
+    "ar": [
+      "تقرير الوضع",
+      "ما الوضع؟"
+    ],
+    "cross_genre": true
+  },
+  "danger close": {
+    "means": "القصف قريب جداً من موقع قواتنا",
+    "ar": [
+      "القصف قريب منا"
+    ],
+    "cross_genre": true
+  },
+  "AWOL": {
+    "means": "متغيّب عن الخدمة دون إذن",
+    "ar": [
+      "هارب من الخدمة",
+      "متغيب دون إذن"
+    ],
+    "cross_genre": true
+  },
+  "KIA": {
+    "means": "قُتل في المعركة",
+    "ar": [
+      "قُتل في المعركة"
+    ],
+    "cross_genre": true
+  },
+  "MIA": {
+    "means": "مفقود في المعركة",
+    "ar": [
+      "مفقود",
+      "مفقود في المعركة"
+    ],
+    "cross_genre": true
+  },
+  "POW": {
+    "means": "أسير حرب",
+    "ar": [
+      "أسير حرب"
+    ]
+  },
+  "LZ": {
+    "means": "منطقة الهبوط (للمروحيات)",
+    "ar": [
+      "منطقة الهبوط"
+    ]
+  },
+  "at ease": {
+    "means": "استرح (أمر عسكري)",
+    "ar": [
+      "استرح"
+    ]
+  },
+  "dismissed": {
+    "means": "انصراف (أمر عسكري)",
+    "ar": [
+      "انصراف",
+      "انصرفوا"
+    ]
+  },
+  "radio silence": {
+    "means": "صمت لاسلكي تام",
+    "ar": [
+      "صمت لاسلكي"
+    ]
+  },
+  "rules of engagement": {
+    "means": "قواعد الاشتباك",
+    "ar": [
+      "قواعد الاشتباك"
+    ],
+    "variants": [
+      "ROE"
+    ]
+  },
+  "no man's land": {
+    "means": "الأرض الحرام / المنطقة المكشوفة بين الجبهتين",
+    "ar": [
+      "المنطقة المكشوفة",
+      "أرض المعركة الحرام"
+    ]
+  },
+  "medevac": {
+    "means": "إخلاء طبي عاجل",
+    "ar": [
+      "إخلاء طبي"
+    ]
+  },
+  "recon": {
+    "means": "استطلاع ميداني",
+    "ar": [
+      "استطلاع",
+      "دورية استطلاع"
+    ]
+  },
+  "hooah": {
+    "means": "هتاف حماسي عسكري / أمرك!",
+    "ar": [
+      "حاضر!",
+      "نعم سيدي!"
+    ]
+  },
+  "medic": {
+    "means": "مسعف قتالي",
+    "ar": [
+      "مسعف!"
+    ]
+  }
+}

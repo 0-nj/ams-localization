@@ -1,0 +1,509 @@
+{
+  "_about": "Classic 1920s-1964 slang: noir, gangster and screwball comedies. Supports variants/when/unless/cross_genre.",
+  "hey, doll": {
+    "means": "يا جميلة / يا حلوة",
+    "ar": [
+      "يا جميلة",
+      "يا حلوة"
+    ],
+    "forbidden": [
+      "دمية"
+    ]
+  },
+  "packing a rod": {
+    "means": "يحمل مسدساً مخبّأً",
+    "ar": [
+      "يحمل مسدساً"
+    ],
+    "forbidden": [
+      "عصا",
+      "قضيب"
+    ]
+  },
+  "flatfoot": {
+    "means": "شرطي دورية (عامية قديمة)",
+    "ar": [
+      "شرطي"
+    ],
+    "forbidden": [
+      "قدم مسطحة"
+    ]
+  },
+  "copper": {
+    "means": "شرطي (في عامية الجريمة القديمة؛ لا «نحاس» إلا للمعدن)",
+    "ar": [
+      "شرطي"
+    ],
+    "forbidden": [
+      "نحاس"
+    ],
+    "unless": [
+      "wire",
+      "pipe",
+      "pipes",
+      "coin",
+      "coins",
+      "kettle",
+      "pot",
+      "pans",
+      "penny",
+      "pennies",
+      "metal",
+      "mining",
+      "mine",
+      "roof",
+      "cable",
+      "tubing",
+      "bracelet",
+      "jewelry"
+    ]
+  },
+  "bump off": {
+    "means": "يقتل / يصفّي",
+    "ar": [
+      "يقتل",
+      "يصفّي"
+    ],
+    "forbidden": [
+      "يصطدم",
+      "صدم"
+    ],
+    "variants": [
+      "bumping off"
+    ]
+  },
+  "bumped off": {
+    "means": "قُتل / صُفّي",
+    "ar": [
+      "قُتل",
+      "صُفّي"
+    ],
+    "forbidden": [
+      "اصطدم",
+      "صدم"
+    ]
+  },
+  "sap": {
+    "means": "مغفّل / ساذج يُخدَع بسهولة",
+    "ar": [
+      "مغفّل",
+      "ساذج"
+    ],
+    "forbidden": [
+      "نسغ",
+      "عصارة"
+    ]
+  },
+  "beat it": {
+    "means": "انصرف / اغرب عن وجهي",
+    "ar": [
+      "اغرب عن وجهي",
+      "انصرف"
+    ],
+    "forbidden": [
+      "اضربه"
+    ],
+    "unless": [
+      "can't beat it",
+      "couldn't beat it",
+      "never beat it",
+      "won't beat it",
+      "you beat it",
+      "record",
+      "egg",
+      "eggs",
+      "drum"
+    ]
+  },
+  "swell": {
+    "means": "رائع / ممتاز (عامية هوليوود القديمة)",
+    "ar": [
+      "رائع",
+      "عظيم"
+    ],
+    "forbidden": [
+      "منتفخ",
+      "تورم"
+    ],
+    "unless": [
+      "ankle",
+      "wrist",
+      "knee",
+      "foot",
+      "hand",
+      "eye",
+      "face",
+      "lip",
+      "swelling",
+      "bruise",
+      "doctor",
+      "ice",
+      "ocean",
+      "waves",
+      "sea"
+    ]
+  },
+  "big cheese": {
+    "means": "الرجل المهم / الزعيم الكبير",
+    "ar": [
+      "الرجل المهم",
+      "الزعيم"
+    ],
+    "forbidden": [
+      "جبن",
+      "جبنة"
+    ],
+    "cross_genre": true
+  },
+  "dough": {
+    "means": "المال / النقود (عامية قديمة؛ وليس العجين إلا في المخبز/المطبخ)",
+    "ar": [
+      "المال",
+      "النقود"
+    ],
+    "forbidden": [
+      "عجين",
+      "عجينة"
+    ],
+    "unless": [
+      "bread",
+      "pizza",
+      "cookie",
+      "cookies",
+      "pie",
+      "flour",
+      "bake",
+      "baking",
+      "oven",
+      "yeast",
+      "pastry",
+      "cake",
+      "knead",
+      "rolling pin",
+      "kitchen"
+    ]
+  },
+  "clam up": {
+    "means": "يلتزم الصمت ويطبق فمه",
+    "ar": [
+      "يلتزم الصمت",
+      "يطبق فمه"
+    ],
+    "forbidden": [
+      "محار"
+    ],
+    "variants": [
+      "clammed up",
+      "clamming up"
+    ]
+  },
+  "fall guy": {
+    "means": "كبش فداء",
+    "ar": [
+      "كبش فداء"
+    ],
+    "forbidden": [
+      "يسقط"
+    ],
+    "cross_genre": true
+  },
+  "the bee's knees": {
+    "means": "قمة الروعة",
+    "ar": [
+      "رائع جداً"
+    ],
+    "forbidden": [
+      "نحلة",
+      "ركب"
+    ],
+    "cross_genre": true
+  },
+  "the cat's pajamas": {
+    "means": "رائع جداً ومميز",
+    "ar": [
+      "رائع جداً"
+    ],
+    "forbidden": [
+      "قطة",
+      "بيجامة"
+    ],
+    "cross_genre": true
+  },
+  "gumshoe": {
+    "means": "محقق خاص",
+    "ar": [
+      "محقق خاص"
+    ],
+    "forbidden": [
+      "علكة",
+      "حذاء"
+    ]
+  },
+  "take a powder": {
+    "means": "يفرّ خفية / يتوارى عن الأنظار",
+    "ar": [
+      "يختفي",
+      "يرحل خفية"
+    ],
+    "forbidden": [
+      "بودرة",
+      "مسحوق"
+    ],
+    "variants": [
+      "took a powder"
+    ]
+  },
+  "pushing up daisies": {
+    "means": "ميت مدفون في قبره",
+    "ar": [
+      "مات ودُفن"
+    ],
+    "forbidden": [
+      "اقحوان",
+      "زهور"
+    ],
+    "variants": [
+      "push up daisies",
+      "pushed up daisies"
+    ],
+    "cross_genre": true
+  },
+  "the real mccoy": {
+    "means": "الشيء الأصلي غير المقلّد",
+    "ar": [
+      "الأصلي"
+    ],
+    "forbidden": [
+      "مكوي"
+    ],
+    "variants": [
+      "real mccoy"
+    ],
+    "cross_genre": true
+  },
+  "on the level": {
+    "means": "صادق / أمين / يتحدث بجد",
+    "ar": [
+      "صادق",
+      "بجد"
+    ],
+    "forbidden": [
+      "على المستوى"
+    ],
+    "unless": [
+      "sea level",
+      "water level",
+      "noise level",
+      "same level",
+      "next level",
+      "high level"
+    ]
+  },
+  "what's the big idea": {
+    "means": "ما الذي تقصده؟ / ما هذا التصرف؟ (استنكار)",
+    "ar": [
+      "ما معنى هذا؟",
+      "ما الذي تفعله؟"
+    ],
+    "forbidden": [
+      "الفكرة الكبيرة"
+    ]
+  },
+  "hit the hay": {
+    "means": "يخلد إلى النوم",
+    "ar": [
+      "يخلد للنوم",
+      "ينام"
+    ],
+    "forbidden": [
+      "قش"
+    ],
+    "cross_genre": true
+  },
+  "hit the sack": {
+    "means": "يخلد إلى النوم",
+    "ar": [
+      "يخلد للنوم",
+      "ينام"
+    ],
+    "forbidden": [
+      "كيس"
+    ],
+    "cross_genre": true
+  },
+  "cold turkey": {
+    "means": "الإقلاع المفاجئ دفعة واحدة عن الإدمان أو العادة",
+    "ar": [
+      "دفعة واحدة",
+      "انقطاع مفاجئ"
+    ],
+    "forbidden": [
+      "ديك رومي"
+    ],
+    "cross_genre": true
+  },
+  "fly off the handle": {
+    "means": "يستشيط غضباً فجأة",
+    "ar": [
+      "يستشيط غضباً",
+      "ينفجر غضباً"
+    ],
+    "forbidden": [
+      "مقبض"
+    ],
+    "variants": [
+      "flew off the handle",
+      "flying off the handle"
+    ],
+    "cross_genre": true
+  },
+  "the whole nine yards": {
+    "means": "الأمر برمّته / بالكامل دون نقصان",
+    "ar": [
+      "بالكامل",
+      "الأمر برمته"
+    ],
+    "forbidden": [
+      "ياردات",
+      "تسع ياردات"
+    ],
+    "cross_genre": true
+  },
+  "framed me": {
+    "means": "لفّق لي تهمة",
+    "ar": [
+      "لفّق لي التهمة",
+      "ورّطني"
+    ],
+    "forbidden": [
+      "اطار",
+      "برواز"
+    ],
+    "variants": [
+      "framed him",
+      "framed her",
+      "frame job",
+      "frame-up"
+    ],
+    "cross_genre": true
+  },
+  "speakeasy": {
+    "means": "حانة سرية في عصر حظر الخمور",
+    "ar": [
+      "حانة سرية"
+    ],
+    "forbidden": [
+      "تحدث بسهولة"
+    ]
+  },
+  "baloney": {
+    "means": "هراء / كلام فارغ",
+    "ar": [
+      "هراء",
+      "كلام فارغ"
+    ],
+    "forbidden": [
+      "بولونيا",
+      "مرتديلا"
+    ],
+    "variants": [
+      "malarkey",
+      "hogwash",
+      "horsefeathers"
+    ]
+  },
+  "take the rap": {
+    "means": "يتحمّل التهمة بدلاً من غيره",
+    "ar": [
+      "يتحمّل التهمة"
+    ],
+    "variants": [
+      "took the rap",
+      "taking the rap",
+      "beat the rap"
+    ]
+  },
+  "wise guy": {
+    "means": "شخص متذاكٍ وقح أو عضو مافيا",
+    "ar": [
+      "يا متذاكي",
+      "عضو عصابة"
+    ],
+    "variants": [
+      "wiseguy",
+      "smart aleck"
+    ]
+  },
+  "bootlegger": {
+    "means": "مهرب خمور غير قانونية",
+    "ar": [
+      "مهرّب خمور"
+    ]
+  },
+  "blow this joint": {
+    "means": "يغادر هذا المكان فوراً",
+    "ar": [
+      "يغادر هذا المكان"
+    ]
+  },
+  "gams": {
+    "means": "سيقان جميلة (عامية قديمة)",
+    "ar": [
+      "ساقاها"
+    ]
+  },
+  "moll": {
+    "means": "رفيقة رجل عصابات",
+    "ar": [
+      "عشيقة رجل العصابات"
+    ]
+  },
+  "hoosegow": {
+    "means": "السجن (عامية قديمة)",
+    "ar": [
+      "السجن"
+    ]
+  },
+  "shamus": {
+    "means": "محقق خاص",
+    "ar": [
+      "محقق خاص"
+    ]
+  },
+  "dame": {
+    "means": "امرأة / سيدة (عامية قديمة)",
+    "ar": [
+      "امرأة"
+    ]
+  },
+  "gee whiz": {
+    "means": "يا إلهي / يا للعجب",
+    "ar": [
+      "يا إلهي",
+      "يا للعجب"
+    ]
+  },
+  "scram": {
+    "means": "انصرف فوراً! / اغرب!",
+    "ar": [
+      "انصرف!",
+      "اغرب عن وجهي!"
+    ]
+  },
+  "on the lam": {
+    "means": "هارب من العدالة",
+    "ar": [
+      "هارب"
+    ],
+    "cross_genre": true
+  },
+  "pal": {
+    "means": "يا صاح / يا صديقي",
+    "ar": [
+      "يا صاح"
+    ],
+    "variants": [
+      "old buddy"
+    ]
+  }
+}

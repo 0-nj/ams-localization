@@ -1,0 +1,14 @@
+{
+  "services": {
+    "subdl": {
+      "api_key": ""
+    },
+    "subsource": {
+      "api_key": ""
+    },
+    "tmdb": {
+      "api_key": "",
+      "bearer_token": ""
+    }
+  }
+}

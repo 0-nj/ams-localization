@@ -1,0 +1,4 @@
+# Core AMS Localization scripts require Python 3.8+ standard library only (no pip packages required).
+#
+# Optional tools (install only if you need audio/video syncing):
+# ffsubsync

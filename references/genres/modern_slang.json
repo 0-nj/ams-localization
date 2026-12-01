@@ -1,0 +1,590 @@
+{
+  "_about": "Internet, social-media and Gen-Z slang (2012+). Supports variants/when/unless/cross_genre.",
+  "no cap": {
+    "means": "بلا كذب / صدقاً / بجدية",
+    "ar": [
+      "بلا كذب",
+      "صدقاً"
+    ],
+    "forbidden": [
+      "قبعة",
+      "غطاء"
+    ],
+    "variants": [
+      "no cappin",
+      "no capping"
+    ],
+    "cross_genre": true
+  },
+  "that's cap": {
+    "means": "هذا كذب / غير صحيح",
+    "ar": [
+      "هذا كذب"
+    ],
+    "forbidden": [
+      "قبعة"
+    ],
+    "cross_genre": true
+  },
+  "lowkey": {
+    "means": "بصراحة / نوعاً ما / بهدوء دون إعلان",
+    "ar": [
+      "بصراحة",
+      "نوعاً ما"
+    ],
+    "forbidden": [
+      "مفتاح منخفض"
+    ],
+    "variants": [
+      "low-key",
+      "low key"
+    ]
+  },
+  "highkey": {
+    "means": "علناً / بوضوح تام",
+    "ar": [
+      "بكل صراحة",
+      "علناً"
+    ],
+    "variants": [
+      "high-key"
+    ]
+  },
+  "salty": {
+    "means": "منزعج / غاضب وحاقد بسبب الخسارة",
+    "ar": [
+      "منزعج",
+      "حاقد"
+    ],
+    "forbidden": [
+      "مالح"
+    ],
+    "unless": [
+      "food",
+      "soup",
+      "fries",
+      "taste",
+      "tastes",
+      "ocean",
+      "water",
+      "tears",
+      "meat",
+      "cheese"
+    ]
+  },
+  "ghosted": {
+    "means": "قطع تواصله واختفى فجأة",
+    "ar": [
+      "اختفى فجأة",
+      "تجاهلني تماماً"
+    ],
+    "forbidden": [
+      "شبح"
+    ],
+    "variants": [
+      "ghosting",
+      "ghost me",
+      "ghost him",
+      "ghost her",
+      "ghost you"
+    ],
+    "cross_genre": true
+  },
+  "gaslight": {
+    "means": "يتلاعب نفسياً بالضحية ليشكّكه في عقله وواقعه",
+    "ar": [
+      "يتلاعب بعقلك",
+      "يشكّكك بنفسك"
+    ],
+    "forbidden": [
+      "مصباح غاز",
+      "غاز الاضاءة"
+    ],
+    "variants": [
+      "gaslighting",
+      "gaslighted",
+      "gaslit"
+    ],
+    "cross_genre": true
+  },
+  "catfish": {
+    "means": "انتحال شخصية وهمية على الإنترنت لخداع شخص (لا سمك السلور)",
+    "ar": [
+      "ينتحل شخصية وهمية",
+      "حساب مزيف"
+    ],
+    "forbidden": [
+      "سمك",
+      "سلور",
+      "قرموط"
+    ],
+    "variants": [
+      "catfished",
+      "catfishing"
+    ],
+    "when": [
+      "profile",
+      "online",
+      "tinder",
+      "dating",
+      "fake",
+      "pic",
+      "photos",
+      "dm",
+      "app",
+      "scam",
+      "catfished",
+      "catfishing"
+    ]
+  },
+  "unhinged": {
+    "means": "منفلت / مختل ومجنون التصرفات",
+    "ar": [
+      "منفلت",
+      "فقد صوابه"
+    ],
+    "forbidden": [
+      "مفصلات",
+      "مفصل"
+    ]
+  },
+  "let him cook": {
+    "means": "اتركه يواصل طريقته / دعه يُبدع",
+    "ar": [
+      "دعه يُبدع",
+      "اتركه يكمل"
+    ],
+    "forbidden": [
+      "يطبخ",
+      "تطبخ"
+    ],
+    "variants": [
+      "let her cook",
+      "let them cook",
+      "let me cook"
+    ],
+    "unless": [
+      "dinner",
+      "kitchen",
+      "stove",
+      "food",
+      "meal",
+      "chef",
+      "supper",
+      "lunch"
+    ]
+  },
+  "sliding into DMs": {
+    "means": "يراسل على الخاص سراً بغرض المغازلة",
+    "ar": [
+      "يراسل على الخاص"
+    ],
+    "forbidden": [
+      "ينزلق",
+      "انزلاق"
+    ],
+    "variants": [
+      "slide into DMs",
+      "slid into DMs",
+      "slide into her DMs",
+      "slide into his DMs",
+      "slide into my DMs",
+      "sliding into my DMs"
+    ]
+  },
+  "got the receipts": {
+    "means": "يملك الأدلة ولقطات الشاشة المثبتة (لا فواتير شراء)",
+    "ar": [
+      "معي الأدلة",
+      "يملك الإثباتات"
+    ],
+    "forbidden": [
+      "ايصالات",
+      "فواتير"
+    ],
+    "variants": [
+      "have receipts",
+      "has the receipts",
+      "show the receipts",
+      "bring receipts"
+    ],
+    "unless": [
+      "store",
+      "tax",
+      "refund",
+      "return",
+      "expense",
+      "cashier",
+      "shop"
+    ]
+  },
+  "weird flex": {
+    "means": "تفاخر غريب / تباهٍ في غير محله",
+    "ar": [
+      "تفاخر غريب"
+    ],
+    "forbidden": [
+      "مرونة",
+      "ثني"
+    ]
+  },
+  "spill the tea": {
+    "means": "أخبرني بالتفاصيل والأخبار / الفضفضة",
+    "ar": [
+      "أخبرني بكل شيء",
+      "هاتِ الأخبار"
+    ],
+    "forbidden": [
+      "شاي",
+      "اسكب"
+    ],
+    "variants": [
+      "spilled the tea",
+      "spilling the tea",
+      "what's the tea"
+    ],
+    "cross_genre": true
+  },
+  "stan": {
+    "means": "معجب مهووس ومتعصّب (أو يؤيد بحماس؛ لا الاسم Stan)",
+    "ar": [
+      "معجب متعصب",
+      "مناصر متعصب"
+    ],
+    "forbidden": [
+      "ستان"
+    ],
+    "variants": [
+      "we stan",
+      "i stan",
+      "stans",
+      "stanning",
+      "stan account"
+    ],
+    "when": [
+      "stans",
+      "stanning",
+      "fandom",
+      "obsessed",
+      "idol",
+      "singer",
+      "kpop",
+      "k-pop",
+      "bts",
+      "stan account",
+      "we stan",
+      "i stan"
+    ]
+  },
+  "GOAT": {
+    "means": "الأعظم على الإطلاق (Greatest Of All Time)",
+    "ar": [
+      "الأعظم على الإطلاق"
+    ],
+    "forbidden": [
+      "ماعز"
+    ],
+    "cross_genre": true
+  },
+  "touch grass": {
+    "means": "اخرج إلى الواقع واترك الإنترنت قليلاً",
+    "ar": [
+      "اخرج من الإنترنت قليلاً"
+    ],
+    "forbidden": [
+      "عشب"
+    ]
+  },
+  "throw shade": {
+    "means": "يلمّح بالإساءة والتهكّم",
+    "ar": [
+      "يلمّح بالإساءة",
+      "يتهمز"
+    ],
+    "forbidden": [
+      "يرمي ظلا",
+      "يلقي ظلا",
+      "الظل"
+    ],
+    "variants": [
+      "threw shade",
+      "throwing shade"
+    ]
+  },
+  "you're so extra": {
+    "means": "تبالغ كثيراً / متكلّف",
+    "ar": [
+      "تبالغ كثيراً"
+    ],
+    "forbidden": [
+      "اضافي"
+    ],
+    "variants": [
+      "being extra",
+      "so extra",
+      "acting extra",
+      "that's extra"
+    ]
+  },
+  "so basic": {
+    "means": "تقليدي / مكرر وعادي جداً",
+    "ar": [
+      "تقليدي جداً"
+    ],
+    "forbidden": [
+      "اساسي"
+    ],
+    "variants": [
+      "you're basic",
+      "she's basic",
+      "he's basic"
+    ]
+  },
+  "deadass": {
+    "means": "بجد تماماً / صدقاً",
+    "ar": [
+      "بجد",
+      "صدقاً"
+    ],
+    "forbidden": [
+      "مؤخرة"
+    ]
+  },
+  "take the l": {
+    "means": "يتقبّل الخسارة والهزيمة",
+    "ar": [
+      "يتقبل الخسارة"
+    ],
+    "forbidden": [
+      "خذ الحرف",
+      "يتقبل الحرف",
+      "حرف الخسارة"
+    ],
+    "variants": [
+      "took the l",
+      "taking the l"
+    ]
+  },
+  "red flag": {
+    "means": "علامة تحذير / مؤشر خطر في العلاقة",
+    "ar": [
+      "علامة تحذير",
+      "مؤشر خطر"
+    ],
+    "forbidden": [
+      "علم احمر"
+    ],
+    "variants": [
+      "red flags"
+    ],
+    "cross_genre": true
+  },
+  "green flag": {
+    "means": "مؤشر إيجابي مطمئن في العلاقة",
+    "ar": [
+      "مؤشر مطمئن",
+      "علامة إيجابية"
+    ],
+    "forbidden": [
+      "علم اخضر"
+    ]
+  },
+  "hits different": {
+    "means": "له وقع وتأثير مختلف خاص",
+    "ar": [
+      "له وقع مختلف"
+    ],
+    "variants": [
+      "hit different"
+    ],
+    "cross_genre": true
+  },
+  "rent free": {
+    "means": "يسيطر على تفكيري بلا توقف",
+    "ar": [
+      "لا يفارق تفكيري"
+    ],
+    "forbidden": [
+      "ايجار"
+    ],
+    "variants": [
+      "rent-free",
+      "living rent free"
+    ],
+    "cross_genre": true
+  },
+  "ate and left no crumbs": {
+    "means": "أبدعت/أبدع بامتياز دون أي نقص",
+    "ar": [
+      "أبدعت تماماً"
+    ],
+    "forbidden": [
+      "فتات"
+    ],
+    "variants": [
+      "left no crumbs"
+    ]
+  },
+  "that slaps": {
+    "means": "هذه الأغنية/القطعة رهيبة وممتازة",
+    "ar": [
+      "رهيبة جداً",
+      "ممتازة"
+    ],
+    "forbidden": [
+      "تصفع"
+    ]
+  },
+  "delulu": {
+    "means": "واهم / يعيش في الأوهام",
+    "ar": [
+      "واهم",
+      "يعيش في وهم"
+    ]
+  },
+  "love bombing": {
+    "means": "إغراق عاطفي مفرط للسيطرة السريعة",
+    "ar": [
+      "إغراق عاطفي"
+    ]
+  },
+  "breadcrumbing": {
+    "means": "إبقاء الطرف الآخر معلقاً برسائل متقطعة دون التزام",
+    "ar": [
+      "المماطلة العاطفية",
+      "التعليق بأمل كاذب"
+    ]
+  },
+  "gatekeep": {
+    "means": "يحتكر الشيء أو المعرفة لنفسه ويمنع غيره",
+    "ar": [
+      "يحتكر",
+      "يُقصي الآخرين"
+    ],
+    "variants": [
+      "gatekeeping"
+    ]
+  },
+  "clout chaser": {
+    "means": "لاهث وراء الشهرة والمتابعين",
+    "ar": [
+      "باحث عن الشهرة"
+    ],
+    "variants": [
+      "clout"
+    ]
+  },
+  "main character energy": {
+    "means": "يتصرف وكأنه بطل القصة ومحور الكون",
+    "ar": [
+      "يتصرف كبطل القصة"
+    ]
+  },
+  "ok boomer": {
+    "means": "عبارة ساخرة من الجيل القديم المتزمت",
+    "ar": [
+      "حسناً يا جيل الماضي",
+      "كما تشاء يا كبير"
+    ]
+  },
+  "mid": {
+    "means": "متوسط / عادي دون التوقعات",
+    "ar": [
+      "عادي جداً",
+      "دون المستوى"
+    ]
+  },
+  "based": {
+    "means": "موقف جريء ومستقل ومُعجِب",
+    "ar": [
+      "جريء ومحق",
+      "رائع"
+    ]
+  },
+  "sus": {
+    "means": "مريب / مشبوه",
+    "ar": [
+      "مريب",
+      "مشبوه"
+    ]
+  },
+  "rizz": {
+    "means": "كاريزما وجاذبية في الغزل",
+    "ar": [
+      "جاذبية",
+      "كاريزما"
+    ]
+  },
+  "simp": {
+    "means": "متذلّل لإرضاء الفتاة",
+    "ar": [
+      "متذلّل"
+    ],
+    "variants": [
+      "simping"
+    ]
+  },
+  "vibe check": {
+    "means": "فحص المزاج والأجواء",
+    "ar": [
+      "كيف الأجواء؟"
+    ]
+  },
+  "FOMO": {
+    "means": "الخوف من أن يفوته الحدث",
+    "ar": [
+      "الخوف من تفويت شيء"
+    ]
+  },
+  "YOLO": {
+    "means": "نعيش مرة واحدة فقط",
+    "ar": [
+      "نعيش مرة واحدة"
+    ]
+  },
+  "bussin": {
+    "means": "لذيذ للغاية / رائع",
+    "ar": [
+      "لذيذ جداً"
+    ]
+  },
+  "cringe": {
+    "means": "محرج ومبتذل يثير القشعريرة",
+    "ar": [
+      "محرج",
+      "مبتذل"
+    ]
+  },
+  "the ick": {
+    "means": "نفور مفاجئ ومقزز من شخص",
+    "ar": [
+      "نفور مفاجئ"
+    ]
+  },
+  "situationship": {
+    "means": "علاقة عاطفية بلا مسمى رسمي",
+    "ar": [
+      "علاقة غير محددة"
+    ]
+  },
+  "NPC": {
+    "means": "شخص تابع بلا شخصية مستقلة",
+    "ar": [
+      "شخص بلا شخصية"
+    ]
+  },
+  "slay": {
+    "means": "أبدع وتألّق (في العامية) أو ذبح وقتل (حرفياً): حسب السياق",
+    "ar": [
+      "أبدعتِ",
+      "أبدعت"
+    ]
+  },
+  "lit": {
+    "means": "ممتع وصاخب (عامية) أو مضاء/مشتعل (حرفياً): حسب السياق",
+    "ar": [
+      "رائع",
+      "مشتعل"
+    ]
+  }
+}

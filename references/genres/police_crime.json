@@ -1,0 +1,698 @@
+{
+ "_about": "Police, detective, thriller, mafia and crime vocabulary. Supports variants/when/unless/cross_genre.",
+ "roger that": {
+  "means": "تم الاستلام / عُلم",
+  "ar": [
+   "علم",
+   "مفهوم"
+  ],
+  "forbidden": [
+   "روجر"
+  ],
+  "cross_genre": true
+ },
+ "rap sheet": {
+  "means": "السجل الجنائي / صحيفة السوابق",
+  "ar": [
+   "سجل جنائي",
+   "سجل إجرامي"
+  ],
+  "forbidden": [
+   "راب",
+   "ورقة"
+  ]
+ },
+ "stakeout": {
+  "means": "عملية مراقبة سرية / كمين ترصّد",
+  "ar": [
+   "مراقبة سرية",
+   "كمين مراقبة"
+  ],
+  "forbidden": [
+   "شريحة لحم",
+   "ستيك"
+  ],
+  "variants": [
+   "stake out",
+   "staking out",
+   "staked out"
+  ]
+ },
+ "on the take": {
+  "means": "مرتشٍ / يتلقى رشاوى",
+  "ar": [
+   "مرتشٍ",
+   "يتلقى رشاوى"
+  ],
+  "forbidden": [
+   "على الاخذ"
+  ]
+ },
+ "undercover": {
+  "means": "متخفٍ / سري (عنصر أمن مزروع)",
+  "ar": [
+   "متخفٍ",
+   "سرّي"
+  ],
+  "forbidden": [
+   "تحت الغطاء"
+  ],
+  "variants": [
+   "under cover"
+  ],
+  "unless": [
+   "blanket",
+   "sheets",
+   "bed"
+  ]
+ },
+ "wear a wire": {
+  "means": "يرتدي جهاز تنصت خفي",
+  "ar": [
+   "جهاز تنصت"
+  ],
+  "forbidden": [
+   "يرتدي سلكا",
+   "يلبس سلكا",
+   "سلك"
+  ],
+  "variants": [
+   "wearing a wire",
+   "wore a wire",
+   "wear the wire",
+   "wired for sound"
+  ],
+  "unless": [
+   "fence",
+   "electric",
+   "electricity",
+   "lamp"
+  ]
+ },
+ "book him": {
+  "means": "احتجزوه وسجّلوا بياناته في المخفر",
+  "ar": [
+   "احتجزوه",
+   "سجّلوا بياناته"
+  ],
+  "forbidden": [
+   "كتاب"
+  ],
+  "variants": [
+   "book her",
+   "book them",
+   "book 'em",
+   "booking him",
+   "booking her",
+   "booked him",
+   "booked her"
+  ],
+  "unless": [
+   "read",
+   "library",
+   "pages",
+   "author",
+   "wrote a book"
+  ]
+ },
+ "the big house": {
+  "means": "السجن المركزي",
+  "ar": [
+   "السجن"
+  ],
+  "forbidden": [
+   "البيت الكبير",
+   "المنزل الكبير"
+  ]
+ },
+ "shakedown": {
+  "means": "ابتزاز مالي أو تفتيش عنيف للموقوفين",
+  "ar": [
+   "ابتزاز",
+   "تفتيش عنيف"
+  ],
+  "forbidden": [
+   "اهتزاز",
+   "هزة",
+   "هز للاسفل"
+  ]
+ },
+ "hit man": {
+  "means": "قاتل مأجور",
+  "ar": [
+   "قاتل مأجور"
+  ],
+  "forbidden": [
+   "رجل الضرب"
+  ],
+  "variants": [
+   "hitman",
+   "hitmen",
+   "hit men"
+  ],
+  "cross_genre": true
+ },
+ "put a hit on": {
+  "means": "أمر باغتياله / رصد مكافأة لقتله",
+  "ar": [
+   "أمر باغتياله",
+   "وضع مكافأة لقتله"
+  ],
+  "forbidden": [
+   "وضع ضربة",
+   "ضربة على"
+  ],
+  "variants": [
+   "put out a hit",
+   "putting a hit on",
+   "the hit on",
+   "ordered a hit on"
+  ]
+ },
+ "whacked": {
+  "means": "قُتل / صُفّي (عامية المافيا)",
+  "ar": [
+   "صُفّي",
+   "قُتل"
+  ],
+  "forbidden": [
+   "صفع"
+  ],
+  "variants": [
+   "whack him",
+   "whack her",
+   "get whacked",
+   "got whacked"
+  ],
+  "unless": [
+   "ball",
+   "mole",
+   "weed",
+   "pinata",
+   "piñata",
+   "stick"
+  ]
+ },
+ "rubbed out": {
+  "means": "صُفّي / اغتيل",
+  "ar": [
+   "صُفّي",
+   "قُتل"
+  ],
+  "forbidden": [
+   "فرك",
+   "امسح",
+   "يمسح"
+  ],
+  "variants": [
+   "rub out",
+   "rub him out",
+   "rubbing out"
+  ],
+  "unless": [
+   "fingerprints",
+   "stain",
+   "board",
+   "lamp"
+  ]
+ },
+ "made man": {
+  "means": "عضو رسمي مُحلّف في عائلة المافيا",
+  "ar": [
+   "عضو رسمي في العائلة"
+  ],
+  "forbidden": [
+   "رجل مصنوع"
+  ],
+  "variants": [
+   "made guy"
+  ]
+ },
+ "cold case": {
+  "means": "قضية قديمة مغلقة دون حل",
+  "ar": [
+   "قضية لم تُحل",
+   "قضية قديمة"
+  ],
+  "forbidden": [
+   "قضية باردة"
+  ],
+  "cross_genre": true
+ },
+ "officer down": {
+  "means": "أُصيب شرطي / سقط شرطي في الواجب",
+  "ar": [
+   "أُصيب شرطي",
+   "شرطي مصاب"
+  ],
+  "forbidden": [
+   "في الاسفل"
+  ]
+ },
+ "tailing": {
+  "means": "يتعقّب ويراقب خفيةً",
+  "ar": [
+   "يتعقب",
+   "يلاحق خفية",
+   "يتعقبنا"
+  ],
+  "forbidden": [
+   "ذيل"
+  ],
+  "variants": [
+   "being tailed",
+   "tailed him",
+   "tailed her",
+   "tailed us",
+   "tailed me",
+   "been tailed",
+   "on our tail",
+   "on my tail",
+   "got a tail",
+   "lost our tail"
+  ],
+  "unless": [
+   "dog",
+   "cat",
+   "horse",
+   "monkey",
+   "fox",
+   "comet",
+   "coat"
+  ]
+ },
+ "made bail": {
+  "means": "دفع الكفالة وخرج مؤقتاً",
+  "ar": [
+   "دفع الكفالة",
+   "خرج بكفالة"
+  ],
+  "forbidden": [
+   "صنع كفالة",
+   "صنعت كفالة"
+  ],
+  "variants": [
+   "make bail",
+   "making bail",
+   "post bail",
+   "posted bail",
+   "out on bail"
+  ]
+ },
+ "jump bail": {
+  "means": "فرّ بعد الإفراج بكفالة وتغيّب عن المحكمة",
+  "ar": [
+   "هرب من الكفالة",
+   "فرّ"
+  ],
+  "forbidden": [
+   "قفز",
+   "يقفز"
+  ],
+  "variants": [
+   "jumped bail",
+   "jumping bail"
+  ]
+ },
+ "stool pigeon": {
+  "means": "واشٍ / عميل يبلغ الشرطة",
+  "ar": [
+   "واشٍ",
+   "مخبر"
+  ],
+  "forbidden": [
+   "حمامة"
+  ],
+  "variants": [
+   "stoolie"
+  ]
+ },
+ "caught red-handed": {
+  "means": "ضُبط متلبساً بالجرم المشهود",
+  "ar": [
+   "متلبساً",
+   "بالجرم المشهود"
+  ],
+  "forbidden": [
+   "يد حمراء",
+   "يدان حمراوان",
+   "ايد حمراء"
+  ],
+  "variants": [
+   "red-handed",
+   "red handed"
+  ],
+  "cross_genre": true
+ },
+ "smoking gun": {
+  "means": "الدليل المادي القاطع على الإدانة",
+  "ar": [
+   "دليل قاطع",
+   "حجة دامغة"
+  ],
+  "forbidden": [
+   "يدخن",
+   "مسدس يدخن",
+   "بندقية تدخن"
+  ],
+  "cross_genre": true
+ },
+ "dirty cop": {
+  "means": "شرطي فاسد ومرتشٍ",
+  "ar": [
+   "شرطي فاسد",
+   "شرطي مرتشٍ"
+  ],
+  "forbidden": [
+   "شرطي قذر",
+   "شرطي متسخ"
+  ],
+  "variants": [
+   "dirty cops",
+   "crooked cop",
+   "crooked cops",
+   "bent cop"
+  ]
+ },
+ "sting operation": {
+  "means": "عملية استدراج وكمين أمني",
+  "ar": [
+   "عملية استدراج",
+   "كمين أمني"
+  ],
+  "forbidden": [
+   "لسعة",
+   "لدغة"
+  ],
+  "variants": [
+   "police sting",
+   "run a sting",
+   "running a sting"
+  ]
+ },
+ "planted a bug": {
+  "means": "زرع جهاز تنصّت خفي",
+  "ar": [
+   "زرع جهاز تنصت"
+  ],
+  "forbidden": [
+   "حشرة",
+   "بق"
+  ],
+  "variants": [
+   "plant a bug",
+   "room is bugged",
+   "phone is bugged",
+   "wiretap",
+   "wiretapped"
+  ],
+  "cross_genre": true
+ },
+ "point man": {
+  "means": "المنفذ المتقدم / قائد العملية الميداني",
+  "ar": [
+   "رأس الحربة",
+   "المنفذ الرئيسي",
+   "المتقدم"
+  ],
+  "forbidden": [
+   "رجل النقطة"
+  ]
+ },
+ "dead to rights": {
+  "means": "متلبّس دون أدنى مفر",
+  "ar": [
+   "متلبس تماماً",
+   "لا مفر له"
+  ],
+  "forbidden": [
+   "ميت للحقوق"
+  ]
+ },
+ "piece": {
+  "means": "مسدس / سلاح ناري شخصي (في عامية الشرطة والجريمة، لا «قطعة»)",
+  "ar": [
+   "مسدسي",
+   "سلاحه",
+   "السلاح"
+  ],
+  "forbidden": [
+   "قطعة",
+   "قطعتك",
+   "قطعته"
+  ],
+  "variants": [
+   "strap your piece",
+   "my piece",
+   "his piece",
+   "your piece",
+   "carrying a piece"
+  ],
+  "when": [
+   "strap",
+   "strapped",
+   "holster",
+   "trigger",
+   "gun",
+   "shoot",
+   "cops",
+   "loaded",
+   "ammo",
+   "caliber"
+  ],
+  "unless": [
+   "piece of",
+   "pieces",
+   "puzzle",
+   "cake",
+   "pie",
+   "pizza",
+   "paper",
+   "evidence"
+  ]
+ },
+ "collar": {
+  "means": "اعتقال / يقبض على مشتبه (في لغة الشرطة، لا ياقة القميص)",
+  "ar": [
+   "اعتقال",
+   "القبض على"
+  ],
+  "when": [
+   "cop",
+   "precinct",
+   "arrest",
+   "badge",
+   "detective",
+   "bust",
+   "beat",
+   "case"
+  ],
+  "unless": [
+   "shirt",
+   "tie",
+   "dog",
+   "leash",
+   "neck",
+   "priest"
+  ]
+ },
+ "john doe": {
+  "means": "جثة أو شخص مجهول الهوية (اصطلاح قضائي لا يُعرب كاسم حقيقي فقط)",
+  "ar": [
+   "مجهول الهوية",
+   "جثة مجهولة الهوية"
+  ],
+  "variants": [
+   "jane doe"
+  ],
+  "cross_genre": true
+ },
+ "in cold blood": {
+  "means": "بدم بارد / عمداً بلا رحمة",
+  "ar": [
+   "بدم بارد",
+   "عن عمد"
+  ],
+  "variants": [
+   "cold blood",
+   "cold-blooded"
+  ],
+  "cross_genre": true
+ },
+ "on the run": {
+  "means": "هارب وملاحَق من القانون",
+  "ar": [
+   "هارب",
+   "طريد العدالة"
+  ],
+  "cross_genre": true
+ },
+ "internal affairs": {
+  "means": "قسم الشؤون الداخلية (رقابة الشرطة)",
+  "ar": [
+   "الشؤون الداخلية"
+  ]
+ },
+ "safe house": {
+  "means": "مخبأ سري آمن",
+  "ar": [
+   "مخبأ آمن",
+   "بيت آمن"
+  ]
+ },
+ "perp": {
+  "means": "المشتبه به / الجاني",
+  "ar": [
+   "المشتبه به",
+   "الجاني"
+  ],
+  "variants": [
+   "perps",
+   "perp walk"
+  ]
+ },
+ "APB": {
+  "means": "تعميم أمني للبحث عن مشتبه",
+  "ar": [
+   "تعميم",
+   "نشرة بحث"
+  ]
+ },
+ "DOA": {
+  "means": "وصل ميتاً (Dead On Arrival)",
+  "ar": [
+   "وصل ميتاً"
+  ],
+  "cross_genre": true
+ },
+ "plead the fifth": {
+  "means": "يرفض الإجابة والتزام الصمت بحكم التعديل الخامس",
+  "ar": [
+   "أرفض الإجابة",
+   "ألتزم الصمت"
+  ],
+  "variants": [
+   "pleads the fifth",
+   "pleaded the fifth",
+   "pleading the fifth",
+   "took the fifth",
+   "take the fifth",
+   "plead the 5th"
+  ],
+  "cross_genre": true
+ },
+ "lawyer up": {
+  "means": "يطلب محامياً ويمتنع عن الكلام",
+  "ar": [
+   "طلب محامياً",
+   "اطلب محامياً"
+  ],
+  "variants": [
+   "lawyered up",
+   "lawyering up"
+  ],
+  "cross_genre": true
+ },
+ "read him his rights": {
+  "means": "يتلو عليه حقوقه القانونية عند القبض",
+  "ar": [
+   "تلا عليه حقوقه"
+  ],
+  "variants": [
+   "read her her rights",
+   "read them their rights",
+   "read you your rights",
+   "mirandize"
+  ]
+ },
+ "the feds": {
+  "means": "الفيدراليون (المباحث الفيدرالية)",
+  "ar": [
+   "الفيدراليون"
+  ],
+  "variants": [
+   "feds"
+  ]
+ },
+ "rookie": {
+  "means": "شرطي مستجد / مبتدئ",
+  "ar": [
+   "مستجد",
+   "مبتدئ"
+  ]
+ },
+ "lieu": {
+  "means": "اختصار «ملازم» في مخاطبة الشرطة",
+  "ar": [
+   "يا ملازم",
+   "حضرة الملازم"
+  ]
+ },
+ "precinct": {
+  "means": "قسم الشرطة / المخفر",
+  "ar": [
+   "المخفر",
+   "قسم الشرطة"
+  ]
+ },
+ "alibi": {
+  "means": "حجة غياب / دليل وجود في مكان آخر",
+  "ar": [
+   "حجة غياب",
+   "إثبات غياب"
+  ]
+ },
+ "kingpin": {
+  "means": "زعيم العصابة الأكبر",
+  "ar": [
+   "زعيم العصابة"
+  ],
+  "variants": [
+   "turf war",
+   "inside job",
+   "priors"
+  ]
+ },
+ "back on the street": {
+  "means": "خرج من الحجز وعاد طليقاً إلى الشارع (لا يبقى في السجن)",
+  "ar": [
+   "سيعودون إلى الشارع",
+   "سيُطلق سراحهم"
+  ],
+  "forbidden": [
+   "ستصادر",
+   "تُصادر",
+   "ستدور"
+  ],
+  "variants": [
+   "back on the streets",
+   "be on the street",
+   "be back out",
+   "out on the street"
+  ]
+ },
+ "get revolved": {
+  "means": "يُطلق سراحهم بسرعة ويعودون للشارع (من «الباب الدوّار» في المخفر): لا مصادرة ولا دوران",
+  "ar": [
+   "سيُطلق سراحهم",
+   "سيعودون إلى الشارع"
+  ],
+  "forbidden": [
+   "ستدور",
+   "تدور",
+   "ستصادر",
+   "تُصادر"
+  ],
+  "variants": [
+   "revolved",
+   "revolving door",
+   "get revolved out"
+  ],
+  "unless": [
+   "planet",
+   "sun",
+   "orbit",
+   "around the"
+  ]
+ }
+}
