@@ -1045,5 +1045,168 @@
    "financial"
   ],
   "cross_genre": true
+ },
+ "lost your mind": {
+  "means": "فقدتَ عقلك / جننتَ (لا «أضعت عقلك»)",
+  "ar": [
+   "جننت",
+   "فقدت عقلك",
+   "أفقدت عقلك"
+  ],
+  "forbidden": [
+   "أضعت عقلك",
+   "فقدت ذهنك"
+  ],
+  "variants": [
+   "lose your mind",
+   "losing your mind",
+   "out of your mind",
+   "lost my mind",
+   "out of my mind",
+   "lost his mind"
+  ],
+  "cross_genre": true
+ },
+ "make up your mind": {
+  "means": "اتخذ قرارك / احسم أمرك (لا «اصنع عقلك»)",
+  "ar": [
+   "اتخذ قرارك",
+   "احسم أمرك",
+   "اتخاذ القرار"
+  ],
+  "forbidden": [
+   "اصنع عقلك"
+  ],
+  "variants": [
+   "make up my mind",
+   "made up my mind",
+   "made up his mind",
+   "make up his mind"
+  ],
+  "cross_genre": true
+ },
+ "none of your business": {
+  "means": "ليس من شأنك (لا «لا شيء من عملك»)",
+  "ar": [
+   "ليس من شأنك",
+   "لا شأن لك"
+  ],
+  "forbidden": [
+   "من عملك",
+   "من تجارتك"
+  ],
+  "variants": [
+   "none of my business",
+   "none of his business",
+   "none of her business",
+   "mind your own business"
+  ],
+  "cross_genre": true
+ },
+ "cross the line": {
+  "means": "يتجاوز حدوده (لا «يعبر الخط»)",
+  "ar": [
+   "يتجاوز حدوده",
+   "تجاوزت حدودك",
+   "تخطى الحدود"
+  ],
+  "forbidden": [
+   "يعبر الخط",
+   "عبر الخط"
+  ],
+  "variants": [
+   "crossed the line",
+   "crossing the line",
+   "crosses the line"
+  ],
+  "cross_genre": true
+ },
+ "no offense": {
+  "means": "بلا إهانة / لا تؤاخذني (لا «لا هجوم»)",
+  "ar": [
+   "لا تؤاخذني",
+   "بلا إهانة",
+   "عفواً"
+  ],
+  "forbidden": [
+   "لا هجوم"
+  ],
+  "variants": [
+   "no offence"
+  ],
+  "cross_genre": true
+ },
+ "fair enough": {
+  "means": "حسناً / معقول / مقبول (لا «عدل بما يكفي»)",
+  "ar": [
+   "معقول",
+   "حسناً",
+   "مقبول"
+  ],
+  "forbidden": [
+   "عدل بما يكفي",
+   "عادل بما يكفي"
+  ],
+  "cross_genre": true
+ },
+ "head start": {
+  "means": "أفضلية / سبق زمني (لا «بداية رأس»)",
+  "ar": [
+   "أفضلية",
+   "سبق"
+  ],
+  "forbidden": [
+   "بداية رأس"
+  ],
+  "cross_genre": true
+ },
+ "pain in the ass": {
+  "means": "مزعج جداً / مصدر إزعاج (لا «ألم في المؤخرة/الرقبة»)",
+  "ar": [
+   "مزعج جداً",
+   "مصدر إزعاج",
+   "مزعج"
+  ],
+  "forbidden": [
+   "ألم في المؤخرة",
+   "ألم في الرقبة"
+  ],
+  "variants": [
+   "pain in the neck",
+   "pain in the butt"
+  ],
+  "cross_genre": true
+ },
+ "screwed up": {
+  "means": "أفسد الأمر / أخطأ فادحاً (لا «برغي»)",
+  "ar": [
+   "أفسد الأمر",
+   "أخطأ",
+   "أفسدت"
+  ],
+  "forbidden": [
+   "برغي",
+   "مسمار"
+  ],
+  "variants": [
+   "screw up",
+   "screwing up",
+   "messed up",
+   "mess up",
+   "messing up"
+  ],
+  "cross_genre": true
+ },
+ "cut the bullshit": {
+  "means": "كفّ عن الهراء / دعنا من الكذب",
+  "ar": [
+   "كف عن الهراء",
+   "دعك من الهراء"
+  ],
+  "variants": [
+   "cut the crap",
+   "cut the shit"
+  ],
+  "cross_genre": true
  }
 }

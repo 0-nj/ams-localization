@@ -799,5 +799,29 @@
    "movie",
    "sound"
   ]
+ },
+ "blackmail": {
+  "means": "ابتزاز / يبتز",
+  "ar": [
+   "ابتزاز",
+   "يبتز",
+   "ابتز"
+  ],
+  "variants": [
+   "blackmailed",
+   "blackmailing",
+   "blackmails"
+  ]
+ },
+ "dead end": {
+  "means": "طريق مسدود (في التحقيق، لا «نهاية ميتة»)",
+  "ar": [
+   "طريق مسدود",
+   "طريقاً مسدوداً"
+  ],
+  "forbidden": [
+   "نهاية ميتة"
+  ],
+  "cross_genre": true
  }
 }

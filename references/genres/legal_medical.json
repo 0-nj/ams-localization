@@ -558,5 +558,53 @@
   "variants": [
    "testimonies"
   ]
+ },
+ "plead guilty": {
+  "means": "يقرّ بالذنب أمام المحكمة",
+  "ar": [
+   "يقر بالذنب",
+   "أقر بالذنب"
+  ],
+  "variants": [
+   "pleads guilty",
+   "pleaded guilty",
+   "pled guilty"
+  ]
+ },
+ "plead not guilty": {
+  "means": "يدفع ببراءته أمام المحكمة",
+  "ar": [
+   "يدفع ببراءته",
+   "غير مذنب"
+  ],
+  "variants": [
+   "pleads not guilty",
+   "pleaded not guilty"
+  ]
+ },
+ "burden of proof": {
+  "means": "عبء الإثبات / البيّنة على من ادّعى",
+  "ar": [
+   "عبء الإثبات",
+   "البينة على من ادعى"
+  ]
+ },
+ "for the record": {
+  "means": "للعلم / للتوثيق / للمحضر",
+  "ar": [
+   "للتوثيق",
+   "للمحضر",
+   "للعلم"
+  ],
+  "forbidden": [
+   "للسجل"
+  ]
+ },
+ "life sentence": {
+  "means": "حكم بالسجن المؤبد / مدى الحياة",
+  "ar": [
+   "السجن المؤبد",
+   "السجن مدى الحياة"
+  ]
  }
 }
