@@ -984,5 +984,66 @@
    "turns down"
   ],
   "cross_genre": true
+ },
+ "take the fall": {
+  "means": "يتحمّل العواقب / يقع كبش فداء بدلاً من غيره (لا «يأخذ السقوط»)",
+  "ar": [
+   "يتحمل العواقب",
+   "يتحمل المسؤولية",
+   "يقع كبش فداء"
+  ],
+  "forbidden": [
+   "يأخذ السقوط",
+   "تأخذ السقوط"
+  ],
+  "variants": [
+   "took the fall",
+   "taking the fall",
+   "takes the fall"
+  ],
+  "cross_genre": true
+ },
+ "on the same page": {
+  "means": "متفقان / على رأي واحد (لا «على نفس الصفحة» حرفياً)",
+  "ar": [
+   "متفقين",
+   "على اتفاق",
+   "متفقان"
+  ],
+  "forbidden": [
+   "نفس الصفحة"
+  ],
+  "cross_genre": true
+ },
+ "off the hook": {
+  "means": "ينجو من المأزق أو العقاب (إلا في سياق الهاتف: سماعة مرفوعة)",
+  "ar": [
+   "يخلصني",
+   "ينجو من العقاب",
+   "ينجو من الورطة"
+  ],
+  "unless": [
+   "phone",
+   "telephone",
+   "receiver",
+   "call"
+  ],
+  "cross_genre": true
+ },
+ "bottom line": {
+  "means": "الخلاصة / الزبدة / النتيجة النهائية",
+  "ar": [
+   "الخلاصة",
+   "النتيجة",
+   "الأهم"
+  ],
+  "unless": [
+   "profit",
+   "budget",
+   "revenue",
+   "margin",
+   "financial"
+  ],
+  "cross_genre": true
  }
 }

@@ -1,364 +1,388 @@
 {
-  "_about": "Science fiction, space travel and cyberpunk vocabulary. Supports variants/when/unless/cross_genre.",
-  "cloaking device": {
-    "means": "جهاز التخفي والتمويه البصري",
-    "ar": [
-      "جهاز التخفي"
-    ],
-    "forbidden": [
-      "عباءة",
-      "جهاز العباءة"
-    ],
-    "variants": [
-      "cloaked",
-      "cloak engaged",
-      "decloak"
-    ]
-  },
-  "tractor beam": {
-    "means": "شعاع الجذب والمغناطيس الفضائي",
-    "ar": [
-      "شعاع الجذب"
-    ],
-    "forbidden": [
-      "جرار"
-    ]
-  },
-  "docking": {
-    "means": "الالتحام الفضائي بين مركبتين",
-    "ar": [
-      "الالتحام",
-      "منصة الالتحام"
-    ],
-    "forbidden": [
-      "رصيف",
-      "خليج الإرساء"
-    ],
-    "variants": [
-      "docking bay",
-      "dock with",
-      "docked"
-    ],
-    "unless": [
-      "boat",
-      "shipyard",
-      "harbor",
-      "harbour",
-      "pier",
-      "marina",
-      "lake",
-      "yacht"
-    ]
-  },
-  "airlock": {
-    "means": "غرفة معادلة الضغط / العزل الجوي",
-    "ar": [
-      "غرفة معادلة الضغط",
-      "حجرة العزل"
-    ],
-    "forbidden": [
-      "قفل الهواء"
-    ],
-    "variants": [
-      "air lock"
-    ]
-  },
-  "escape pod": {
-    "means": "كبسولة النجاة الفضائية",
-    "ar": [
-      "كبسولة النجاة"
-    ],
-    "forbidden": [
-      "قرنة",
-      "جراب"
-    ],
-    "variants": [
-      "escape pods"
-    ]
-  },
-  "abort the mission": {
-    "means": "ألغوا المهمة فوراً",
-    "ar": [
-      "ألغوا المهمة"
-    ],
-    "forbidden": [
-      "اجهاض"
-    ],
-    "variants": [
-      "abort mission"
-    ]
-  },
-  "t-minus": {
-    "means": "العد التنازلي للإطلاق",
-    "ar": [
-      "العد التنازلي: ..."
-    ],
-    "forbidden": [
-      "تي ناقص"
-    ]
-  },
-  "beam me up": {
-    "means": "انقلني بالشعاع (الانتقال الآني إلى السفينة)",
-    "ar": [
-      "انقلني فوراً",
-      "ارفعني بالشعاع"
-    ],
-    "forbidden": [
-      "عارضة"
-    ],
-    "variants": [
-      "beam us up",
-      "beam him up",
-      "beam her up",
-      "beam down",
-      "transport up"
-    ]
-  },
-  "warp speed": {
-    "means": "سرعة الالتواء (أسرع من الضوء)",
-    "ar": [
-      "سرعة الالتواء"
-    ],
-    "variants": [
-      "warp drive",
-      "go to warp",
-      "warp factor"
-    ]
-  },
-  "light-year": {
-    "means": "سنة ضوئية (وحدة مسافة فلكية، لا زمن!)",
-    "ar": [
-      "سنة ضوئية"
-    ],
-    "variants": [
-      "light-years",
-      "light year",
-      "light years"
-    ],
-    "cross_genre": true
-  },
-  "hyperspace": {
-    "means": "الفضاء الفائق",
-    "ar": [
-      "الفضاء الفائق"
-    ],
-    "variants": [
-      "hyperdrive"
-    ]
-  },
-  "wormhole": {
-    "means": "ثقب دودي (ممر عبر الزمكان)",
-    "ar": [
-      "ثقب دودي"
-    ],
-    "variants": [
-      "wormholes"
-    ]
-  },
-  "hull breach": {
-    "means": "اختراق / تصدّع في هيكل السفينة",
-    "ar": [
-      "اختراق في الهيكل",
-      "تصدّع الهيكل"
-    ],
-    "variants": [
-      "breach in the hull"
-    ]
-  },
-  "force field": {
-    "means": "حقل طاقة حاجز / درع طاقة",
-    "ar": [
-      "حقل طاقة",
-      "درع طاقة"
-    ],
-    "variants": [
-      "forcefield"
-    ]
-  },
-  "cryosleep": {
-    "means": "السبات التجميدي طويل الأمد",
-    "ar": [
-      "السبات التجميدي",
-      "كبسولة السبات"
-    ],
-    "variants": [
-      "cryo-sleep",
-      "cryogenic",
-      "stasis pod",
-      "hypersleep",
-      "cryo pod"
-    ]
-  },
-  "red alert": {
-    "means": "الإنذار الأحمر / حالة التأهب القصوى",
-    "ar": [
-      "إنذار أحمر",
-      "استنفار قصوى"
-    ]
-  },
-  "self-destruct": {
-    "means": "التدمير الذاتي",
-    "ar": [
-      "تدمير ذاتي"
-    ],
-    "variants": [
-      "self destruct"
-    ]
-  },
-  "liftoff": {
-    "means": "الإقلاع (انطلاق الصاروخ)",
-    "ar": [
-      "الإقلاع"
-    ],
-    "variants": [
-      "lift off"
-    ]
-  },
-  "re-entry": {
-    "means": "العودة واختراق الغلاف الجوي",
-    "ar": [
-      "العودة للغلاف الجوي"
-    ],
-    "variants": [
-      "reentry"
-    ]
-  },
-  "earthling": {
-    "means": "كائن من كوكب الأرض",
-    "ar": [
-      "أرضي",
-      "بشري"
-    ],
-    "variants": [
-      "earthlings"
-    ]
-  },
-  "first contact": {
-    "means": "أول تواصل مع حضارة فضائية",
-    "ar": [
-      "أول تواصل"
-    ]
-  },
-  "set phasers to stun": {
-    "means": "اضبطوا الأسلحة على وضع الصعق",
-    "ar": [
-      "اضبطوا الأسلحة على الصعق"
-    ]
-  },
-  "shields up": {
-    "means": "ارفعوا الدروع الواقية",
-    "ar": [
-      "ارفعوا الدروع"
-    ],
-    "variants": [
-      "deflector shields"
-    ]
-  },
-  "mothership": {
-    "means": "السفينة الأم",
-    "ar": [
-      "السفينة الأم"
-    ],
-    "variants": [
-      "mother ship"
-    ]
-  },
-  "android": {
-    "means": "آلي بشري الشكل",
-    "ar": [
-      "آلي",
-      "روبوت بشري"
-    ],
-    "unless": [
-      "phone",
-      "tablet",
-      "samsung",
-      "google",
-      "app"
-    ]
-  },
-  "cyborg": {
-    "means": "سايبورغ (كائن حي بأجزاء آلية)",
-    "ar": [
-      "سايبورغ",
-      "إنسان آلي هجين"
-    ]
-  },
-  "sentient": {
-    "means": "كائن واعٍ ومدرك",
-    "ar": [
-      "كائن واعٍ",
-      "مدرك"
-    ]
-  },
-  "terraforming": {
-    "means": "استصلاح الكوكب ليصبح صالحاً للحياة",
-    "ar": [
-      "تأهيل الكوكب للحياة"
-    ]
-  },
-  "black hole": {
-    "means": "ثقب أسود",
-    "ar": [
-      "ثقب أسود"
-    ]
-  },
-  "event horizon": {
-    "means": "أفق الحدث",
-    "ar": [
-      "أفق الحدث"
-    ]
-  },
-  "parallel universe": {
-    "means": "كون موازٍ",
-    "ar": [
-      "كون موازٍ"
-    ],
-    "variants": [
-      "multiverse"
-    ]
-  },
-  "time loop": {
-    "means": "حلقة زمنية متكررة",
-    "ar": [
-      "حلقة زمنية"
-    ]
-  },
-  "paradox": {
-    "means": "مفارقة (زمنية/منطقية)",
-    "ar": [
-      "مفارقة"
-    ]
-  },
-  "hologram": {
-    "means": "صورة مجسّمة (هولوغرام)",
-    "ar": [
-      "صورة مجسمة",
-      "هولوغرام"
-    ]
-  },
-  "telekinesis": {
-    "means": "التحريك الذهني للأشياء عن بُعد",
-    "ar": [
-      "التحريك الذهني"
-    ]
-  },
-  "the bridge": {
-    "means": "في السفن الفضائية/الحربية: جسر وقمرة القيادة (لا جسر نهر)",
-    "ar": [
-      "جسر القيادة",
-      "قمرة القيادة"
-    ],
-    "when": [
-      "captain",
-      "ship",
-      "starship",
-      "helm",
-      "deck",
-      "crew",
-      "shields",
-      "warp",
-      "report to the bridge"
-    ]
-  }
+ "_about": "Science fiction, space travel and cyberpunk vocabulary. Supports variants/when/unless/cross_genre.",
+ "cloaking device": {
+  "means": "جهاز التخفي والتمويه البصري",
+  "ar": [
+   "جهاز التخفي"
+  ],
+  "forbidden": [
+   "عباءة",
+   "جهاز العباءة"
+  ],
+  "variants": [
+   "cloaked",
+   "cloak engaged",
+   "decloak"
+  ]
+ },
+ "tractor beam": {
+  "means": "شعاع الجذب والمغناطيس الفضائي",
+  "ar": [
+   "شعاع الجذب"
+  ],
+  "forbidden": [
+   "جرار"
+  ]
+ },
+ "docking": {
+  "means": "الالتحام الفضائي بين مركبتين",
+  "ar": [
+   "الالتحام",
+   "منصة الالتحام"
+  ],
+  "forbidden": [
+   "رصيف",
+   "خليج الإرساء"
+  ],
+  "variants": [
+   "docking bay",
+   "dock with",
+   "docked"
+  ],
+  "unless": [
+   "boat",
+   "shipyard",
+   "harbor",
+   "harbour",
+   "pier",
+   "marina",
+   "lake",
+   "yacht"
+  ]
+ },
+ "airlock": {
+  "means": "غرفة معادلة الضغط / العزل الجوي",
+  "ar": [
+   "غرفة معادلة الضغط",
+   "حجرة العزل"
+  ],
+  "forbidden": [
+   "قفل الهواء"
+  ],
+  "variants": [
+   "air lock"
+  ]
+ },
+ "escape pod": {
+  "means": "كبسولة النجاة الفضائية",
+  "ar": [
+   "كبسولة النجاة"
+  ],
+  "forbidden": [
+   "قرنة",
+   "جراب"
+  ],
+  "variants": [
+   "escape pods"
+  ]
+ },
+ "abort the mission": {
+  "means": "ألغوا المهمة فوراً",
+  "ar": [
+   "ألغوا المهمة"
+  ],
+  "forbidden": [
+   "اجهاض"
+  ],
+  "variants": [
+   "abort mission"
+  ]
+ },
+ "t-minus": {
+  "means": "العد التنازلي للإطلاق",
+  "ar": [
+   "العد التنازلي: ..."
+  ],
+  "forbidden": [
+   "تي ناقص"
+  ]
+ },
+ "beam me up": {
+  "means": "انقلني بالشعاع (الانتقال الآني إلى السفينة)",
+  "ar": [
+   "انقلني فوراً",
+   "ارفعني بالشعاع"
+  ],
+  "forbidden": [
+   "عارضة"
+  ],
+  "variants": [
+   "beam us up",
+   "beam him up",
+   "beam her up",
+   "beam down",
+   "transport up"
+  ]
+ },
+ "warp speed": {
+  "means": "سرعة الالتواء (أسرع من الضوء)",
+  "ar": [
+   "سرعة الالتواء"
+  ],
+  "variants": [
+   "warp drive",
+   "go to warp",
+   "warp factor"
+  ]
+ },
+ "light-year": {
+  "means": "سنة ضوئية (وحدة مسافة فلكية، لا زمن!)",
+  "ar": [
+   "سنة ضوئية"
+  ],
+  "variants": [
+   "light-years",
+   "light year",
+   "light years"
+  ],
+  "cross_genre": true
+ },
+ "hyperspace": {
+  "means": "الفضاء الفائق",
+  "ar": [
+   "الفضاء الفائق"
+  ],
+  "variants": [
+   "hyperdrive"
+  ]
+ },
+ "wormhole": {
+  "means": "ثقب دودي (ممر عبر الزمكان)",
+  "ar": [
+   "ثقب دودي"
+  ],
+  "variants": [
+   "wormholes"
+  ]
+ },
+ "hull breach": {
+  "means": "اختراق / تصدّع في هيكل السفينة",
+  "ar": [
+   "اختراق في الهيكل",
+   "تصدّع الهيكل"
+  ],
+  "variants": [
+   "breach in the hull"
+  ]
+ },
+ "force field": {
+  "means": "حقل طاقة حاجز / درع طاقة",
+  "ar": [
+   "حقل طاقة",
+   "درع طاقة"
+  ],
+  "variants": [
+   "forcefield"
+  ]
+ },
+ "cryosleep": {
+  "means": "السبات التجميدي طويل الأمد",
+  "ar": [
+   "السبات التجميدي",
+   "كبسولة السبات"
+  ],
+  "variants": [
+   "cryo-sleep",
+   "cryogenic",
+   "stasis pod",
+   "hypersleep",
+   "cryo pod"
+  ]
+ },
+ "red alert": {
+  "means": "الإنذار الأحمر / حالة التأهب القصوى",
+  "ar": [
+   "إنذار أحمر",
+   "استنفار قصوى"
+  ]
+ },
+ "self-destruct": {
+  "means": "التدمير الذاتي",
+  "ar": [
+   "تدمير ذاتي"
+  ],
+  "variants": [
+   "self destruct"
+  ]
+ },
+ "liftoff": {
+  "means": "الإقلاع (انطلاق الصاروخ)",
+  "ar": [
+   "الإقلاع"
+  ],
+  "variants": [
+   "lift off"
+  ]
+ },
+ "re-entry": {
+  "means": "العودة واختراق الغلاف الجوي",
+  "ar": [
+   "العودة للغلاف الجوي"
+  ],
+  "variants": [
+   "reentry"
+  ]
+ },
+ "earthling": {
+  "means": "كائن من كوكب الأرض",
+  "ar": [
+   "أرضي",
+   "بشري"
+  ],
+  "variants": [
+   "earthlings"
+  ]
+ },
+ "first contact": {
+  "means": "أول تواصل مع حضارة فضائية",
+  "ar": [
+   "أول تواصل"
+  ]
+ },
+ "set phasers to stun": {
+  "means": "اضبطوا الأسلحة على وضع الصعق",
+  "ar": [
+   "اضبطوا الأسلحة على الصعق"
+  ]
+ },
+ "shields up": {
+  "means": "ارفعوا الدروع الواقية",
+  "ar": [
+   "ارفعوا الدروع"
+  ],
+  "variants": [
+   "deflector shields"
+  ]
+ },
+ "mothership": {
+  "means": "السفينة الأم",
+  "ar": [
+   "السفينة الأم"
+  ],
+  "variants": [
+   "mother ship"
+  ]
+ },
+ "android": {
+  "means": "آلي بشري الشكل",
+  "ar": [
+   "آلي",
+   "روبوت بشري"
+  ],
+  "unless": [
+   "phone",
+   "tablet",
+   "samsung",
+   "google",
+   "app"
+  ]
+ },
+ "cyborg": {
+  "means": "سايبورغ (كائن حي بأجزاء آلية)",
+  "ar": [
+   "سايبورغ",
+   "إنسان آلي هجين"
+  ]
+ },
+ "sentient": {
+  "means": "كائن واعٍ ومدرك",
+  "ar": [
+   "كائن واعٍ",
+   "مدرك"
+  ]
+ },
+ "terraforming": {
+  "means": "استصلاح الكوكب ليصبح صالحاً للحياة",
+  "ar": [
+   "تأهيل الكوكب للحياة"
+  ]
+ },
+ "black hole": {
+  "means": "ثقب أسود",
+  "ar": [
+   "ثقب أسود"
+  ]
+ },
+ "event horizon": {
+  "means": "أفق الحدث",
+  "ar": [
+   "أفق الحدث"
+  ]
+ },
+ "parallel universe": {
+  "means": "كون موازٍ",
+  "ar": [
+   "كون موازٍ"
+  ],
+  "variants": [
+   "multiverse"
+  ]
+ },
+ "time loop": {
+  "means": "حلقة زمنية متكررة",
+  "ar": [
+   "حلقة زمنية"
+  ]
+ },
+ "paradox": {
+  "means": "مفارقة (زمنية/منطقية)",
+  "ar": [
+   "مفارقة"
+  ]
+ },
+ "hologram": {
+  "means": "صورة مجسّمة (هولوغرام)",
+  "ar": [
+   "صورة مجسمة",
+   "هولوغرام"
+  ]
+ },
+ "telekinesis": {
+  "means": "التحريك الذهني للأشياء عن بُعد",
+  "ar": [
+   "التحريك الذهني"
+  ]
+ },
+ "the bridge": {
+  "means": "في السفن الفضائية/الحربية: جسر وقمرة القيادة (لا جسر نهر)",
+  "ar": [
+   "جسر القيادة",
+   "قمرة القيادة"
+  ],
+  "when": [
+   "captain",
+   "ship",
+   "starship",
+   "helm",
+   "deck",
+   "crew",
+   "shields",
+   "warp",
+   "report to the bridge"
+  ]
+ },
+ "glitch": {
+  "means": "خلل تقني / عطل طارئ",
+  "ar": [
+   "خلل",
+   "عطل"
+  ],
+  "variants": [
+   "glitches",
+   "glitching"
+  ]
+ },
+ "evacuate": {
+  "means": "إخلاء / إجلاء الموقع",
+  "ar": [
+   "إخلاء",
+   "إجلاء",
+   "أخلوا"
+  ],
+  "variants": [
+   "evacuated",
+   "evacuating",
+   "evacuation"
+  ]
+ }
 }

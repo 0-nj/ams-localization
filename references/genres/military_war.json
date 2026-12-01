@@ -539,5 +539,82 @@
   "variants": [
    "paratroopers"
   ]
+ },
+ "chain of command": {
+  "means": "التسلسل القيادي / التسلسل الهرمي للقيادة",
+  "ar": [
+   "التسلسل القيادي",
+   "التسلسل الهرمي"
+  ]
+ },
+ "dishonorable discharge": {
+  "means": "تسريح مخزٍ / تسريح غير مشرف من الخدمة العسكرية",
+  "ar": [
+   "تسريح مخزٍ",
+   "تسريح غير مشرف"
+  ]
+ },
+ "flank": {
+  "means": "جناح التشكيل العسكري (الأيمن أو الأيسر)",
+  "ar": [
+   "جناح",
+   "الجناح"
+  ],
+  "variants": [
+   "flanks",
+   "flanking",
+   "flanked"
+  ]
+ },
+ "trench": {
+  "means": "خندق قتالي",
+  "ar": [
+   "خندق",
+   "الخندق",
+   "الخنادق"
+  ],
+  "variants": [
+   "trenches"
+  ]
+ },
+ "bunker": {
+  "means": "مخبأ محصن / دشمة",
+  "ar": [
+   "مخبأ",
+   "المخبأ المحصن"
+  ],
+  "variants": [
+   "bunkers"
+  ]
+ },
+ "ceasefire": {
+  "means": "وقف إطلاق النار",
+  "ar": [
+   "وقف إطلاق النار"
+  ],
+  "variants": [
+   "cease-fire"
+  ]
+ },
+ "ambush": {
+  "means": "كمين عسكري",
+  "ar": [
+   "كمين",
+   "فخ"
+  ],
+  "variants": [
+   "ambushes",
+   "ambushed"
+  ]
+ },
+ "sniper": {
+  "means": "قناص",
+  "ar": [
+   "قناص",
+   "قناصاً"
+  ],
+  "variants": [
+   "snipers"
+  ]
  }
 }
