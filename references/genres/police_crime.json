@@ -694,5 +694,110 @@
    "orbit",
    "around the"
   ]
+ },
+ "wiretap": {
+  "means": "تنصّت على المكالمات / جهاز تنصت",
+  "ar": [
+   "تنصت",
+   "أجهزة تنصت"
+  ],
+  "variants": [
+   "wiretaps",
+   "wiretapped",
+   "wiretapping"
+  ]
+ },
+ "search warrant": {
+  "means": "مذكرة تفتيش / إذن تفتيش",
+  "ar": [
+   "مذكرة تفتيش",
+   "إذن تفتيش"
+  ],
+  "variants": [
+   "search warrants"
+  ]
+ },
+ "informant": {
+  "means": "مُخبر (يتعاون مع الشرطة)",
+  "ar": [
+   "مخبر",
+   "مُخبر",
+   "مخبرين"
+  ],
+  "variants": [
+   "informants",
+   "confidential informant"
+  ]
+ },
+ "snitch": {
+  "means": "مُخبر / واشٍ، أو يشي بأحد",
+  "ar": [
+   "مخبر",
+   "واشٍ",
+   "يشي",
+   "وشى"
+  ],
+  "variants": [
+   "snitches",
+   "snitching",
+   "snitched"
+  ]
+ },
+ "stash": {
+  "means": "مخبأ (للمخدرات أو المال أو السلاح) أو يخبئ",
+  "ar": [
+   "مخبأ",
+   "مخبأهم",
+   "يخبئ"
+  ],
+  "variants": [
+   "stashed",
+   "stash house"
+  ]
+ },
+ "plea deal": {
+  "means": "صفقة إقرار بالذنب (لتخفيف الحكم)",
+  "ar": [
+   "صفقة إقرار بالذنب",
+   "تخفيف الحكم"
+  ],
+  "variants": [
+   "plea agreement",
+   "plea bargain"
+  ]
+ },
+ "clip": {
+  "means": "مخزن ذخيرة / مشط رصاص (في سياق السلاح، لا «مشبك» أو «قصاصة»)",
+  "ar": [
+   "مخزن الرصاص",
+   "مخزن الذخيرة",
+   "الرصاصات"
+  ],
+  "forbidden": [
+   "مشبك",
+   "قصاصة"
+  ],
+  "when": [
+   "gun",
+   "pistol",
+   "rifle",
+   "ammo",
+   "bullet",
+   "bullets",
+   "shoot",
+   "shot",
+   "reload",
+   "empty",
+   "magazine"
+  ],
+  "unless": [
+   "fingernail",
+   "nail",
+   "hair",
+   "paper",
+   "video",
+   "movie",
+   "sound"
+  ]
  }
 }

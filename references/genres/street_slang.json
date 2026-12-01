@@ -879,5 +879,110 @@
    "ladies' room",
    "ladies first"
   ]
+ },
+ "ring a bell": {
+  "means": "يبدو مألوفاً / يذكّرني بشيء (لا «يرن جرساً»)",
+  "ar": [
+   "يذكرني بشيء",
+   "يبدو مألوفاً"
+  ],
+  "forbidden": [
+   "يرن جرساً",
+   "يدق جرساً",
+   "جرس"
+  ],
+  "variants": [
+   "rings a bell",
+   "rang a bell",
+   "ring any bells"
+  ],
+  "cross_genre": true
+ },
+ "bail on": {
+  "means": "يتخلى عن شخص / يخذله في اللحظة الأخيرة (لا «كفالة»)",
+  "ar": [
+   "يتخلى عن",
+   "يخذل"
+  ],
+  "forbidden": [
+   "كفالة"
+  ],
+  "variants": [
+   "bailed on",
+   "bailing on",
+   "bails on"
+  ],
+  "cross_genre": true
+ },
+ "give me a break": {
+  "means": "بربّك / كفاك / دعني وشأني (لا «أعطني استراحة» حرفياً في التذمر)",
+  "ar": [
+   "بربك",
+   "كفاك",
+   "دعك من هذا"
+  ],
+  "forbidden": [
+   "أعطني استراحة",
+   "اعطني استراحة",
+   "أعطني عطلة"
+  ],
+  "variants": [
+   "gimme a break"
+  ],
+  "unless": [
+   "lunch",
+   "coffee",
+   "rest",
+   "15 minutes",
+   "ten minutes",
+   "five minutes"
+  ],
+  "cross_genre": true
+ },
+ "get over it": {
+  "means": "يتجاوز الأمر / يتغلّب على الصدمة",
+  "ar": [
+   "تجاوز الأمر",
+   "يتخطى الأمر",
+   "يتغلب على الأمر"
+  ],
+  "variants": [
+   "got over it",
+   "getting over it"
+  ],
+  "cross_genre": true
+ },
+ "turn down": {
+  "means": "يرفض عرضاً أو دعوةً (لا «يخفض»)",
+  "ar": [
+   "يرفض",
+   "رفض"
+  ],
+  "when": [
+   "offer",
+   "invitation",
+   "deal",
+   "job",
+   "money",
+   "million",
+   "thousand",
+   "proposal"
+  ],
+  "unless": [
+   "volume",
+   "music",
+   "tv",
+   "radio",
+   "heat",
+   "ac",
+   "lights",
+   "bed"
+  ],
+  "variants": [
+   "turned down",
+   "turning down",
+   "turns down"
+  ],
+  "cross_genre": true
  }
 }
