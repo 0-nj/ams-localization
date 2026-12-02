@@ -792,15 +792,17 @@
   ]
  },
  "snitch": {
-  "means": "واشٍ / مخبر",
+  "means": "مُخبر / واشٍ، أو يشي بأحد",
   "ar": [
+   "مخبر",
    "واشٍ",
-   "مخبر"
+   "يشي",
+   "وشى"
   ],
   "variants": [
+   "snitches",
    "snitching",
-   "snitched",
-   "snitches"
+   "snitched"
   ]
  },
  "playa": {

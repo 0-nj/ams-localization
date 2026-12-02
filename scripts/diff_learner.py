@@ -13,8 +13,10 @@ extract word-level replacements and classify them:
   - one_off  : single rewrites -> listed, never saved (a one-time edit is not a rule)
 Writes learn_proposals.json. Nothing is saved yet.
 
-Step 2 (apply): after the user approves, apply all or some proposals:
-  --apply learn_proposals.json [--ids 1,3]
+Phrase changes that only switch gender/number (متأكد -> متأكدة, تعرف -> تعرفين) are never proposed:
+they depend on who speaks in that line, a global rule would flag every correct form.
+
+Step 2 (apply): after the user approves, apply the approved proposals (--ids 1,3, or --all):
   glossary.json is backed up to glossary.json.bak before any change;
   rules go to the preferences file (ams_config.json "user_prefs_path",
   default ~/.ams/user_preferences.json).
@@ -22,7 +24,7 @@ arabic_post_qa.py reads that file and flags "UserPref(avoid→prefer)" in future
 
 Usage:
   diff_learner.py learn ams_output.srt user_edited.srt --source en.srt --out learn_proposals.json
-  diff_learner.py apply learn_proposals.json --glossary glossary.json [--ids 1,2]
+  diff_learner.py apply learn_proposals.json --glossary glossary.json --ids 1,2   (or --all)
 """
 import argparse
 import datetime
@@ -80,6 +82,32 @@ def lev(a, b):
 
 def is_arabic_word(t):
     return re.fullmatch(r"[ء-ْٰ]+", t) is not None
+
+
+# gender/number endings swapped on the same stem (جاهزين -> جاهزون، لك -> لكم)
+GN_ENDINGS = {"", "ة", "ي", "ين", "ون", "ان", "ات", "ت", "تم", "تن", "تما", "ا", "وا", "ن",
+              "ك", "كم", "كما", "كن", "ه", "ها", "هم", "هن", "هما"}
+
+
+def inflection_only(o_n, n_n):
+    """True if two normalized words differ only by a short gender/number prefix or ending
+    (أرسل -> أرسلت، متأكد -> متأكدة، جاهزين -> جاهزون، يعرف -> تعرف)."""
+    if not o_n or not n_n or o_n == n_n:
+        return False
+    if (n_n.startswith(o_n) or o_n.startswith(n_n)) and abs(len(n_n) - len(o_n)) <= 2:
+        return True
+    if len(o_n) >= 3 and n_n[1:] == o_n[1:]:
+        return True
+    k = 0
+    while k < min(len(o_n), len(n_n)) and o_n[k] == n_n[k]:
+        k += 1
+    return k >= 3 and o_n[k:] in GN_ENDINGS and n_n[k:] in GN_ENDINGS
+
+
+def phrase_inflection_only(old, new):
+    """Same words, at least one changed only in gender/number (أنت متأكد -> أنتِ متأكدة)."""
+    a, b = normalize_ar(old).split(), normalize_ar(new).split()
+    return len(a) == len(b) and a != b and all(x == y or inflection_only(x, y) for x, y in zip(a, b))
 
 
 def learn(ams_path, edited_path, source_path=None, cfg=None):
@@ -144,7 +172,10 @@ def learn(ams_path, edited_path, source_path=None, cfg=None):
                                   "prefer": new, "count": len(ex), "examples": ex[:3],
                                   "effect": f'glossary: "{src_term}" -> "{new}" (forbid "{old}")'})
                 continue
-        if len(ex) >= 2 and len(normalize_ar(old).strip()) >= 2:  # an insertion («» -> «ريوغا») is no rule
+        if phrase_inflection_only(old, new):
+            # gender/number fix: right for that speaker/addressee only, never a global rule
+            one_offs.append({"avoid": old, "prefer": new, "example": ex[0], "why": "gender/number form"})
+        elif len(ex) >= 2 and len(normalize_ar(old).strip()) >= 2:  # an insertion («» -> «ريوغا») is no rule
             pid += 1
             proposals.append({"id": pid, "kind": "phrase", "avoid": old, "prefer": new, "count": len(ex),
                               "examples": ex[:3],
@@ -163,9 +194,12 @@ def learn(ams_path, edited_path, source_path=None, cfg=None):
 
 
 def apply(proposals_path, glossary_path=None, prefs_path=None, ids=None, cfg=None):
+    """ids: the approved proposal ids, or "all". Nothing is applied without an explicit choice."""
+    if ids is None:
+        raise SystemExit("apply needs the approved proposals: --ids 1,3 (or --all)")
     cfg = cfg or load_config()
     data = json.load(open(proposals_path, "r", encoding="utf-8"))
-    chosen = [p for p in data.get("proposals", []) if ids is None or p["id"] in ids]
+    chosen = [p for p in data.get("proposals", []) if ids == "all" or p["id"] in ids]
     prefs_path = prefs_path or default_prefs_path(cfg)
     today = datetime.date.today().isoformat()
     done = {"glossary": [], "rules": [], "skipped": []}
@@ -231,7 +265,8 @@ def main():
     pa.add_argument("proposals", help="learn_proposals.json")
     pa.add_argument("--glossary", help="glossary.json to update for name proposals")
     pa.add_argument("--prefs", help="Preferences file (default from ams_config.json)")
-    pa.add_argument("--ids", help="Comma-separated proposal ids the user approved (default: all)")
+    pa.add_argument("--ids", help="Comma-separated proposal ids the user approved (or 'all')")
+    pa.add_argument("--all", action="store_true", help="Apply every proposal (the user approved all)")
     args = ap.parse_args()
     cfg = load_config(args.config)
 
@@ -245,7 +280,10 @@ def main():
                                         for p in res["proposals"]],
                           "one_off_edits": len(res["one_off_edits"])}, ensure_ascii=False, indent=2))
     else:
-        ids = {int(x) for x in args.ids.split(",")} if args.ids else None
+        if args.all or (args.ids or "").strip().lower() == "all":
+            ids = "all"
+        else:
+            ids = {int(x) for x in args.ids.split(",") if x.strip()} if args.ids else None
         print(json.dumps(apply(args.proposals, args.glossary, args.prefs, ids, cfg), ensure_ascii=False, indent=2))
 
 
