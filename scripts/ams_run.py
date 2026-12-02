@@ -336,11 +336,15 @@ def cmd_doctor(a):
     return 0
 
 
-def parse_episode(name):
+def parse_episode(name, bare=True):
+    """(season, episode) from a file name. A bare number («Show - 05») counts only when
+    bare=True (a series/anime, or a known season): «Ocean's 11», «Apollo 13» are films."""
     import re
     m = re.search(r"[Ss](\d{1,2})[ ._-]?[Ee](\d{1,3})", name)
     if m:
         return int(m.group(1)), int(m.group(2))
+    if not bare:
+        return None, None
     m = re.search(r"(?:\s-\s|[Ee][Pp]?\.?\s?|\s)0*(\d{1,3})(?=\s*(?:\[|\(|v\d|$|\.))", os.path.splitext(name)[0])
     return (None, int(m.group(1))) if m else (None, None)
 
@@ -364,7 +368,10 @@ def cmd_prepare(a):
     # 1. metadata + draft cast (skipped when already there)
     if a.title and not os.path.exists(os.path.join(folder, "metadata.json")):
         args = [a.title, "--write-dir", folder] + (["--year", a.year] if a.year else []) + \
-               (["--type", a.type] if a.type else [])
+               (["--type", a.type] if a.type else []) + (["--imdb", a.imdb] if a.imdb else [])
+        # an episode's own cast and guest stars (TMDB): explicit --season/--episode, else SxxEyy in the file name
+        ms, me = (a.season, a.episode) if a.season and a.episode else parse_episode(os.path.basename(a.source), False)
+        args += ["--season", ms, "--episode", me] if ms and me else []
         _, md, raw = run("metadata_fetcher.py", *args)
         out["metadata"] = ("ok: fill the empty \"ar\" names in characters_dossier.json"
                            if md and not md.get("error") else f"failed: {((md or {}).get('error') or raw)[-200:]}")
@@ -378,7 +385,10 @@ def cmd_prepare(a):
         oracles += got
         out["helpers_from_video"] = len(got)
     if a.fetch_helpers and not oracles:
-        season, episode = (a.season, a.episode) if (a.season or a.episode) else parse_episode(os.path.basename(a.source))
+        season, episode = a.season, a.episode
+        if not episode:
+            ps, episode = parse_episode(os.path.basename(a.source), a.type in ("tv", "anime") or bool(season))
+            season = season or ps
         args = ["--with-oracle", "--helpers-only", "--primary", a.source, "--out", folder]
         args += ["--query", a.title] if a.title else []
         args += ["--imdb", a.imdb] if a.imdb else []
@@ -457,8 +467,7 @@ def cmd_learn_fixes(a):
         args = ["apply", prop]
         glossary = default_file(folder, "glossary.json") or os.path.join(folder, "glossary.json")
         args += ["--glossary", glossary]
-        if a.apply != "all":
-            args += ["--ids", a.apply]
+        args += ["--ids", a.apply]  # diff_learner apply needs explicit ids or "all"
         _, res, raw = run("diff_learner.py", *args)
         print(json.dumps(res or {"error": raw[-600:]}, ensure_ascii=False, indent=1))
         return 0 if res else 2
