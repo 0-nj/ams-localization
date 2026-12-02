@@ -20,6 +20,9 @@ Open only the section you need. SKILL.md has the everyday workflow.
 `python scripts/ams_run.py prepare <source> [options]` runs, in order, only what was asked:
 - `--title "<title>" [--year Y] [--type anime|movie|tv]`: `metadata.json` + draft `characters_dossier.json`
   (fill only the empty `"ar"` names; delete characters who never speak). Skipped if `metadata.json` exists.
+  `--imdb tt…` picks the exact title on TMDB; with `--season/--episode` (or SxxEyy in the file name) that
+  episode's cast and guest stars come first. Unnamed roles ("Nurse", "Guard #2") are left out, and animation
+  on TMDB gets no genders (they are the voice actors'): AniList, MAL or the user fills them.
   Anime: AniList first; a gender it lacks comes from the character's description (never from the voice actor),
   then from MyAnimeList (Jikan, no key) when genders are still unknown or few characters were found.
   Without a title, write both by hand:

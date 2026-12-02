@@ -337,12 +337,74 @@ def _year(r):
     return int(d[:4]) if d[:4].isdigit() else None
 
 
-def fetch_tmdb(title, media_type="multi", year=None, media_id=None, max_chars=60):
+# Role words that are not names: a character made only of these is an unnamed role ("Nurse", "Guard #2",
+# "Old Man", "Chad's Girlfriend") and its gender would be applied to every nurse or guard in the film.
+GENERIC_ROLE_WORDS = set((
+    "man woman men women boy girl kid child children baby guy lady old young little big older younger nurse doctor "
+    "officer police cop guard soldier agent detective sergeant captain lieutenant waiter waitress bartender driver "
+    "reporter patient student teacher customer clerk receptionist neighbor neighbour stranger passenger pilot priest "
+    "judge lawyer prisoner inmate thug henchman security bouncer worker mother father husband wife son daughter friend "
+    "dancer singer host announcer narrator voice self himself herself themselves various additional background crowd "
+    "member members girlfriend boyfriend messenger jock bus emt paramedic the a an of at in on and").split())
+
+
+def character_name(raw):
+    """The character's own name, or "" for an unnamed role ("Nurse", "Guard #2", "Gus' Messenger", "Self")."""
+    if not isinstance(raw, str):
+        return ""
+    name = re.sub(r"(?i)\((?:voice|uncredited|archive footage|credit only)[^)]*\)", "", raw)
+    name = re.sub(r"\s+", " ", re.split(r"\s+/\s+", name)[0]).replace('"', "").strip()
+    if not name or len(name) > 40 or re.search(r"[#\d]", name) \
+            or re.match(r"(?i)(?:self|himself|herself|themselves|narrator)\b", name):
+        return ""
+    words = [w for w in re.sub(r"[.,'\"()\u201c\u201d-]", " ", name.lower()).split() if w]
+    # a role named after someone else ("Chad's Girlfriend", "Gus' Messenger") or only initials ("E.M.T.")
+    if re.search(r"\w(?:'s|s')\s", name) or not any(len(w) >= 3 for w in words):
+        return ""
+    if all(w in GENERIC_ROLE_WORDS for w in words) or not any(ch.isupper() for ch in name):
+        return ""
+    return name
+
+
+def _tmdb_gender(code):
+    return "FEMININE" if code == 1 else ("MASCULINE" if code == 2 else "UNKNOWN")
+
+
+def cast_rows(rows, max_chars):
+    """[(character, actor, gender)] -> characters in billing order. Every role of an actor is kept (one actor may
+    play two characters); unnamed roles are dropped; a name listed with both genders becomes UNKNOWN."""
+    chars, by_key = [], {}
+    for character, actor, gender in rows:
+        name = character_name(character)
+        if not name:
+            continue
+        key = name.lower()
+        if key in by_key:
+            c = by_key[key]
+            if c["gender"] != gender:
+                c["gender"] = "UNKNOWN"
+            continue
+        if len(chars) >= max_chars:
+            continue
+        c = {"character": name, "actor": actor or "", "gender": gender}
+        by_key[key] = c
+        chars.append(c)
+    return chars
+
+
+def fetch_tmdb(title, media_type="multi", year=None, media_id=None, max_chars=60, imdb=None, season=None,
+               episode=None):
     api_key, bearer = load_tmdb_auth()
     if not api_key and not bearer:
         raise RuntimeError("TMDB credentials not found: set them in the file named by ams_config.json "
                            "\"api_keys_file\" or in env TMDB_API_KEY / TMDB_BEARER_TOKEN")
 
+    if imdb and not media_id:  # an IMDb id (tt0903747) is exact: no title search, no wrong pick
+        found = tmdb_get(f"/find/{urllib.parse.quote(imdb)}?external_source=imdb_id", api_key, bearer)
+        for kind, key in (("tv", "tv_results"), ("movie", "movie_results")):
+            if media_type in (kind, "multi") and found.get(key):
+                media_type, media_id = kind, found[key][0]["id"]
+                break
     if media_id:
         if media_type not in ("movie", "tv"):
             raise RuntimeError("--id needs --type movie or --type tv")
@@ -368,19 +430,26 @@ def fetch_tmdb(title, media_type="multi", year=None, media_id=None, max_chars=60
     tid = top["id"]
     cands = [{"id": r["id"], "type": r.get("media_type", media_type), "title": r.get("title") or r.get("name"),
               "year": _year(r)} for r in results[:5]]
+    genre_ids = set(top.get("genre_ids") or []) | {g.get("id") for g in top.get("genres", []) if isinstance(g, dict)}
+    # Animation: TMDB's gender is the voice actor's, not the character's (Naruto, Conan and Bart Simpson are
+    # voiced by women), so it is no evidence here: names only, genders left for the user, AniList or MAL.
+    animated = 16 in genre_ids
+    rows = []
+    if mtype == "tv" and season and episode:  # this episode's cast and guest stars first: who is in it
+        try:
+            ep = tmdb_get(f"/tv/{tid}/season/{int(season)}/episode/{int(episode)}/credits", api_key, bearer)
+            rows += [(c.get("character"), c.get("name"), _tmdb_gender(c.get("gender")))
+                     for c in (ep.get("cast") or []) + (ep.get("guest_stars") or [])]
+        except Exception:
+            pass
     credits_ep = f"/{mtype}/{tid}/aggregate_credits" if mtype == "tv" else f"/{mtype}/{tid}/credits"
     credits = tmdb_get(credits_ep, api_key, bearer)
-
-    chars = []
-    for c in credits.get("cast", [])[:max_chars]:
-        g_code = c.get("gender", 0)
-        gender = "FEMININE" if g_code == 1 else ("MASCULINE" if g_code == 2 else "UNKNOWN")
-        char_name = c.get("character") or (c.get("roles", [{}])[0].get("character", "") if c.get("roles") else "")
-        chars.append({
-            "character": char_name,
-            "actor": c.get("name", ""),
-            "gender": gender,
-        })
+    for c in credits.get("cast", []):
+        roles = c.get("roles") if isinstance(c.get("roles"), list) else [{"character": c.get("character")}]
+        rows += [(r.get("character"), c.get("name"), _tmdb_gender(c.get("gender"))) for r in roles]
+    if animated:
+        rows = [(ch, actor, "UNKNOWN") for ch, actor, _ in rows]
+    chars = cast_rows(rows, max_chars)
 
     return {
         "source": "tmdb",
@@ -393,8 +462,10 @@ def fetch_tmdb(title, media_type="multi", year=None, media_id=None, max_chars=60
         # search results carry genre_ids; a lookup by --id carries genres [{id, name}]
         "genres": ([TMDB_GENRES[g] for g in top.get("genre_ids", []) if g in TMDB_GENRES]
                    or [g.get("name") for g in top.get("genres", []) if isinstance(g, dict) and g.get("name")]),
+        "original_language": top.get("original_language"),
         "synopsis": top.get("overview", ""),
         "characters": chars,
+        **({"note": "animation: TMDB genders are the voice actors', left UNKNOWN"} if animated else {}),
     }
 
 
@@ -439,6 +510,9 @@ def main():
                     help="Metadata source (default auto; use 'mal' for MyAnimeList via Jikan v4)")
     ap.add_argument("--year", type=int, help="Release / first-air year to disambiguate titles")
     ap.add_argument("--id", help="Exact AniList, MAL, or TMDB id (after checking 'candidates')")
+    ap.add_argument("--imdb", help="IMDb id (tt0903747): exact TMDB lookup instead of a title search")
+    ap.add_argument("--season", type=int, help="TV: with --episode, that episode's cast and guest stars come first")
+    ap.add_argument("--episode", type=int)
     ap.add_argument("--max-chars", type=int, default=60, help="Max characters to fetch (default 60)")
     ap.add_argument("--out", help="Optional output JSON path")
     ap.add_argument("--write-dir", help="Write metadata.json and a draft characters_dossier.json (names and "
@@ -447,6 +521,7 @@ def main():
     args = ap.parse_args()
 
     res, errors = None, []
+    tmdb_extra = {"imdb": args.imdb, "season": args.season, "episode": args.episode}
     try:
         if args.source == "mal":
             res = fetch_mal(args.title, args.year, args.id, args.max_chars)
@@ -454,7 +529,7 @@ def main():
             res = fetch_anilist(args.title, args.year, args.id, args.max_chars)
         elif args.source == "tmdb":
             t = args.type if args.type in ("movie", "tv") else "multi"
-            res = fetch_tmdb(args.title, t, args.year, args.id, args.max_chars)
+            res = fetch_tmdb(args.title, t, args.year, args.id, args.max_chars, **tmdb_extra)
         elif args.type == "anime":
             try:
                 res = fetch_anilist(args.title, args.year, args.id, args.max_chars)
@@ -470,12 +545,17 @@ def main():
                 except Exception as e:
                     errors.append(f"mal: {e}")
         elif args.type in ("movie", "tv"):
-            res = fetch_tmdb(args.title, args.type, args.year, args.id, args.max_chars)
+            res = fetch_tmdb(args.title, args.type, args.year, args.id, args.max_chars, **tmdb_extra)
         else:
             try:
-                res = fetch_tmdb(args.title, "multi", args.year, None, args.max_chars)
+                res = fetch_tmdb(args.title, "multi", args.year, None, args.max_chars, **tmdb_extra)
             except Exception as e:
                 errors.append(f"tmdb: {e}")
+            if res and "Animation" in res.get("genres", []) and res.get("original_language") == "ja":
+                try:  # anime found on TMDB: AniList has the characters' own genders, TMDB only the voice actors'
+                    res = fetch_anilist(args.title, args.year, None, args.max_chars) or res
+                except Exception as e:
+                    errors.append(f"anilist: {e}")
             if not res:
                 try:
                     res = fetch_anilist(args.title, args.year, None, args.max_chars)
