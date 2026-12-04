@@ -487,6 +487,46 @@ def part_b(cfg, ffmpeg):
         return ok, f"{g} from_mal={n}"
     check("cast genders (AniList + MAL)", t_meta_gender)
 
+    def t_tmdb_cast():
+        import metadata_fetcher as mf
+        old_get, old_auth = mf.tmdb_get, mf.load_tmdb_auth
+        calls = []
+        def fake_get(path, key, bearer):
+            calls.append(path.split("?")[0])
+            if path.startswith("/find/tt0903747"):
+                return {"tv_results": [{"id": 1396}], "movie_results": []}
+            if path == "/tv/1396":
+                return {"id": 1396, "name": "Breaking Bad", "first_air_date": "2008-01-20",
+                        "genres": [{"id": 18, "name": "Drama"}], "original_language": "en"}
+            if path == "/tv/1396/season/1/episode/2/credits":
+                return {"cast": [], "guest_stars": [{"character": "Emilio Koyama", "name": "A", "gender": 2},
+                                                    {"character": "Nurse", "name": "B", "gender": 1}]}
+            if path == "/tv/1396/aggregate_credits":
+                return {"cast": [
+                    {"name": "Bryan Cranston", "gender": 2, "roles": [{"character": "Walter White"}]},
+                    {"name": "Twin Actor", "gender": 1, "roles": [{"character": "Ann Lee"}, {"character": "Beth Lee"}]},
+                    {"name": "C", "gender": 2, "roles": [{"character": "Guard #2"}]},
+                    {"name": "D", "gender": 1, "roles": [{"character": "Chad's Girlfriend"}]},
+                    {"name": "E", "gender": 1, "roles": [{"character": "Emilio Koyama"}]}]}
+            if path.startswith("/search/multi"):
+                return {"results": [{"id": 46260, "media_type": "tv", "name": "Naruto", "genre_ids": [16, 10759],
+                                     "original_language": "ja", "first_air_date": "2002-10-03"}]}
+            if path == "/tv/46260/aggregate_credits":
+                return {"cast": [{"name": "Junko Takeuchi", "gender": 1, "roles": [{"character": "Naruto Uzumaki (voice)"}]}]}
+            raise AssertionError(path)
+        mf.tmdb_get, mf.load_tmdb_auth = fake_get, lambda: ("k", "")
+        try:
+            live = mf.fetch_tmdb("", "multi", imdb="tt0903747", season=1, episode=2)
+            anim = mf.fetch_tmdb("Naruto")
+        finally:
+            mf.tmdb_get, mf.load_tmdb_auth = old_get, old_auth
+        g = {c["character"]: c["gender"] for c in live["characters"]}
+        want = {"Emilio Koyama": "UNKNOWN", "Walter White": "MASCULINE", "Ann Lee": "FEMININE", "Beth Lee": "FEMININE"}
+        ga = {c["character"]: c["gender"] for c in anim["characters"]}
+        ok = g == want and list(g)[0] == "Emilio Koyama" and ga == {"Naruto Uzumaki": "UNKNOWN"}
+        return ok, f"live {g}; animation {ga}"
+    check("TMDB cast (episode guests, roles, unnamed, animation)", t_tmdb_cast)
+
     # 3) QA linter: clean file = no structural/linguistic flags; bad file = each planted error
     def t_lint():
         from arabic_post_qa import lint_arabic
@@ -752,6 +792,264 @@ def part_b(cfg, ffmpeg):
         return ok1 and "warning" in st1 and not ok2 and st2.get("verdict") == "different_cut", \
             f"constant offset accepted with warning={ok1}; different cut rejected={not ok2}"
     check("sync sanity check", t_sync_logic)
+
+    # 6b) review regressions 2026-12: line numbers / speaker parts in patch, SSA Marked=, UTF-16,
+    #     wrapping with tags, dash side, legacy rtl_fix input, film names, ffmpeg quotes, credits
+    ASS_HEAD = ("[Script Info]\n\n[Events]\nFormat: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, "
+                "Effect, Text\n")
+
+    def t_patch_numbers():
+        import wire_packer as wp
+        from ams_common import parse_subtitle
+        src = write(p("dr.en.ass"), ASS_HEAD + "Dialogue: 0,0:00:01.00,0:00:02.00,Default,,0,0,0,,Hello\n"
+                    "Dialogue: 0,0:00:02.00,0:00:03.00,Default,,0,0,0,,{\\p1}m 0 0 l 10 0{\\p0}\n"
+                    "Dialogue: 0,0:00:03.00,0:00:04.00,Default,,0,0,0,,Who?\n"
+                    "Dialogue: 0,0:00:04.00,0:00:05.00,Default,,0,0,0,,Bye\n")
+        out = p("dr")
+        wp.pack_file(src, out, 17.0, 3.5, 0.1, None, 150, False, False)
+        write(os.path.join(out, "batches", "batch_001.ar.txt"), "[1] مرحباً\n[2] من؟\n[3] وداعاً\n")
+        r = wp.patch(out, [write(p("dr_fix.txt"), "3 | من هناك؟\n")], p("dr.ar.ass"), cfg)
+        c = parse_subtitle(p("dr.ar.ass"), cfg)
+        ok1 = r["applied"] == 1 and "من هناك" in c[2]["text"] and "وداع" in c[3]["text"]
+        # speaker parts on a one-line «- A - B» wire line (scene_review numbers them 1.1 / 1.2)
+        src2 = write(p("sp.en.srt"), srt([(1, 3, "- Who? - Me!"), (3.5, 6, "Fine.")]))
+        out2 = p("sp")
+        wp.pack_file(src2, out2, 17.0, 3.5, 0.1, None, 150, False, False)
+        write(os.path.join(out2, "batches", "batch_001.ar.txt"), "[1] - من؟ - أنا!\n[2] حسناً\n")
+        r2 = wp.patch(out2, [write(p("sp_fix.txt"), "1.1 | من هناك؟\n1.2 | لستُ أنا!\n2.2 | x\n")], p("sp.ar.srt"), cfg)
+        txt = open(p("sp.ar.srt"), encoding="utf-8-sig").read()
+        ok2 = r2["applied"] == 2 and r2.get("parts_not_found") == ["2.2"] and "من هناك؟" in txt and "لستُ أنا!" in txt
+        return ok1 and ok2, f"drawing-shifted numbers ok={ok1}; speaker parts ok={ok2} ({r2})"
+    check("patch: line numbers with drawings, speaker parts", t_patch_numbers)
+
+    def t_formats():
+        import wire_packer as wp
+        from ams_common import parse_subtitle
+        ssa = write(p("m.en.ssa"), ASS_HEAD.replace("Layer", "Marked") + "Dialogue: Marked=0,0:00:01.00,0:00:02.00,Default,,0,0,0,,Hello\n")
+        out = p("m")
+        wp.pack_file(ssa, out, 17.0, 3.5, 0.1, None, 150, False, False)
+        write(os.path.join(out, "batches", "batch_001.ar.txt"), "[1] مرحباً\n")
+        fin = wp.finish(out, p("m.ar.ssa"), False, cfg)
+        ok_ssa = len(parse_subtitle(ssa, cfg)) == 1 and fin.get("written") and \
+            "Dialogue: Marked=0,0:00:01.00,0:00:02.00,Default,,0,0,0,," in open(p("m.ar.ssa"), encoding="utf-8-sig").read()
+        u16 = p("u16.srt")
+        with open(u16, "wb") as f:
+            f.write(srt(EN).encode("utf-16"))
+        ok_u16 = len(parse_subtitle(u16, cfg)) == 6
+        return ok_ssa and ok_u16, f"SSA Marked= ok={ok_ssa}; UTF-16 BOM ok={ok_u16}"
+    check("SSA Marked= / UTF-16 subtitles", t_formats)
+
+    def t_wrap_dash():
+        from ams_common import anchor_rtl, auto_wrap
+        rlm = lambda s: s.replace("‏", "")  # noqa: E731
+        w, ch = auto_wrap("{\\an8}أخذ واحدةً من هذه المناديل البيضاء وسكيناً حاداً جداً", 40)
+        wrap_ok = ch and w.startswith("{\\an8}") and w.count("\\N") == 1
+        cases = [(anchor_rtl("كنت سأقول -", "start"), lambda x: not x.startswith("-")),
+                 (anchor_rtl("-5 درجات تحت الصفر", "end"), lambda x: x.startswith("-5") and not x.endswith("-")),
+                 (anchor_rtl("أنا -\\Nمن؟ -", "start"), lambda x: all(l.startswith("- ") for l in x.split("\\N"))),
+                 (anchor_rtl("- أنا\\N- من؟", "end"), lambda x: all(l.endswith("-") for l in x.split("\\N")))]
+        bad = [rlm(a) for a, f in cases if not f(rlm(a))]
+        return wrap_ok and not bad, f"tagged wrap ok={wrap_ok}; wrong dash: {bad}"
+    check("wrap with tags / dash side", t_wrap_dash)
+
+    def t_misc_fixes():
+        import ams_run
+        from qa_contact_sheet import escape_ffmpeg_sub_path
+        import ams_subtitle_fetcher as fe
+        from ams_common import is_credit_line
+        bad = []
+        cp = p("cp.srt")
+        with open(cp, "wb") as f:
+            f.write(srt([(1, 2, "- من هناك؟\n- أنا")]).encode("cp1256"))
+        r = subprocess.run([sys.executable, os.path.join(HERE, "rtl_fix.py"), cp, "--out", p("cp.rtl.srt")],
+                           capture_output=True, text=True, encoding="utf-8")
+        if r.returncode or "من هناك" not in open(p("cp.rtl.srt"), encoding="utf-8-sig").read():
+            bad.append("rtl_fix cp1256")
+        if ams_run.parse_episode("Ocean's 11.srt", False) != (None, None) or \
+                ams_run.parse_episode("Apollo 13.srt", False) != (None, None) or \
+                ams_run.parse_episode("Show - 05.srt", True) != (None, 5) or ams_run.parse_episode("X.S02E03.srt", False) != (2, 3):
+            bad.append("parse_episode")
+
+        def tok(s, stop):  # ffmpeg av_get_token: \x escapes, '...' literal
+            out, i = "", 0
+            while i < len(s) and s[i] not in stop:
+                if s[i] == "\\":
+                    out, i = out + s[i + 1], i + 2
+                elif s[i] == "'":
+                    j = s.index("'", i + 1)
+                    out, i = out + s[i + 1:j], j + 1
+                else:
+                    out, i = out + s[i], i + 1
+            return out
+        path = "/tmp/it's: a,b.srt"
+        graph = tok("filename='" + escape_ffmpeg_sub_path(path) + "'", ",;[]")
+        if tok(graph[len("filename="):], ":") != path:
+            bad.append(f"ffmpeg escape {graph}")
+        calls = []
+
+        def fake(url, headers=None):
+            calls.append(url)
+            if "search" in url:
+                return {"data": [{"movieId": 1, "season": 1}, {"movieId": 2, "season": 2}]}
+            return {"data": [{"subtitleId": i, "releaseInfo": [n]} for i, n in
+                             enumerate(["Show.S02E06.WEB", "Show.S02E05.WEB", "Show.S02.Complete", "Show.S01E05"], 1)]}
+        old, fe.http_get_json = fe.http_get_json, fake
+        try:
+            rel = [x["release"] for x in fe.search_subsource("k", "Show", None, "english", 2, 5)]
+        finally:
+            fe.http_get_json = old
+        if rel != ["Show.S02E05.WEB", "Show.S02.Complete"] or "movieId=2" not in calls[-1]:
+            bad.append(f"subsource {rel}")
+        credit = ["Subtitles by Q8AKIRA", "[ENGLISH]", "www.addic7ed.com", "Synced & corrected by elderman",
+                  "Synced and corrected by Ahmed", "Subtitles: Q8AKIRA", "Q8AKIRA"]
+        talk = ["HELLO", "NOOOO", "Our watches are synced.", "Get me the transcript.", "He works at Amazon.com",
+                "Subs: none left", "12345", "I was corrected by my teacher"]
+        bad += [f"credit missed: {x}" for x in credit if not is_credit_line(x)]
+        bad += [f"dialogue as credit: {x}" for x in talk if is_credit_line(x)]
+        return not bad, f"wrong: {bad}" if bad else "rtl_fix cp1256, film names, ffmpeg quotes, SubSource episode, credits ok"
+    check("rtl_fix legacy / film names / ffmpeg quotes / SubSource / credits", t_misc_fixes)
+
+    # 6b) review fixes 2026-12: word-edge terms, terms that need each other, glossary only for its term
+    def t_terms_context():
+        import arabic_post_qa as pq
+        en_c = ["Drop dead!", "Drop dead!", "A pistol and a rifle.", "I want a rifle.", "Call for backup!",
+                "I made a backup of the files.", "Haunted by nightmares.", "The house is haunted.", "Cover me!",
+                "Who is she?", "Thanks, Senpai.", "A kick and a punch."]
+        ar_c = ["تباً لك أيها المتعجرف", "مت!", "مسدس وبندقية", "أريد مسدساً", "اطلبوا نسخة احتياطية!",
+                "صنعتُ نسخة احتياطية من الملفات", "مطارد بالكوابيس", "المنزل مطارد", "غطني!",
+                "من هي يا أستاذ؟", "شكراً يا أستاذ", "ركلة ولكمة"]
+        want = {2: "Term(drop dead", 4: "Term(rifle", 5: "Term(backup", 8: "Term(haunted", 11: "Forbidden("}
+        tl = [(1 + i * 4.0, 3.5 + i * 4.0) for i in range(len(en_c))]
+        en_p = write(p("tc_en.srt"), srt([(a, b, t) for (a, b), t in zip(tl, en_c)]))
+        ar_p = write(p("tc_ar.srt"), srt([(a, b, t) for (a, b), t in zip(tl, ar_c)]))
+        gl = write(p("tc_glossary.json"), json.dumps({"Senpai": {"ar": "سينباي", "forbidden": ["أستاذ"]}}))
+        csv_p = p("tc_review.csv")
+        pq.lint_arabic(ar_p, en_p, glossary_path=gl, cfg=qcfg, review_csv=csv_p, prefs_path=none_prefs)
+        import csv as _csv
+        rows = {int(r["id"]): r["reasons"] for r in _csv.DictReader(open(csv_p, encoding="utf-8-sig"))}
+        bad = []
+        for i in range(1, len(en_c) + 1):
+            got = [x for x in re.findall(r"(?:Term|Forbidden)\([^)]*\)", rows.get(i, ""))]
+            if i in want and not any(g.startswith(want[i]) for g in got):
+                bad.append(f"{i} missed {want[i]}")
+            if i not in want and got:
+                bad.append(f"{i} false {got}")
+        es = [("De nada.", False), ("¡De nada, amigo!", False), ("No sé nada.", True), ("Nada me importa.", True)]
+        for t, neg in es:
+            if bool(pq.SRC_NEG_ES_RE.search(pq.SRC_NEG_ES_IDIOMS_RE.sub(" ", t))) != neg:
+                bad.append(f"es «{t}» negation should be {neg}")
+        return not bad, f"wrong: {bad}" if bad else "word edges, paired terms, backup of files, haunted by, glossary per line, de nada"
+    check("terms: context and word edges", t_terms_context)
+
+    def t_learner_inflection():
+        import diff_learner as dl
+        tl = [(1 + i * 4.0, 3.5 + i * 4.0) for i in range(4)]
+        mine = ["أنا متأكد من ذلك", "هل أنت متأكد؟", "هيا يا رجل، تحرك", "هيا يا رجل، اسمعني"]
+        fixed = ["أنا متأكدة من ذلك", "هل أنت متأكدة؟", "بربك، تحرك", "بربك، اسمعني"]
+        a = write(p("dl_a.srt"), srt([(x, y, t) for (x, y), t in zip(tl, mine)]))
+        b = write(p("dl_b.srt"), srt([(x, y, t) for (x, y), t in zip(tl, fixed)]))
+        res = dl.learn(a, b, cfg=cfg)
+        prop = write(p("dl_prop.json"), json.dumps(res, ensure_ascii=False))
+        avoid = [x["avoid"] for x in res["proposals"]]
+        try:
+            dl.apply(prop, prefs_path=p("dl_prefs.json"), ids=None, cfg=cfg)
+            no_ids_refused = False
+        except SystemExit:
+            no_ids_refused = True
+        ok = not any("متأكد" in x for x in avoid) and any("رجل" in x for x in avoid) and no_ids_refused \
+            and not os.path.exists(p("dl_prefs.json"))
+        return ok, f"proposals {avoid}; apply without ids refused={no_ids_refused}"
+    check("diff learner: no gender rules, apply needs ids", t_learner_inflection)
+
+    def t_style_gender_object():
+        import style_learner as sl
+        names = {"John": {"ar": "جون", "alt": [], "kind": "name", "confidence": "confirmed"},
+                 "Mary": {"ar": "ماري", "alt": [], "kind": "name", "confidence": "confirmed"}}
+        ar = ["رأيت جون", "هل تعرف جون؟", "قتلت جون", "يا جون، أنت الذي أنقذني",
+              "وصلت ماري إلى البيت", "تقود ماري السيارة", "انتظري يا ماري"]
+        sl.name_gender(names, ar)
+        ok = names["John"].get("gender") != "F" and names["Mary"].get("gender") == "F"
+        return ok, f"John={names['John'].get('gender')} {names['John'].get('gender_evidence')}; Mary={names['Mary'].get('gender')}"
+    check("style: name as object is no gender evidence", t_style_gender_object)
+
+    def t_golden_answers():
+        import golden_eval as ge
+        en_c = [(1, 3, "Where are you going?"), (3.5, 6, "Come with me."), (6.5, 9, "Do you love him?")]
+        ar_c = [(1, 3, "إلى أين تذهب؟"), (3.5, 6, "تعال معي"), (6.5, 9, "هل تحبه؟")]
+        en_p, ar_p = write(p("ge_en.srt"), srt(en_c)), write(p("ge_ar.srt"), srt(ar_c))
+        ans = p("ge_answers")
+        os.makedirs(ans, exist_ok=True)
+        # short answers stored under another batch number than this prepare gives
+        write(os.path.join(ans, "batch_007.answer.txt"),
+              "".join(f"{i} | Ann > Tom | F > M | 1 | name |\n" for i in (1, 2, 3)))
+        work = p("ge_tmp")
+        os.makedirs(work, exist_ok=True)
+        _, unanswered = ge.run_scene(ar_p, en_p, ans, None, None, work)
+        return unanswered == 0, f"unanswered {unanswered} (stored .answer.txt answers must be read)"
+    check("golden eval: stored short answers read", t_golden_answers)
+
+    # 6x) gender / number / grammar false alarms and misses found in review (2026-12)
+    def t_gender_review_fixes():
+        from gender_number_checks import AR_2_FEM, ar_plain, has_ar_2_dual, has_ar_2_fem_imp, lost_dual
+        from gender_number_checks import oracle_mismatch as om
+        from scene_review import address_forms as af, judge
+        silent = {
+            "1 أنا لستُ متأكدة": om("أنا لستُ متأكدة", "No estoy segura"),
+            "1 أنا أعرف": om("أنا أعرف", "Estoy segura"),
+            "1 أعرفه (ه not ة)": om("أنا متأكد، أنا أعرفه", "Estoy seguro"),
+            "2 policía": om("أنا شرطي", "Soy policía."),
+            "3 pt «os» article": om("هل رأيتَ الأولاد؟", "Viu os meninos?"),
+            "4 conmigo": om("هل أنتِ معي؟", "¿Estás conmigo?"),
+            "5 حتما": has_ar_2_dual("حتما سيأتي"),
+            "5 تسعين": AR_2_FEM.search(ar_plain("عمره تسعين سنة")),
+            "6 Part 2": lost_dual("Part 2 of the story.", "الجزء 2 من القصة"),
+            "6 2 a.m.": lost_dual("It's 2 a.m.", "الساعة 2 صباحاً"),
+            "7 أن تأتي (masc)": af("أريدك أن تأتي معي")["fem"],
+            "12 two addressed, dual": judge({"to_n": 2, "to_g": "X"}, "انتظرا!", "Wait, you two!"),
+            "12 woman «أنا أعرف»": judge({"to_n": 0, "spk_g": "F"}, "أنا أعرف", "I know."),
+            "12 woman «أنا بخير»": judge({"to_n": 0, "spk_g": "F"}, "أنا بخير", "I'm fine."),
+        }
+        caught = {
+            "1 أنا متأكد vs segura": om("أنا متأكد", "Estoy segura"),
+            "1 لست متأكداً vs segura": om("أنا لست متأكداً", "No estoy segura"),
+            "3 es «os» clitic": om("أحبكَ", "Os quiero."),
+            "6 2 أيام": lost_dual("2 days.", "2 أيام"),
+            "7 لم تأتي": af("لماذا لم تأتي؟")["fem"],
+            "7 أن تكتبي": af("عليك أن تكتبي")["fem"],
+            "12 singular to two": judge({"to_n": 2, "to_g": "X"}, "اخرجي من هنا", "Get out of here!"),
+            "12 woman «أنا كاذب»": judge({"to_n": 0, "spk_g": "F"}, "أنا كاذب", "I'm a liar."),
+            "12 woman «أنا فخور»": judge({"to_n": 0, "spk_g": "F"}, "أنا فخور بك", "I'm proud of you."),
+            "13 أرجوك اهدئي": has_ar_2_fem_imp("أرجوك اهدئي"),
+        }
+        bad = [f"silent:{k}" for k, v in silent.items() if v] + [f"caught:{k}" for k, v in caught.items() if not v]
+        return not bad, f"wrong: {bad}" if bad else f"{len(silent)} traps silent, {len(caught)} errors caught"
+    check("gender/number review fixes (oracle, dual, scene)", t_gender_review_fixes)
+
+    def t_grammar_char_review_fixes():
+        from grammar_checks import grammar_issues
+        from ams_common import normalize_ar
+        from character_gender import check_line, load_cast
+        from scene_review import load_chars
+        g = lambda a, s="": grammar_issues(normalize_ar(a), s, a)  # noqa: E731
+        silent = {"8 ضربت رأسه": g("ضربت رأسه بحجر"), "8 قبلت وجهه": g("قبلت وجهه"), "8 هم الشرطة": g("هم الشرطة!"),
+                  "8 أحضر معك الآخرين": g("أحضر معك الآخرين"), "9 اثنتين": g("اثنتين فقط"),
+                  "9 أتفهمين": g("أتفهمين قصدي يا ماريا؟")}
+        caught = {"8 تأذت مخلبك": g("هل تأذت مخلبكَ؟"), "8 لكن معي دولارين": g("لكن معي دولارين"),
+                  "9 انتظرين": g("انتظرين هنا"), "9 اتركين": g("اتركين وشأني")}
+        d = p("rv_cast.json")
+        write(d, json.dumps({"characters": [{"name": "Sarah", "ar": "سارة", "gender": "F"},
+                                            {"name": "Huda", "gender": "مؤنث"}, {"name": "Ali", "gender": "مذكر"}]},
+                            ensure_ascii=False))
+        cast = load_cast(d)
+        silent.update({"10 Sarah's kids": check_line("أطفال سارة هنا", "Sarah's kids are here.", cast),
+                       "10 سارة الأفضل": check_line("سارة الأفضل", "Sarah is the best.", cast)})
+        caught["10 سارة الأعور"] = check_line("سارة الأعور", "One-eyed Sarah.", cast)
+        chars = load_chars(d)
+        bad = [f"silent:{k}" for k, v in silent.items() if v] + [f"caught:{k}" for k, v in caught.items() if not v]
+        if chars[1:] != ["Huda (F)", "Ali (M)"]:
+            bad.append(f"11 dossier genders {chars[1:]}")
+        return not bad, f"wrong: {bad}" if bad else f"{len(silent)} traps silent, {len(caught)} errors caught, مؤنث=F"
+    check("grammar + cast gender review fixes", t_grammar_char_review_fixes)
 
     # 7) contact sheet (needs ffmpeg + libass)
     if ffmpeg:

@@ -87,10 +87,12 @@ def pick_critical_timestamps(sub_path, count=9, review_csv=None):
 
 
 def escape_ffmpeg_sub_path(path):
+    """Path for subtitles=filename='...'. ffmpeg unescapes it twice: the filtergraph level
+    drops the quotes, then the option level reads \\: and \\'. So every ':' becomes \\: (literal
+    inside the quotes), and a quote becomes '\\\\\\'' : close the quotes, \\\\ and \\' (graph level
+    -> \\' -> option level -> '), reopen."""
     p = os.path.abspath(path).replace("\\", "/")
-    if len(p) >= 2 and p[1] == ":":
-        p = p[0] + "\\:" + p[2:]
-    return p.replace("'", "\\'")
+    return p.replace(":", "\\:").replace("'", "'\\\\\\''")
 
 
 def build_contact_sheet(video_path, sub_path, out_png, count=9, review_csv=None, width=640):
@@ -105,14 +107,14 @@ def build_contact_sheet(video_path, sub_path, out_png, count=9, review_csv=None,
         for ts, _why in stamps:
             frame_path = os.path.join(tmp, f"f_{n:02d}.png")
             label = f"{int(ts // 3600)}\\:{int(ts % 3600 // 60):02d}\\:{ts % 60:05.2f}"
-            vf = (f"subtitles='{sub_esc}',scale={width}:-2,"
+            vf = (f"subtitles=filename='{sub_esc}',scale={width}:-2,"
                   f"drawtext=text='{label}':x=8:y=8:fontsize=18:fontcolor=yellow:box=1:boxcolor=black@0.6")
             cmd = [ffmpeg, "-y", "-v", "error", "-ss", f"{ts:.3f}", "-copyts", "-i", video_path,
                    "-vf", vf, "-frames:v", "1", frame_path]
             proc = subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8", errors="replace")
             if proc.returncode != 0:
                 # ffmpeg build without drawtext/fontconfig (e.g. Windows winget build): render without the time label
-                cmd[cmd.index("-vf") + 1] = f"subtitles='{sub_esc}',scale={width}:-2"
+                cmd[cmd.index("-vf") + 1] = f"subtitles=filename='{sub_esc}',scale={width}:-2"
                 proc = subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8", errors="replace")
             if proc.returncode == 0 and os.path.exists(frame_path):
                 n += 1

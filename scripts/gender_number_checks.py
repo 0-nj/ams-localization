@@ -45,17 +45,50 @@ def ar_plain(s):
 W = r"[ء-يً-ْ]"
 END = r"(?=$|[\s،؟!.…:؛\"»)\-—])"
 # Clause start: line start, after punctuation, or after يا / ثم / الآن / هيا / أرجوك
-CL = r"(?:^|[،؟!.…:؛\-—«\"(]\s*|(?:^|\s)(?:يا|ثم|والآن|الآن|هيا|رجاء|ارجوك|ارجوكِ)\s+)"
+# (alef class: the same pattern runs on raw text with hamza and on alef-normalised text)
+CL_WORDS = r"(?:يا|ثم|و?ال[اآ]ن|هيا|رجاء[ًٌ]?|[اأ]رجوك[َِ]?)"
+CL = r"(?:^|[،؟!.…:؛\-—«\"(]\s*|(?:^|\s)" + CL_WORDS + r"\s+)"
 
 NOT_FEM_IN = ("تامين", "تعيين", "تخمين", "تخزين", "تدخين", "تحسين", "تكوين",
-              "تلوين", "تزيين", "تسخين", "تمكين", "تضمين", "تموين", "تدوين", "تنين")
+              "تلوين", "تزيين", "تسخين", "تمكين", "تضمين", "تموين", "تدوين", "تنين",
+              # number words (تسعين، اثنتين...)
+              "تسعين", "عشرين", "ثلاثين", "اربعين", "خمسين", "ستين", "سبعين", "ثمانين", "اثنتين")
 AR_2_MASC = re.compile(rf"(?:^|\s)انتَ|{W}+[كت]َ(?=$|[\s،؟!.…:؛\"»)\-])")
 AR_2_FEM = re.compile(
     rf"(?:^|\s)انتِ|{W}+[كت]ِ(?=$|[\s،؟!.…:؛\"»)\-])"
     rf"|(?:^|\s)[وفا]?(?!(?:{'|'.join(NOT_FEM_IN)}){END})ت{W}{{2,}}ين(?=$|[\s،؟!.…:؛\"»)\-])"
 )
 AR_2_SING = re.compile(r"(?:^|\s)انت[َِ]?" + END + r"|[ء-ي][كت][َِ]" + END)
-AR_1_ADJ = re.compile(r"(?:^|\s)(?:انا|لستُ|لست|كنتُ|صرتُ|اصبحتُ|اشعر\sبانني|اظنني)\s+([ء-يً-ْ]+)")
+AR_1_ADJ = re.compile(r"(?:^|\s)(?:انا(?:\s+(?:لست|كنت|صرت|اصبحت|لم\s+اعد|ما\s+زلت|مازلت)ُ?)?"
+                      r"|لستُ|كنتُ|صرتُ|اصبحتُ|اشعر\sبانني|اظنني)\s+([ء-يً-ْ]+)")
+# a word after «أنا» starting like a verb (أعرف، سأذهب، تأخرت) or a preposition (بخير، لك) is no adjective
+SELF_NOT_ADJ = re.compile(r"^(?:[بلكف][ء-ي]{2,}|س[اينت][ء-ي]+|[اينت][ء-ي]{2,})$")
+# gendered self-descriptions that start with one of those letters (أنا كاذب / فخور / بريء / نادم)
+SELF_ADJ_WORDS = {
+    "اسف", "احمق", "اعمى", "اصم", "ابكم", "اخرس", "اعرج", "كاذب", "كسول", "كبير", "كريم", "كئيب", "كافر",
+    "فخور", "فرح", "فرحان", "فاشل", "فقير", "فاسد", "فضولي", "بريء", "بارع", "بطيء", "بخيل", "بائس", "بدين",
+    "بطل", "لطيف", "لئيم", "نادم", "نائم", "نظيف", "نزيه", "نحيف", "نشيط", "نذل", "تائه", "تافه", "تعبان",
+    "تعيس", "يائس", "يتيم", "ثمل", "ثملان",
+}
+SELF_PREP_PHRASE = re.compile(r"^(?:بال|لل|كال|فال)|^(?:بخير|بحاجة|بامان|بمفردي|بانتظار|بحال|بصحة|بخطر|بحالة|"
+                              r"بجانبك|بجانبه|بجانبها|بداخل|لدي|لست|لن|لم|لك|له|لها|فقط|في|فيه|فيها|كذلك|كما)$")
+EN_I_ADJ = re.compile(
+    r"\bI(?:'m| am| was|'ve been| feel| felt| became)\s+(?:(?:so|very|really|not|too|just|such|a|an|the|still|"
+    r"always|never|quite|pretty|totally|completely|kind of|a bit|a little|being|your|his|her)\s+)*"
+    r"(?!(?:going|gonna|about|trying|supposed|here|there|in|on|at|with|from|out|off|back|home|fine|okay|ok|"
+    r"alright|well|good|safe|sorry|late|done|sure)\b)[a-z]+(?<!ing)\b", re.I)
+
+
+def self_adj_ok(w, adj_mode=False):
+    """w (alef-normalised, no diacritics) after «أنا» can describe the speaker. adj_mode: the English/oracle
+    says «I'm + adjective», so ب/ل/ك/ف/ن/ت words count unless they look like a verb or a preposition."""
+    if w in SELF_ADJ_WORDS or (w.endswith("ة") and w[:-1] in SELF_ADJ_WORDS) or w in ("حمقاء", "عمياء", "صماء"):
+        return True
+    if not SELF_NOT_ADJ.match(w):
+        return True
+    if not adj_mode or re.match(r"^(?:[اي]|س[اينت])", w) or w.endswith("ت") or SELF_PREP_PHRASE.search(w):
+        return False
+    return True
 
 # ---- Feminine imperative (keeps همزة القطع أ distinct from همزة الوصل ا)
 FEM_IMP = re.compile(CL + r"[وف]?(?!ال)(?:[اأإآ][ء-ي]{2,}|تعال|تفضل)ي" + END)
@@ -149,10 +182,11 @@ AR_2_PLUR = re.compile(
     + r"|(?:^|\s)[ء-ي]+تمو(?:ني|نا|ه|ها|هم)" + END
 )
 
-NOT_DUAL_AN = {"تعبان", "ترجمان", "تومان", "تيتان", "تايوان", "تلفان", "تبان", "تيجان"}
+NOT_DUAL_AN = {"تعبان", "ترجمان", "تومان", "تيتان", "تايوان", "تلفان", "تبان", "تيجان", "اثنتان", "ثمان"}
+NOT_DUAL_KMA = {"كما", "حتما", "ختما", "حكما"}  # adverbs / nouns ending in كما or تما
 AR_2_DUAL = re.compile(
     r"(?:^|\s)انتما" + END
-    + r"|(?:^|\s)(?!(?:كما|وكما|فكما)" + END + r")[ء-ي]+(?:كما|تما)" + END
+    + r"|(?:^|\s)(?![وف]?(?:" + "|".join(NOT_DUAL_KMA) + r")" + END + r")[ء-ي]+(?:كما|تما)" + END
     + r"|(?:^|\s)(?!(?:" + "|".join(NOT_DUAL_AN) + r")" + END + r")[وفا]?ا?ت[ء-ي]{2,}ان" + END
     + r"|(?:^|\s)(?:تعاليا|ابقيا|اخرجا|خذا|اذهبا|افعلا)" + END
 )
@@ -296,7 +330,7 @@ def has_ar_2_dual(text):
     for m in AR_2_DUAL.finditer(a):
         w = _strip_diac(m.group(0).strip())
         core = re.sub(r"^[وفا]+(?=ت)", "", w)
-        if re.fullmatch(r"[وف]?كما", w) or core in NOT_DUAL_AN or w in NOT_DUAL_AN:
+        if re.sub(r"^[وف]", "", w) in NOT_DUAL_KMA or core in NOT_DUAL_AN or w in NOT_DUAL_AN:
             continue
         return True
     return False
@@ -304,8 +338,13 @@ def has_ar_2_dual(text):
 
 # ------------------------------------------------------------------ oracle side (es / pt)
 
-ES_STOP = r"(?!(?:una|unas|uno|unos|la|las|lo|los|mi|tu|su|nada|toda|todas|todo|todos|esta|estas|esto|esa|esas|eso|aquella|otra|otras|otro|otros|para|ahora|casa|cosa|hora|algo|nuevo|nueva|poco|mucho|demasiado|bastante|como|pero|claro|cerca|fuera|dentro|encima|ninguna|ninguno|minha|uma|um|muito|pouco|tudo|medio|media|meio|demasiada)\b)"
-ES_NEUTRAL = r"(?![a-záéíóúñç]{2,}(?:ista|istas)\b)(?![a-záéíóúñç]*(?:idiota|idiotas|hipócrita|hipócritas|psicópata|atleta|poeta|cosmopolita|agrícola|belga|indígena|demócrata|burócrata|aristócrata|rata|pirata|gorila|cerda|bestia|persona|víctima|estrella)\b)"
+ES_STOP = (r"(?!(?:una|unas|uno|unos|la|las|lo|los|mi|tu|su|nada|toda|todas|todo|todos|esta|estas|esto|esa|esas|eso|aquella|otra|otras|otro|otros|para|ahora|casa|cosa|hora|algo|nuevo|nueva|poco|mucho|demasiado|bastante|como|pero|claro|cerca|fuera|dentro|encima|ninguna|ninguno|minha|uma|um|muito|pouco|tudo|medio|media|meio|demasiada|"
+           r"conmigo|contigo|consigo|comigo|arriba|abajo|afuera|adentro|debajo|delante|tampoco|luego|nunca|"
+           r"testigo|miembro|modelo)\b)")
+ES_NEUTRAL = (r"(?![a-záéíóúñç]{2,}(?:ista|istas)\b)(?![a-záéíóúñç]*(?:idiota|idiotas|hipócrita|hipócritas|psicópata|atleta|poeta|cosmopolita|agrícola|belga|indígena|demócrata|burócrata|aristócrata|rata|pirata|gorila|cerda|bestia|persona|víctima|estrella|"
+              r"policía|policías|policia|guía|guías|guia|pediatra|pediatras|psiquiatra|psiquiatras|astronauta|"
+              r"astronautas|colega|colegas|terapeuta|terapeutas|homicida|suicida|espía|espías|espia|guardia|"
+              r"centinela|recluta|camarada|compatriota|patriota)\b)")
 FEM_NOUN_AFTER = r"(?!\s+(?:persona|personas|gente|víctima|víctimas|criatura|estrella|figura|pareja|bestia|pessoa|pessoas)\b)"
 ES_ADJ_FEM = ES_STOP + ES_NEUTRAL + r"[a-záéíóúñç]{3,}as?\b" + FEM_NOUN_AFTER + r"|obrigada"
 ES_GERUND = r"(?![a-záéíóúñç]*(?:ando|iendo|yendo)\b)"
@@ -334,10 +373,27 @@ NAME_LIKE = {"fred", "ted", "ed", "ned", "brad", "chad", "david", "reed", "sid",
              "rod", "todd", "ford", "hated", "red", "bed", "need", "madrid", "trinidad"}
 
 
+# Portuguese-only words (not «no», «da», «dos», «está»: Spanish has them too)
+PT_HINT = re.compile(r"[ãõç]|\b(?:você|vocês|não|é|estão|eu|ele|ela|eles|elas|um|uma|uns|umas|do|na|nas|em|com|"
+                     r"isso|isto|muito|também|então|agora|meu|minha|seu|sua|foi|tem|vou|vai|sou|estou|viu|pra|"
+                     r"obrigad[oa])\b", re.I)
+
+
+def _os_is_article(oracle, m):
+    """«os» is the Spanish 2nd plural clitic (os quiero) only in Spanish; in Portuguese it is the
+    article (os meninos), followed by a plural noun in -s."""
+    if PT_HINT.search(oracle):
+        return True
+    nxt = re.match(r"\s+([a-záéíóúñçãõâêô]+)", oracle[m.end():])
+    return bool(nxt) and nxt.group(1).lower().endswith("s") and \
+        not re.search(r"(?:mos|is|ís)$", nxt.group(1).lower())
+
+
 def _plural_hits(oracle, source_words):
     """ORACLE_PLUR matches minus words that are names/English (they also appear in the source)."""
     return [m.group(0) for m in ORACLE_PLUR.finditer(oracle)
-            if m.group(0).lower() not in source_words and m.group(0).lower() not in NAME_LIKE]
+            if m.group(0).lower() not in source_words and m.group(0).lower() not in NAME_LIKE
+            and not (m.group(0).lower() == "os" and _os_is_article(oracle, m))]
 
 
 def _lower_hit(rx, text):
@@ -398,11 +454,13 @@ def oracle_mismatch(arabic, oracle, source="", context="", check_singular_vs_dua
     a = ar_plain(arabic)
     reasons = []
 
-    # speaker gender (first-person adjective after أنا / لستُ / كنتُ ...)
+    # speaker gender (first-person adjective after أنا / لستُ / كنتُ ...); a verb or a preposition
+    # after أنا (أنا أعرفه، أنا بخير) says nothing, and ـه is a pronoun, not a feminine ending
     adj = [_strip_sp(m.group(1)) for m in AR_1_ADJ.finditer(a)]
-    adj = [w for w in adj if len(w) >= 3 and w not in ("هنا", "هناك", "ايضا", "فقط", "لا", "لم", "لن", "من")]
+    adj = [w for w in adj if len(w) >= 3 and w not in ("هنا", "هناك", "ايضا", "فقط", "لا", "لم", "لن", "من")
+           and self_adj_ok(w, adj_mode=True)]
     if adj:
-        fem_ar = any(w.endswith(("ة", "ه")) for w in adj)
+        fem_ar = any(w.endswith("ة") for w in adj)
         sf, sm = _lower_hit(ORACLE_SPK_FEM, oracle), _lower_hit(ORACLE_SPK_MASC, oracle)
         if sf and not sm and not fem_ar:
             reasons.append(f"OracleSpeakerGender(المرجع مؤنث: «{sf.group(0)}»)")
@@ -454,16 +512,30 @@ NOT_DUAL_VERB = {"هكذا", "لماذا", "ماذا", "هذا", "جدا", "اي
                  "حسنا", "مرحبا", "طبعا", "غدا", "سريعا", "قريبا", "كثيرا", "قليلا", "اخيرا", "مجددا", "اولا",
                  "ثانيا", "دنيا", "امريكا", "اوروبا", "فرنسا", "ايطاليا", "انجلترا", "كندا", "سينثيا", "سيرينا",
                  "بولي", "فلوريدا", "اذا", "كذا", "لدينا", "علينا", "عندها", "منها", "عليها", "لها", "بها"}
-AR_DIGIT_2 = re.compile(r"(?<![\d.])2\s+[ء-ي]")
+AR_DIGIT_2 = re.compile(r"(?<![\d.])2\s+(?!(?:ص|م|صباحا|مساء|فجرا|ظهرا|ليلا)(?![ء-ي]))[ء-ي]")
+# «2» as a label (Part 2, room 2, 2 a.m.), not a count
+SRC_LABEL_2 = re.compile(
+    r"(?:\b(?:part|room|season|episode|ep|chapter|level|number|no\.|floor|apartment|apt|channel|act|scene|stage|"
+    r"round|page|line|gate|platform|track|step|phase|unit|team|code|grade|class|block|building|section|vol|"
+    r"volume|book|lane|exit|route|plan|car|bay|cell|ward|suite|terminal|zone|day|week|year|version|"
+    r"mark|model|game|sector|wing|deck|camera|cam|bed|table|door|window|box|pier|dock|hangar|lab|base)|#)\s*2\b"
+    r"|\b2\s*(?:a\.?m\b|p\.?m\b|o'clock|:\d)", re.I)
+AR_LABEL_2 = re.compile(r"(?:الجزء|جزء|الغرفة|غرفة|الموسم|الحلقة|الفصل|المستوى|رقم|الطابق|القسم|المرحلة|الصفحة|"
+                        r"البوابة|القناة|الجولة|المشهد|الكتاب|المخرج|الشقة|المبنى|الصف|الفريق|الوحدة|الساعة|"
+                        r"الزنزانة|الجناح|المنطقة|اليوم|الاسبوع|السنة|الاصدار|النسخة|الطراز|الباب|السرير|المختبر|القاعة)"
+                        r"\s+2(?![\d])")
 NOT_DUAL = {"ك", "الا", "مك", "زم", "انس", "ب", "ح", "ا", "الذ", "يم", "سن", "عنو", "شيط", "بست", "ميد", "ج", "لس",
             "فنج", "بي", "ع", "ل", "م", "مستشف", "اذ", "سك", "ده", "حر", "ام", "ميز", "اح", "صحيح", "كث"}
 
 
 def lost_dual(source, arabic):
-    if not source or not SRC_DUAL.search(source) or SRC_DUAL_SKIP.search(source):
+    if not source or SRC_DUAL_SKIP.search(source):
+        return None
+    src = SRC_LABEL_2.sub(lambda m: m.group(0).replace("2", "#"), source)
+    if not SRC_DUAL.search(src):
         return None
     a = re.sub(r"[ً-ْ]", "", ar_plain(arabic))
-    if AR_DIGIT_2.search(a):
+    if AR_DIGIT_2.search(AR_LABEL_2.sub(" ", a)):
         return "DigitDual(اكتب المثنى كلمة: يومان لا 2 يوم)"
     if AR_DUAL_STRONG.search(a):
         return None
@@ -480,7 +552,7 @@ def lost_dual(source, arabic):
     # construct-state dual (كوبَي ماء / سيارتي أجرة): word ending ي followed by a noun
     if re.search(r"[ء-ي]{3,}ي\s+[ء-ي]{2,}", a):
         return None
-    hit = SRC_DUAL.search(source).group(0)
+    hit = SRC_DUAL.search(src).group(0)
     return f"LostDual(المصدر «{hit}»، ولا صيغة مثنى في الترجمة)"
 
 

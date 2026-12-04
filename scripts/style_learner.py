@@ -327,8 +327,20 @@ def pair_episode(ar_path, en_path, cfg):
 
 FEM_TITLES = r"(?:حاكمة|الإمبراطورة|الامبراطورة|الملكة|الأميرة|الاميرة|السيدة|الآنسة|القائدة|سيدتي|جلالتها|ملكة|أميرة)"
 MASC_TITLES = r"(?:الإمبراطور|الامبراطور|الملك|الأمير|الامير|السيد|سيدي|جلالته)"  # «القائد» is said of women too
-T_END_STOP = {"بيت", "وقت", "أنت", "انت", "صوت", "موت", "تحت", "ليت", "بنت", "سبت", "زيت", "ثبت", "مت", "كنت",
-              "قلت", "فعلت", "رأيت", "أتيت", "ذهبت", "عدت", "كانت"}
+# compared with normalize_ar() tokens, so normalized the same way (رأيت -> رايت)
+T_END_STOP = {normalize_ar(w) for w in (
+    "بيت", "وقت", "أنت", "انت", "صوت", "موت", "تحت", "ليت", "بنت", "سبت", "زيت", "ثبت", "مت", "كنت",
+    "قلت", "فعلت", "رأيت", "أتيت", "ذهبت", "عدت", "كانت")}
+OBJ_SUFFIX_RE = re.compile(r"(?:ه|ها|هم|هما|هن|ني|نا|كم)$")
+# feminine imperative «انتظري / اذهبي / اسمعيني»; not «الذي / الماضي» (ال...) nor «-ني» = me
+# («أنقذني» he saved me / save me, «أعني» I mean)
+FEM_IMPER_RE = re.compile(r"(?<!\S)ا(?!ل)[\u0621-\u064A]+(?:[\u0621-\u0645\u0647-\u064A]ي|يني)(?!\S)")
+
+
+def _vowelled_t(raw, w):
+    """«قتلتُ / رأيتَ / فعلتِ» in the raw line: I/you did it, not «she did» (تْ)."""
+    letters = "".join(("[اأإآٱ]" if c == "ا" else re.escape(c)) + "[\u064B-\u0652]*" for c in w[:-1])
+    return re.search(rf"(?<![\u0621-\u064A]){letters}ت\u0651?[\u064E\u064F\u0650]", raw) is not None
 
 
 def join_split_names(names, ar_lines):
@@ -363,26 +375,36 @@ def name_gender(names, ar_lines):
         forms = {w for x in [v["ar"]] + list(v.get("alt") or []) for w in normalize_ar(x).split() if len(w) >= 3}
         fem = masc = person_f = 0  # person_f: evidence only a person has (a title, «أنتِ»), so that
         for t in ar_lines:          # a state or city (feminine in Arabic grammar) is not marked F
-            toks = re.findall(r"[\u0621-\u064A]+", normalize_ar(t))
+            nt = normalize_ar(t)
+            spans = list(re.finditer(r"[\u0621-\u064A]+", nt))
+            toks = [m.group() for m in spans]
             for i, w in enumerate(toks):
                 if w not in forms or (i > 0 and toks[i - 1] in forms):
                     continue  # count a multi-word name once, at its first word
                 prev = toks[i - 1] if i > 0 else ""
-                if prev and len(prev) >= 3 and prev not in T_END_STOP and prev not in forms:
-                    if prev.endswith("ت") or (prev.startswith("ت") and len(prev) >= 4):
-                        fem += 1
-                    elif prev.startswith("ي") and len(prev) >= 4:
-                        masc += 1
                 j = i + 1
                 while j < len(toks) and toks[j] in forms:  # skip the rest of a multi-word name
                     j += 1
+                # a verb right before the name agrees with it only if the name is its subject:
+                # «تقود دوكوغانريو الهجوم», «يقودهم ريوغا» yes; «رأيت جون», «هل تعرف جون؟» (object) no.
+                # The name ending its clause is read as an object unless the verb already has one.
+                clause_end = not re.match(r"\s*[\u0621-\u064A]", nt[spans[j - 1].end():])
+                subject = not clause_end or (len(prev) >= 5 and OBJ_SUFFIX_RE.search(prev))
+                question = i >= 2 and toks[i - 2] in ("هل", "الم", "الا")
+                if prev and len(prev) >= 3 and prev not in T_END_STOP and prev not in forms and subject:
+                    if (prev.endswith("ت") and not _vowelled_t(t, prev)) or \
+                            (prev.startswith("ت") and len(prev) >= 4 and not question):
+                        fem += 1
+                    elif prev.startswith("ي") and len(prev) >= 4:
+                        masc += 1
                 after = toks[j] if j < len(toks) else ""
                 # «الإمبراطورة دوكوغانريو» (title + name) is a person; «حاكمة تشي» (ruler OF Zee) is not
                 prev_title = re.fullmatch(FEM_TITLES, prev) and (prev.startswith("ال") or prev == "سيدتي")
                 if re.fullmatch(FEM_TITLES, after) or prev_title:
                     fem += 1
                     person_f += 1   # «الإمبراطورة دوكوغانريو», «ماساموني حاكمة تشي»
-                elif prev == "يا" and re.search(r"(?<!\S)(?:انت|أنت)ِ|(?<!\S)ا\w{2,}ي(?!\S)", t):
+                elif prev == "يا" and (re.search(r"(?<!\S)(?:انت|أنت)ِ", t) or
+                                       FEM_IMPER_RE.search(nt)):
                     person_f += 1   # «انتظري يا ماساموني»
                 elif re.fullmatch(MASC_TITLES, after) or (re.fullmatch(MASC_TITLES, prev) and prev.startswith("ال")):
                     masc += 1

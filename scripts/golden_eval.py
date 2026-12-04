@@ -48,7 +48,8 @@ def run_qa(ar, en, tmp, oracle=None, dossier=None):
     out = os.path.join(tmp, "qa.csv")
     import contextlib, io
     with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
-        lint_arabic(ar, en, review_csv=out, oracle_path=oracle,
+        # a preferences file that does not exist: the user's own ~/.ams rules must not change the score
+        lint_arabic(ar, en, review_csv=out, oracle_path=oracle, prefs_path=os.path.join(tmp, "no_prefs.json"),
                     dossier_path=dossier if dossier and os.path.exists(dossier) else None)
     return ids_from_csv(out)
 
@@ -86,12 +87,27 @@ def run_scene(ar, en, answers, dossier, variants_csv, tmp, focus=None, full=Fals
     r = subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8")
     if r.returncode:
         raise RuntimeError("scene_review prepare failed: " + r.stderr[-300:])
-    for f in os.listdir(answers):
-        if f.endswith(".answer.jsonl"):
-            shutil.copy(os.path.join(answers, f), d)
-    subprocess.run([sys.executable, os.path.join(HERE, "scene_review.py"), "check", d],
-                   capture_output=True, text=True, encoding="utf-8")
-    return ids_from_csv(os.path.join(d, "scene_review.csv"))
+    # The stored answers were written for the batches of the original prepare; this prepare (other
+    # --focus lines) numbers its batches differently. Answers are keyed by line id, so every stored
+    # file is added as an extra batch with nothing expected: all of them are read, whatever the numbering.
+    # Short «id | ...» answers (.answer.txt) count too; a .jsonl wins over the .txt of the same batch.
+    state_p = os.path.join(d, "review_state.json")
+    meta = json.load(open(state_p, encoding="utf-8"))
+    files = sorted(os.listdir(answers))
+    for f in files:
+        if f.endswith(".answer.txt") and f[:-4] + ".jsonl" in files:
+            continue
+        if f.endswith((".answer.jsonl", ".answer.txt")):
+            shutil.copy(os.path.join(answers, f), os.path.join(d, "golden_" + f))
+            meta["batches"].append({"batch": 0, "file": "", "answer": "golden_" + f, "expect": []})
+    json.dump(meta, open(state_p, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    r = subprocess.run([sys.executable, os.path.join(HERE, "scene_review.py"), "check", d],
+                       capture_output=True, text=True, encoding="utf-8")
+    if r.returncode not in (0, 2):  # 2 = some lines unanswered: reported, not fatal
+        raise RuntimeError("scene_review check failed: " + r.stderr[-300:])
+    rep = os.path.join(d, "scene_review_report.json")
+    unanswered = json.load(open(rep, encoding="utf-8")).get("unanswered_lines", 0) if os.path.exists(rep) else 0
+    return ids_from_csv(os.path.join(d, "scene_review.csv")), unanswered
 
 
 def partial_copy(run_a, other, source, tmp):
@@ -143,8 +159,9 @@ def evaluate(golden, only_work=None, only_run=None, partial=False, full=False):
                         other, second = partial_copy(ar, other, en, tmp)
                     flags["variant"] = run_variant(ar, other, en, vcsv)
                 sr = (w.get("scene_review") or {}).get(run)
+                unanswered = 0
                 if sr and os.path.isdir(os.path.join(base, sr)):
-                    flags["scene"] = run_scene(ar, en, os.path.join(base, sr),
+                    flags["scene"], unanswered = run_scene(ar, en, os.path.join(base, sr),
                                                os.path.join(base, w.get("dossier") or ""), vcsv, tmp,
                                                focus=[os.path.join(tmp, "qa.csv")], full=full)
             errors = {str(k): v for k, v in (w.get("errors") or {}).get(run, {}).items()}
@@ -163,6 +180,7 @@ def evaluate(golden, only_work=None, only_run=None, partial=False, full=False):
                 "review_lines": len(meaning),
                 "second_run_lines": (second if second is not None else len(parse_subtitle(ar))) if other else 0,
                 "false_alarms_on_correct": sorted(x for x in correct if x in verdict),
+                "scene_unanswered": unanswered,
             }
     return res
 
@@ -189,6 +207,8 @@ def report(res, verbose=False):
     for k, r in res.items():
         miss = ", ".join(f"{e}:{t}" for e, t in r["missed"].items())
         fa = f"  FALSE ALARM on correct {r['false_alarms_on_correct']}" if r["false_alarms_on_correct"] else ""
+        if r.get("scene_unanswered"):
+            fa += f"  (scene review: {r['scene_unanswered']} lines without a stored answer)"
         print(f"{k:22} {r['lines']:>6} {len(r['errors']):>6} {len(r['caught_any']):>6} "
               f"{r['review_lines']:>6} {r['flagged'].get('qa', 0):>4}  {miss}{fa}")
         if verbose:

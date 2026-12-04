@@ -1,5 +1,5 @@
 {
- "_about": "General terms and idioms for every work: fighting, weapons, police and radio talk, computers, and English idioms that must not be translated word for word. arabic_post_qa.py reads this file on every run. A rule fires only when the English line has the term AND the Arabic line has a forbidden word. 'ar' lists the right renderings shown in the flag. Add terms the same way; terms specific to one work go in that work's glossary.json.",
+ "_about": "General terms and idioms for every work: fighting, weapons, police and radio talk, computers, and English idioms that must not be translated word for word. arabic_post_qa.py reads this file on every run. A rule fires only when the English line has the term AND the Arabic line has a forbidden word. 'ar' lists the right renderings shown in the flag. Optional 'unless'/'when' English patterns work as in the genre packs (backup of a file is not police backup). A forbidden word that another term of the same line needs (pistol + rifle) is not flagged. Add terms the same way; terms specific to one work go in that work's glossary.json.",
  "jab": {
   "ar": [
    "لكمة مستقيمة",
@@ -130,6 +130,24 @@
    "مؤازرة",
    "تعزيزات"
   ],
+  "unless": [
+   "file",
+   "files",
+   "data",
+   "drive",
+   "disk",
+   "server",
+   "cloud",
+   "computer",
+   "laptop",
+   "copies",
+   "restore",
+   "USB",
+   "tape",
+   "tapes",
+   "footage",
+   "database"
+  ],
   "forbidden": [
    "نسخة احتياطية",
    "نسخ احتياطي"
@@ -149,12 +167,10 @@
  "cover me": {
   "ar": [
    "احمني",
-   "غط ظهري"
+   "غط ظهري",
+   "غطني"
   ],
-  "forbidden": [
-   "غطني",
-   "غطيني"
-  ]
+  "forbidden": []
  },
  "warrant": {
   "ar": [

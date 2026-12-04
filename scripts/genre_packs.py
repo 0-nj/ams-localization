@@ -266,7 +266,8 @@ def _compile_forbidden(f_norm):
             pref = rf"(?:(?:[وفبكس]?ال|لل|[وف])?{esc})"
         else:
             pref = rf"(?:(?:[وفبكس]?(?:ال)?|لل)?{esc})"
-        suf = r"" if w.endswith("ي") else r"(?:[هك]|ها|هم|هما|هن|كم|كما)?"
+        # «مسدساً» (accusative tanween, normalized «مسدسا») and «مسدسي» are still the word
+        suf = r"" if w.endswith("ي") else r"(?:[اهكي]|ها|هم|هما|هن|كم|كما)?"
         return re.compile(rf"(?<![ء-يA-Za-z0-9]){pref}{suf}(?![ء-يA-Za-z0-9])")
 
     first = raw_words[0]

@@ -86,9 +86,10 @@ SRC_NEG_RE = re.compile(
 SRC_NEG_ES_RE = re.compile(r"(?i)(?<![,¿])\b(no|nunca|nada|nadie|ningún|ninguno|ninguna|ni|tampoco|jamás|"
                            r"não|nunca|nada|ninguém|nenhum|nenhuma|sem|sin)\b(?!\s*[?？])")
 # not a negation to carry over: «sin embargo» (however), «si no» (otherwise), «ya no» (no longer),
-# «no puedo esperar» (can't wait), «prefiero no», «No,» as an interjection, a tag «¿no?»
+# «no puedo esperar» (can't wait), «prefiero no», «No,» as an interjection, a tag «¿no?»,
+# «de nada» (you're welcome, es/pt), «antes que nada» (first of all), «nada mal» (not bad)
 SRC_NEG_ES_IDIOMS_RE = re.compile(
-    r"(?i)\bsin embargo\b|\bsi no\b|\bya no\b|\bno puedo esperar\b|\bprefiero no\b|\bni idea\b|"
+    r"(?i)\bde nada\b|\bantes (?:que|de) nada\b|\bnada mal\b|\bsin embargo\b|\bsi no\b|\bya no\b|\bno puedo esperar\b|\bprefiero no\b|\bni idea\b|"
     r"\bno obstante\b|\bpor qu[eé] no\b|\bo no\b|(?:^|[.!?¿¡-]\s*)no\s*[,.!]|\bno\s*\?|"
     r"\bmesmo assim\b|\bse não\b|\bjá não\b|\bnão é\s*\?|(?:^|[.!?-]\s*)não\s*[,.!]")
 # Applied to normalize_ar() output: no diacritics, alef unified (أبداً -> ابدا).
@@ -196,7 +197,8 @@ def src_has(term, src_txt):
 
 
 def load_terms(path=None):
-    """General terms (references/terms_glossary.json): (src, [allowed], [forbidden normalized])."""
+    """General terms (references/terms_glossary.json): (src, [allowed], [forbidden normalized], entry).
+    entry may carry genre-pack style "unless"/"when" patterns (see genre_packs.term_in)."""
     path = path or os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
                                 "references", "terms_glossary.json")
     if not os.path.exists(path):
@@ -207,7 +209,7 @@ def load_terms(path=None):
             continue
         a = val.get("ar") or []
         out.append((src, [a] if isinstance(a, str) else list(a),
-                    [normalize_ar(f) for f in val.get("forbidden") or []]))
+                    [normalize_ar(f) for f in val.get("forbidden") or []], val))
     return out
 
 
@@ -454,19 +456,23 @@ def lint_arabic(ar_path, src_path=None, glossary_path=None, cfg=None, review_csv
                 flag("oracle_number" if r.startswith("OracleNumber") else "oracle_gender", r)
         for gkey, why in grammar_issues(full_n, src_txt or "", full):
             flag(gkey, why)
-        for src, allowed, forbidden in terms:
-            if src_txt and genre_packs.term_in(src, src_txt):
-                bad = [f for f in forbidden if f and f in full_n]
+        if src_txt:
+            src_window = " ".join(h["text"] for m in matches[max(0, ci - 3):min(len(matches), ci + 4)] for h in m)
+            present = [(src, allowed, forbidden) for src, allowed, forbidden, entry in terms
+                       if genre_packs.term_in(src, src_txt, entry=entry, context=src_window)]
+            present += [(src, allowed, forbidden) for src, entry, allowed, forbidden in pack_terms
+                        if genre_packs.term_in(src, src_txt, entry=entry, context=src_window)]
+            for src, allowed, forbidden in present:
+                # word edges (مت ≠ المتعجرف); a word another term of this line needs is not wrong
+                # («a pistol and a rifle» -> «مسدس وبندقية»: مسدس is right for pistol)
+                other = [normalize_ar(a) for s2, al2, _ in present if s2 != src for a in al2]
+                bad = [f for f in genre_packs.forbidden_hits(forbidden, full_n)
+                       if not any(genre_packs.forbidden_hits([f], a) for a in other)]
                 if bad:
                     flag("term_wrong", f"Term({src}: not {bad[0]}; use {' / '.join(allowed)})")
-        if src_txt and pack_terms:
-            src_window = " ".join(h["text"] for m in matches[max(0, ci - 3):min(len(matches), ci + 4)] for h in m)
-            for src, entry, allowed, forbidden in pack_terms:
-                if genre_packs.term_in(src, src_txt, entry=entry, context=src_window):
-                    bad = genre_packs.forbidden_hits(forbidden, full_n)
-                    if bad:
-                        flag("term_wrong", f"Term({src}: not {bad[0]}; use {' / '.join(allowed)})")
         for src, allowed, forbidden in glossary:
+            if src_txt and not src_has(src, src_txt):
+                continue  # the term is not in this source line (no English source: checked everywhere)
             bad = [f for f in forbidden if f and f in full_n]
             if bad:
                 flag("glossary_forbidden", f"Forbidden({bad[0]}; use {allowed[0]})")

@@ -19,7 +19,7 @@ import shutil
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from ams_common import ASS_DIALOGUE_RE, TIME_RE, anchor_rtl, load_config  # noqa: E402
+from ams_common import ASS_DIALOGUE_RE, TIME_RE, anchor_rtl, decode_bytes, load_config  # noqa: E402
 
 try:
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
@@ -69,8 +69,8 @@ def main():
     dash = args.dash or cfg.get("dialogue_dash_position", "end")
 
     data = open(args.subtitle, "rb").read()
-    bom = data.startswith(b"\xef\xbb\xbf")
-    raw = data.decode("utf-8-sig")
+    raw, enc = decode_bytes(data)  # cp1256 / UTF-16 files too; written back as UTF-8
+    bom = data.startswith(b"\xef\xbb\xbf") or not enc.startswith("utf-8")
     ext = os.path.splitext(args.subtitle)[1].lower()
     fixed, changed = fix_text(raw, ext, dash, args.keep_italics)
 

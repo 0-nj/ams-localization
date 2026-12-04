@@ -41,7 +41,7 @@ import shutil
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from ams_common import TIME_RE, is_sign_style, load_config, read_text, to_sec  # noqa: E402
+from ams_common import ASS_DIALOGUE_RE, TIME_RE, is_sign_style, load_config, read_text, to_sec  # noqa: E402
 from ams_common import anchor_rtl as anchor_rtl_common  # noqa: E402
 from ams_common import auto_wrap, is_credit_line  # noqa: E402
 
@@ -51,7 +51,7 @@ except Exception:
     pass
 
 ASS_LINE_RE = re.compile(
-    r"^(Dialogue:\s*\d+,(\d+:\d{2}:\d{2}\.\d{2}),(\d+:\d{2}:\d{2}\.\d{2}),([^,]*),([^,]*),\d+,\d+,\d+,[^,]*,)(.*)$"
+    r"^(Dialogue:\s*(?:Marked=)?\d+,(\d+:\d{2}:\d{2}\.\d{2}),(\d+:\d{2}:\d{2}\.\d{2}),([^,]*),([^,]*),\d+,\d+,\d+,[^,]*,)(.*)$"
 )
 TAG_RE = re.compile(r"(\{[^}]*\}|<[^>]+>)")
 TOKEN_RE = re.compile(r"⟪(\d+)⟫")
@@ -199,6 +199,18 @@ def read_cues(sub_path):
     return ext, cues, ass_header
 
 
+def numbered_cues(cues):
+    """[(line number, cue)] numbered like ams_common.parse_subtitle numbers the same file (the
+    numbers post_qa / scene_review show): every Dialogue event counts, also the {\\p1} drawings
+    that read_cues keeps as passthrough."""
+    out = []
+    for c in cues:
+        if "raw_passthrough" in c and not ASS_DIALOGUE_RE.match(c["raw_passthrough"].strip()):
+            continue
+        out.append((len(out) + 1, c))
+    return out
+
+
 def sha256_file(path):
     h = hashlib.sha256()
     with open(path, "rb") as f:
@@ -261,14 +273,8 @@ def add_oracle_hints(sub_path, oracle_paths, cues, wire_items, source_lang=None)
     except Exception as e:  # never block packing because of the oracle
         return {"error": f"oracle not read: {e}"}
     ref = [c for c in primary if c["text"] and not c["is_sign"]]
-    # k-th non-passthrough cue of the wire map = parse cue id k
-    wid_by_k, k = {}, 0
-    for c in cues:
-        if "raw_passthrough" in c:
-            continue
-        k += 1
-        if c.get("wire_id"):
-            wid_by_k[k] = c["wire_id"]
+    # k-th event of the wire map = parse cue id k (drawings count on both sides)
+    wid_by_k = {k: c["wire_id"] for k, c in numbered_cues(cues) if c.get("wire_id")}
     hints, info = {}, {}
     for lang, gpaths, lists in groups:
         tag = ORACLE_TAGS.get(lang, lang.upper())
@@ -960,19 +966,31 @@ def _read_fixes(paths):
     return out
 
 
+def _speaker_segments(cur):
+    """Speaker parts of a wire line, numbered as scene_review.dash_parts numbers them on the
+    final line: «- A\\N- B», or one line «- A - B» (auto_wrap splits that one later).
+    Returns (segments, joiner) so the line can be put back in the same shape."""
+    segs = cur.split("\\N")
+    if len(segs) == 1:
+        m = re.match(r"^((?:⟪\d+⟫)*[\u200e\u200f\s]*-\s*\S.*?)\s+-\s+(\S.*)$", cur)
+        if m:
+            parts = [m.group(1)] + ["- " + p.strip() for p in re.split(r"\s+-\s+", m.group(2)) if p.strip()]
+            return parts, " "
+    return segs, "\\N"
+
+
 def patch(out_dir, fix_paths, out_sub_path=None, cfg=None):
     """Write fixed lines (by subtitle line number) back into the batch files, then finish.
     The model writes only «id | new Arabic» lines; it never edits batch files by hand."""
     state = json.load(open(os.path.join(out_dir, "state.json"), "r", encoding="utf-8"))
     map_data = json.load(open(os.path.join(out_dir, state["wire_map"]), "r", encoding="utf-8"))
-    cue_to_wid, n = {}, 0
-    for c in map_data["cues"]:
-        if "raw_passthrough" in c:
-            continue
-        n += 1
-        cue_to_wid[n] = c.get("wire_id") or c.get("folded_into")
+    cue_to_wid = {n: c.get("wire_id") or c.get("folded_into")
+                  for n, c in numbered_cues(map_data["cues"]) if "raw_passthrough" not in c}
     fixes = _read_fixes(fix_paths)
-    by_wid, unknown = {}, []
+    by_wid, unknown, not_applied = {}, [], []
+    cue_of_wid = {}
+    for n, w in cue_to_wid.items():
+        cue_of_wid.setdefault(w, n)
     for (cue_no, part), text in sorted(fixes.items()):
         wid = cue_to_wid.get(cue_no)
         if wid is None:
@@ -980,7 +998,7 @@ def patch(out_dir, fix_paths, out_sub_path=None, cfg=None):
             continue
         by_wid.setdefault(wid, []).append((part, text.replace("\n", "\\N")))
     applied, files_changed = 0, 0
-    tags_restored = 0
+    tags_restored, unchanged = 0, 0
     for b in state["batches"]:
         path = os.path.join(out_dir, b["out"])
         if not os.path.exists(path):
@@ -996,16 +1014,24 @@ def patch(out_dir, fix_paths, out_sub_path=None, cfg=None):
             cur = m.group(2).strip()
             for part, text in by_wid.pop(wid):
                 if part and "\\N" not in text:  # a fix with \N is the whole line
-                    segs = cur.split("\\N")
-                    if part <= len(segs):
-                        dash = re.match(r"^[\u200e\u200f\s]*-\s*", segs[part - 1])
-                        if dash and not text.lstrip("\u200e\u200f ").startswith("-"):
-                            text = "- " + text
-                        segs[part - 1] = text
-                        cur = "\\N".join(segs)
+                    segs, joiner = _speaker_segments(cur)
+                    if part > len(segs) or (part > 1 and len(segs) == 1):
+                        not_applied.append(f"{cue_of_wid.get(wid, wid)}.{part}")
+                        continue
+                    dash = re.match(r"^[\u200e\u200f\s]*-\s*", segs[part - 1])
+                    if dash and not text.lstrip("\u200e\u200f ").startswith("-"):
+                        text = "- " + text
+                    segs[part - 1] = text
+                    new = joiner.join(segs)
                 else:
-                    cur = text
+                    new = text
+                if new == cur:
+                    unchanged += 1
+                    continue
+                cur = new
                 applied += 1
+            if cur == m.group(2).strip():
+                continue
             # A shortened or fixed line often drops the ⟪n⟫ tag marks: put them back (leading
             # marks at the start, the rest at the end) instead of failing the whole finish.
             want = TOKEN_RE.findall(m.group(2))
@@ -1028,6 +1054,10 @@ def patch(out_dir, fix_paths, out_sub_path=None, cfg=None):
         res["unknown_line_numbers"] = unknown
     if by_wid:
         res["not_found_in_batches"] = sorted(by_wid)
+    if unchanged:
+        res["unchanged"] = unchanged  # the fix was the line's current text
+    if not_applied:
+        res["parts_not_found"] = not_applied  # «id.2» on a line without a second speaker
     if out_sub_path:
         res["finish"] = finish(out_dir, out_sub_path, False, cfg)
     return res

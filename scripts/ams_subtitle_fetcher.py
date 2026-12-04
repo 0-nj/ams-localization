@@ -188,7 +188,16 @@ def search_subdl(api_key, query=None, imdb=None, lang="en", season=None, episode
     return results
 
 
-def search_subsource(api_key, query=None, imdb=None, lang="english"):
+def _subsource_season(entry):
+    """Season of a SubSource search entry («season» field or «... Season 2» title), else None."""
+    v = entry.get("season")
+    if isinstance(v, int) or (isinstance(v, str) and v.isdigit()):
+        return int(v)
+    m = re.search(r"(?i)\b(?:season|S)\s?0*(\d{1,2})\b", str(entry.get("title") or ""))
+    return int(m.group(1)) if m else None
+
+
+def search_subsource(api_key, query=None, imdb=None, lang="english", season=None, episode=None):
     if not api_key:
         return []
     headers = {"X-API-Key": api_key, "User-Agent": "AMS-Localization/1.0"}
@@ -199,9 +208,18 @@ def search_subsource(api_key, query=None, imdb=None, lang="english"):
     movies = http_get_json(s_url, headers=headers).get("data", [])
     if not movies:
         return []
-    movie_id = movies[0].get("movieId")
+    # a series has one entry per season: take the asked season's entry when it is listed
+    movie = next((m for m in movies if season is not None and _subsource_season(m) == int(season)), movies[0])
+    movie_id = movie.get("movieId")
     subs_url = f"https://api.subsource.net/api/v1/subtitles?movieId={movie_id}&language={urllib.parse.quote(lang)}"
     subs = http_get_json(subs_url, headers=headers).get("data", [])
+    rel = lambda it: " ".join(it.get("releaseInfo", [])) if isinstance(it.get("releaseInfo"), list) else str(it.get("releaseInfo", ""))
+    # no season/episode parameter is used here: filter by the release names instead (another
+    # episode dropped, the asked SxxEyy first, then season packs / names that say nothing)
+    if season is not None or episode is not None:
+        s_, e_ = (int(season) if season is not None else None), (int(episode) if episode is not None else None)
+        subs = [it for it in subs if not wrong_episode(rel(it), s_, e_)]
+        subs.sort(key=lambda it: release_episode(rel(it))[1] is None)
     results = []
     for item in subs[:15]:
         sid = item.get("subtitleId")
@@ -209,7 +227,7 @@ def search_subsource(api_key, query=None, imdb=None, lang="english"):
             results.append({
                 "source": "subsource",
                 "lang": lang,
-                "release": " ".join(item.get("releaseInfo", [])) if isinstance(item.get("releaseInfo"), list) else str(item.get("releaseInfo", "")),
+                "release": rel(item),
                 "author": item.get("author", {}).get("name", "") if isinstance(item.get("author"), dict) else "",
                 "hi": bool(item.get("hearingImpaired", False)),
                 "download_url": f"https://api.subsource.net/api/v1/subtitles/{sid}/download",
@@ -298,7 +316,7 @@ def _fetch_group(langs, subdl_key, subsource_key, args, tried, want_hi=False):
     for code, name in langs:
         res = []
         for fn, a in ((search_subdl, (subdl_key, args.query, args.imdb, code, args.season, args.episode)),
-                      (search_subsource, (subsource_key, args.query, args.imdb, name))):
+                      (search_subsource, (subsource_key, args.query, args.imdb, name, args.season, args.episode))):
             try:
                 res.extend(r for r in fn(*a) if "download_url" in r)
             except Exception as e:
@@ -434,7 +452,7 @@ def main():
     except Exception as e:
         all_res.append({"source": "subdl", "error": str(e)})
     try:
-        all_res.extend(search_subsource(subsource_key, args.query, args.imdb, args.subsource_lang))
+        all_res.extend(search_subsource(subsource_key, args.query, args.imdb, args.subsource_lang, args.season, args.episode))
     except Exception as e:
         all_res.append({"source": "subsource", "error": str(e)})
 

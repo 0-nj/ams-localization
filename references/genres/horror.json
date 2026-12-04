@@ -89,12 +89,7 @@
       "haunted house"
     ],
     "unless": [
-      "by memories",
-      "by guilt",
-      "by the past",
-      "by regrets",
-      "by his past",
-      "by her past"
+      "haunted by"
     ],
     "cross_genre": true
   },

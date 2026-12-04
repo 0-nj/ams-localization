@@ -50,7 +50,7 @@ TIME_RE = re.compile(  # SRT (00:00:01,000) and VTT (00:01.000 or 00:00:01.000)
 )
 SRT_TIME_RE = TIME_RE  # backwards-compatible name
 ASS_DIALOGUE_RE = re.compile(
-    r"^(Dialogue:\s*(\d+),(\d+:\d{2}:\d{2}\.\d{2}),(\d+:\d{2}:\d{2}\.\d{2}),([^,]*),([^,]*),"
+    r"^(Dialogue:\s*(?:Marked=)?(\d+),(\d+:\d{2}:\d{2}\.\d{2}),(\d+:\d{2}:\d{2}\.\d{2}),([^,]*),([^,]*),"
     r"(\d+),(\d+),(\d+),([^,]*),)(.*)$"
 )
 TAG_RE = re.compile(r"<[^>]+>|\{[^}]*\}")
@@ -147,6 +147,11 @@ def decode_bytes(raw):
     """Returns (text, encoding). UTF-8 first; for legacy 8-bit files, cp1256 (Arabic) and
     cp1252 (Western) both 'succeed', so pick the one that yields real Arabic letters
     when the file is Arabic and the one without Arabic when it is not."""
+    if raw[:2] in (b"\xff\xfe", b"\xfe\xff"):  # UTF-16 with BOM (Windows Notepad "Unicode")
+        try:
+            return raw.decode("utf-16"), "utf-16"
+        except UnicodeDecodeError:
+            pass
     for enc in ("utf-8-sig", "utf-8"):
         try:
             return raw.decode(enc), enc
@@ -288,8 +293,12 @@ def overlap_match(a_cues, b_cues, tolerance=0.4):
 
 # ---------------------------------------------------------------- RTL anchoring
 
-SPEAKER_DASH_START = re.compile(r"^[‎‏\s]*-[‎‏\s]*(?=\S)")
+# a speaker dash at the start needs a space after it: «-5 درجات» is a minus sign, not a dash
+SPEAKER_DASH_START = re.compile(r"^[‎‏\s]*-[‎‏\s]+(?=\S)")
 SPEAKER_DASH_END = re.compile(r"[‎‏\s]+-[‎‏\s]*$")
+# a trailing dash after the end of a sentence («من هناك؟ -») is a speaker dash in visual order;
+# after a word («كنت سأقول -») it is an interrupted line
+DASH_AFTER_PUNCT = re.compile(r"[؟?!.…][\"»)]*[‎‏\s]+-[‎‏\s]*$")
 END_PUNCT = re.compile(r"[!؟?.,،؛:»\"…\-–—)]$")
 
 
@@ -312,6 +321,8 @@ def anchor_rtl(text, dash_position="end", strip_italics=True):
     if strip_italics:
         text = re.sub(r"\{\\i[01]\}|</?i>", "", text, flags=re.IGNORECASE)
     out = []
+    # a trailing dash is a speaker dash only on a two-speaker cue (or right after ؟ ! . …)
+    dash_lines = sum(1 for p in text.split("\\N") if is_speaker_line(strip_invisible(TAG_RE.sub("", p)).strip()))
     for p in text.split("\\N"):
         if not re.search(r"[؀-ۿ]", p):
             out.append(p)
@@ -323,7 +334,8 @@ def anchor_rtl(text, dash_position="end", strip_italics=True):
         body = body.strip("‎‏").strip()
         if dash_position == "end" and SPEAKER_DASH_START.match(body):
             body = SPEAKER_DASH_START.sub("", body).rstrip() + " -"
-        elif dash_position == "start" and SPEAKER_DASH_END.search(body) and not SPEAKER_DASH_START.match(body):
+        elif dash_position == "start" and SPEAKER_DASH_END.search(body) and not SPEAKER_DASH_START.match(body) \
+                and (dash_lines >= 2 or DASH_AFTER_PUNCT.search(body)):
             body = "- " + SPEAKER_DASH_END.sub("", body).strip()
         body = body.replace("‏", "")
         if body:
@@ -419,11 +431,20 @@ def align_to(ref, other, min_margin=0.12):
 # Lines that belong to the source file's makers, not to the work: "Subtitles by Q8AKIRA",
 # "[ENGLISH]", "Synced & corrected by ...", "www.addic7ed.com". They are dropped or replaced
 # by the Arabic credit, never left in English.
+_CREDIT_KW = r"(?:re)?sync(?:ed|hroni[sz]ed)?|corrected|corrections?|ripped|encoded|translat(?:ed|ion)|subtitle[sd]?|subs|captions?|captioned|transcri(?:pt|bed)"
+_CREDIT_NAME = r"(?:@\w+|[A-Z0-9][\w.\-]*)"  # case-sensitive: «by Q8AKIRA», «by Ahmed», not «by my teacher»
+# Dialogue is not a credit: «Our watches are synced.», «Get me the transcript.», «He works at
+# Amazon.com», «Subs: none left», «HELLO», «12345», «I was corrected by my teacher».
 CREDIT_RE = re.compile(
-    r"(?:sub(?:title)?s?\s*(?:by|:)|synced|sync\s*(?:by|&)|corrected\s+by|ripped\s+by|encoded\s+by|"
-    r"translated\s+by|transcript|resync|www\.|https?://|\.(?:com|net|org|tv)\b|opensubtitles|addic7ed|"
-    r"subscene|podnapisi|yify|yts|rarbg|^\s*\[(?:english|eng|en|sdh|cc)\]\s*$|^\s*[A-Z0-9_]{5,}\s*$)",
-    re.I | re.M)
+    rf"(?:^[\W_]*(?i:{_CREDIT_KW})\b[^.!?]{{0,40}}?\b(?i:by)\b\s*:?\s*\S"     # «Synced & corrected by elderman»
+    rf"|\b(?i:{_CREDIT_KW})\s+(?i:by)\s+{_CREDIT_NAME}"                       # «... subtitles by Q8AKIRA»
+    rf"|^[\W_]*(?i:{_CREDIT_KW})\s*:\s*(?:{_CREDIT_NAME}|(?i:https?://|www\.))"  # «Subtitles: Q8AKIRA»
+    r"|^[\W_]*(?i:transcript)\s*:"
+    r"|(?i:www\.|https?://)|(?i:\b(?:opensubtitles|addic7ed|subscene|podnapisi|yify|yts|rarbg|subdl|subsource)\b)"
+    r"|^\s*\[(?i:english|eng|en|sdh|cc)\]\s*$"
+    r"|^\s*(?=[A-Za-z0-9_]*[A-Za-z])(?=[A-Za-z0-9_]*[0-9_])[A-Za-z0-9_]{5,}\s*$"  # a bare handle: Q8AKIRA, n17t01
+    r"|^\s*@\w{3,}\s*$)",
+    re.M)
 
 
 def is_credit_line(text):
@@ -506,7 +527,15 @@ def _norm_word(w):
 def auto_wrap(text, max_cpl=40):
     """Break one subtitle into at most two balanced lines (\\N), never after a preposition or
     particle, preferring a break after punctuation. Leaves alone: two-speaker dash lines, text
-    with tags, and text whose lines already fit and end cleanly. Returns (text, changed)."""
+    with tags inside the text, and text whose lines already fit and end cleanly. Override blocks
+    at the very start/end ({\\an8}, {\\i1}...{\\i0}) are held aside. Returns (text, changed)."""
+    m_tags = re.match(r"^((?:\{[^}]*\}|<[^>]+>)*)(.*?)((?:\{[^}]*\}|<[^>]+>)*)$", text, flags=re.S)
+    lead, tail = m_tags.group(1), m_tags.group(3)
+    if lead or tail:
+        if "{" in m_tags.group(2) or "<" in m_tags.group(2):
+            return text, False
+        body, changed = auto_wrap(m_tags.group(2), max_cpl)
+        return lead + body + tail, changed
     if "{" in text or "<" in text:
         return text, False
     lines = [l for l in text.split("\\N")]

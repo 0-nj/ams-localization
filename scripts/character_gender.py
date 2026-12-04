@@ -40,6 +40,20 @@ EN_IRREGULAR_PAST = {"led", "sent", "took", "came", "went", "made", "said", "tol
 EN_SUBJ_NEXT = re.compile(r"(?i)^(?:\w+ed|\w+s|is|was|has|had|will|would|should|shouldn't|can|could|can't|"
                           r"couldn't|did|didn't|does|doesn't|don't|won't|must|may|might|lead|leads|led|" +
                           "|".join(EN_IRREGULAR_PAST) + r")$")
+# «X's» is a subject only as «X is / X has» before a participle («Sarah's coming», «Sarah's gone»);
+# «Sarah's kids» is a possessive
+EN_S_VERB = re.compile(r"(?i)^(?:\w+ing|\w+ed|been|gone|done|got|gotten|not|never|always|" +
+                       "|".join(EN_IRREGULAR_PAST) + r")$")
+# an English word right before the name that makes it an object («Give Sarah flowers», «to Sarah»)
+EN_OBJ_PREV = {"to", "for", "with", "of", "at", "from", "by", "about", "like", "give", "gave", "tell", "told", "ask",
+               "asked", "call", "called", "show", "showed", "send", "let", "make", "help", "see", "saw", "meet",
+               "met", "love", "loves", "hate", "find", "found", "kill", "killed", "get", "bring", "thank", "thanks",
+               "buy", "bought", "pay", "paid", "save", "saved", "take", "took", "leave", "warn", "trust", "follow"}
+# أفعل/فعلاء of colours and defects agree with the person (الأعور / العوراء); an elative (الأفضل) does not
+AF_AL_DEFECT = {"ال" + w for w in ("اعور", "اعمى", "اعرج", "اصم", "ابكم", "اخرس", "احمق", "احدب", "اشقر", "اسمر",
+                                   "ابيض", "اسود", "احمر", "اخضر", "ازرق", "اصفر", "اشهب", "اصلع", "اعسر", "ابله",
+                                   "اهوج", "اخرق", "اشل", "اعشى", "احول", "افطس", "امرد", "اجرد", "اشعث", "ابرص",
+                                   "ارعن", "اكتع", "اعزب", "اشيب", "اعرج", "ابتر", "اجدع", "اشمط", "اقرع")}
 MASC_2ND = re.compile(r"(?<![ء-ي])(?:أنتَ|انتَ|لكَ|بكَ|منكَ|عليكَ|إليكَ|مولاي|سيدي)(?![ء-ي])")
 FEM_2ND = re.compile(r"(?<![ء-ي])(?:أنتِ|انتِ|لكِ|بكِ|منكِ|عليكِ|إليكِ|مولاتي|سيدتي)(?![ء-ي])")
 ANTA_ADJ = re.compile(r"(?<![ء-ي])(?:أنت|انت)\s+(?:(?:حقاً|حقا|فعلاً|فعلا|جداً|جدا|حقًا)\s+)?"
@@ -92,9 +106,16 @@ def _en_subject(en_text, en_names):
     «one-eyed Jenzo lead»), else None."""
     words = re.findall(r"[A-Za-z']+", en_text)
     for i, w in enumerate(words[:-1]):
-        if re.sub(r"'s$", "", w.lower()) in en_names and EN_SUBJ_NEXT.match(words[i + 1]):
-            nx = words[i + 1].lower()
-            return "past" if nx.endswith("ed") or nx in EN_IRREGULAR_PAST else "present"
+        lw = w.lower()
+        if lw.endswith("'s"):
+            if lw[:-2] not in en_names or not EN_S_VERB.match(words[i + 1]):
+                continue
+        elif lw not in en_names or not EN_SUBJ_NEXT.match(words[i + 1]):
+            continue
+        if i > 0 and words[i - 1].lower() in EN_OBJ_PREV:
+            continue
+        nx = words[i + 1].lower()
+        return "past" if nx.endswith("ed") or nx in EN_IRREGULAR_PAST or nx in ("gone", "done", "gotten") else "present"
     return None
 
 
@@ -131,7 +152,7 @@ def check_line(ar_text, en_text, cast):
             after = toks[j] if j < len(toks) else ""
             prev = toks[i - 1] if i > 0 else ""
             if g == "F":
-                if re.fullmatch(r"ال[اأ][ء-ي]{3}", after) and not after.endswith(("ة", "اء")):
+                if after in AF_AL_DEFECT:
                     reasons.append(f"CharGender({name} أنثى: «{after}»)")
                 if subj and prev and prev not in NOT_VERB and len(prev) >= 3:
                     if prev.startswith("ي") and len(prev) >= 4:

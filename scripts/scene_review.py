@@ -42,7 +42,7 @@ from ams_common import ORACLE_TAGS, oracle_groups, reasons_are_mechanical, sourc
 from ams_common import TAG_RE, align_many, align_to, load_config, overlap_match, parse_subtitle, strip_invisible  # noqa: E402
 from gender_number_checks import has_ar_2_dual, has_ar_2_fem_imp, has_ar_2_plur  # noqa: E402  (one source of truth)
 from gender_number_checks import (AR_1_ADJ, AR_2_DUAL, AR_2_FEM, AR_2_MASC, AR_2_PLUR, AR_2_SING,  # noqa: E402
-                                  ar_plain)
+                                  AMBIG_FEM_IMP_QAT, CL_WORDS, EN_I_ADJ, NOT_FEM_IMP_QAT, ar_plain, self_adj_ok)
 
 try:
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
@@ -126,6 +126,16 @@ def pair_source(ar, en, tol):
     return [[moved[j] for j, _ in hits] for hits in m], ar_t, "time"
 
 
+def gender_code(v):
+    """M / F / ? from «M», «male», «MASCULINE», «ذكر», «مذكر», «F», «female», «أنثى», «مؤنث» (whole words)."""
+    v = (re.split(r"[\s/,;()]+", re.sub(r"[ً-ْ]", "", str(v or "")).strip().lower()) + [""])[0]
+    if v in ("m", "male", "man", "masculine", "masc", "boy", "ذكر", "مذكر", "رجل"):
+        return "M"
+    if v in ("f", "female", "woman", "feminine", "fem", "girl", "أنثى", "انثى", "أنثي", "انثي", "مؤنث", "مونث", "امرأة"):
+        return "F"
+    return "?"
+
+
 def load_chars(path):
     if not path or not os.path.exists(path):
         return []
@@ -136,8 +146,7 @@ def load_chars(path):
     items = data.items() if isinstance(data, dict) else [(e.get("name"), e) for e in data if isinstance(e, dict)]
     for name, info in items:
         info = info if isinstance(info, dict) else {"gender": info}
-        g = str(info.get("gender", "?"))[:1].upper()
-        g = {"ذ": "M", "م": "M", "أ": "F", "ا": "F"}.get(g, g)
+        g = gender_code(info.get("gender", "?"))
         ar = info.get("arabic_name") or info.get("ar") or ""
         out.append(f"{info.get('name', name)}{' / ' + ar if ar else ''} ({g if g in 'MF' else '?'})")
     return out
@@ -447,11 +456,20 @@ def status(args):
 W = r"[ء-يً-ْ]"
 B = r"(?=$|[\s،؟!.…:؛\-—\"»)])"
 # clause start: line start, after punctuation, or after يا / ثم / الآن / هيا
-CL = r"(?:^|[،؟!.…:؛\-—«\"(]\s*|(?:^|\s)(?:يا|ثم|والآن|الآن|هيا|رجاء|ارجوك|ارجوكِ)\s+)"
+CL = r"(?:^|[،؟!.…:؛\-—«\"(]\s*|(?:^|\s)" + CL_WORDS + r"\s+)"
 
 # feminine imperative, 2nd plural and 2nd dual come from gender_number_checks.py (one source of truth)
 # feminine subjunctive/jussive after a particle: لن تستطيعي، أن تثقي — not «أن تشعرني» (ني = me)
 FEM_JUSS = re.compile(r"(?:^|\s)(?:لم|لن|ان|كي|حتى|الا)\s+ت[ء-ي]{2,}ي" + B)
+# masculine present of defective verbs keeps its ي after أن/لن/كي (أن تأتيَ، لن تبكيَ): only «لم» drops it
+MASC_DEFECTIVE = {"ت" + w[1:] for w in NOT_FEM_IMP_QAT | AMBIG_FEM_IMP_QAT} | {
+    "تاتي", "تبكي", "تمشي", "تبني", "تقضي", "تنهي", "تلقي", "تعطي", "تبقي", "ترمي", "تحمي", "تجري", "تشتري",
+    "ترتدي", "تنتهي", "تختفي", "تلتقي", "تحكي", "تغني", "تسمي", "تغطي", "تصلي", "تؤدي", "تعني", "تدري",
+    "تمضي", "تنوي", "تروي", "تكفي", "تكتفي", "تعتني", "تبدي", "تهدي", "ترضي", "تخفي", "تلغي", "تجني", "تحيي",
+    "تلبي", "تولي", "تخلي", "تدعي", "تحتمي", "تنتمي", "تعتدي", "ترتقي", "تقتدي", "تنحني", "تحاكي", "تقاضي",
+    "تعاني", "تلاقي", "تنادي", "تراعي", "تبالي", "تستدعي", "تستغني", "تستلقي", "تقوي", "تشوي", "تطوي", "تكوي",
+    "تلوي", "تحوي", "تهوي", "تغلي", "تقلي", "تشفي", "تستحي", "تهتدي", "تؤذي", "تمحي",
+}
 MASC_IMP_WEAK = re.compile(r"(?:^|\s)[وف]?(?:(?!ال)ا[ء-ي]{2,}|(?:لا|لم)\s+ت[ء-ي]{2,})(?<=[ء-ي])\u0650" + B)
 # dual imperative: انتظرا، اذهبا (not اتفقنا/انتهينا = we, اسمها = her, ايضاً = tanween)
 DUAL_IMP = re.compile(CL + r"[وف]?(?!ال)ا[ء-ي\u0651]{3,}(?<![ونه])ا(?!\u064b)" + B)
@@ -463,9 +481,8 @@ def _norm_alef(w):
 
 MASC_SELF = re.compile(r"(?:^|\s)(?:انه انا|انا اسف|اسف(?=$|[\s،!.…])|انا اسفٌ)")
 FEM_SELF = re.compile(r"(?:^|\s)(?:انها انا|انا اسفة|اسفة(?=$|[\s،!.…]))")
-SELF_NOT_ADJ = re.compile(r"^(?:[بلكف][ء-ي]{2,}|س[اينت][ء-ي]+|[اينت][ء-ي]{2,})$")
-SELF_ADJ_KEEP = re.compile(r"^(?:اسف|اسفة)$")
-EN_NAME_SELF = re.compile(r"\b(?:I'?m|I am|it'?s me,?|this is|my name is|name'?s)\s+[A-Z][a-z]+", re.I)
+# a capitalised name, not any word: «I'm proud» is no name (so no re.I)
+EN_NAME_SELF = re.compile(r"\b(?:I'?m|I am|[Ii]t'?s me,?|[Tt]his is|[Mm]y name is|[Nn]ame'?s)\s+[A-Z][a-z]+")
 
 NAMES = set()
 
@@ -499,6 +516,7 @@ def address_forms(text, source=""):
     fem_juss = any(not re.search(re.escape(m.group(0).split()[-1]) + "\u064e",
                                  re.sub(r"[\u064b-\u064d\u064f-\u0652]", "", raw))
                    and not m.group(0).endswith("ني")
+                   and (m.group(0).split()[0] == "لم" or m.group(0).split()[-1] not in MASC_DEFECTIVE)
                    for m in FEM_JUSS.finditer(plain))
     dual_hits = [m.group(0).strip() for m in AR_2_DUAL.finditer(a)]
     dual_hits = [h for h in dual_hits if not re.fullmatch(r"[وف]?كما", re.sub(r"[ً-ْ]", "", h))]
@@ -524,10 +542,11 @@ def address_forms(text, source=""):
         nxt = a[m.end():].split()[:1]
         words_after[w] = nxt[0] if nxt else ""
     self_adj = []
+    adj_mode = bool(EN_I_ADJ.search(source or ""))  # «I'm proud»: «أنا فخور» is an adjective, «I know»: «أنا أعرف» is not
     for w, nxt in words_after.items():
         if len(w) < 3 or w in ("هنا", "هناك", "ايضا", "فقط", "لا", "لم", "لن", "من"):
             continue
-        if SELF_NOT_ADJ.match(w) and not SELF_ADJ_KEEP.match(w):
+        if not self_adj_ok(w, adj_mode):
             continue
         if nxt.startswith("ل"):
             continue
@@ -570,9 +589,13 @@ def judge(ans, text, source=""):
     elif n == 2:
         if f["plur"] and not f["dual"]:
             r.append("المخاطَبان اثنان والترجمة بصيغة الجمع (المثنى: أنتما، تفعلان، افعلا)")
+        elif f["sing"] and not f["dual"] and not f["plur"]:
+            r.append("المخاطَبان اثنان والترجمة بصيغة المفرد (المثنى: أنتما، تفعلان، افعلا)")
     elif n is not None and n >= 3:
         if f["dual"] and not f["plur"]:
             r.append("المخاطَبون ثلاثة فأكثر والترجمة بصيغة المثنى")
+        elif f["sing"] and not f["dual"] and not f["plur"]:
+            r.append("المخاطَبون ثلاثة فأكثر والترجمة بصيغة المفرد")
     sg = str(ans.get("spk_g") or "?").upper()[:1]
     if sg == "F" and f["self_masc"] and not f["self_fem"]:
         r.append("المتكلمة أنثى وتتحدث عن نفسها بالمذكر")
