@@ -1106,6 +1106,21 @@ def part_b(cfg, ffmpeg):
         return ok, f"filled {n} from {wiki}: {g}; unrelated wiki used={w2}"
     check("cast genders from Fandom (offline fixture)", t_fandom)
 
+    # 6w) review of 2242a00 (2026-12-06)
+    def t_config_public():
+        from ams_common import DEFAULTS, skill_root
+        path = os.path.join(skill_root(), "ams_config.json")
+        with open(path, encoding="utf-8-sig") as fh:
+            raw = fh.read()
+        shipped = json.loads(raw)
+        personal = [w for w in (".gemini", ".exe", "Downloads") if w in raw]
+        dash = shipped.get("dialogue_dash_position", DEFAULTS["dialogue_dash_position"])
+        ok = not personal and dash == DEFAULTS["dialogue_dash_position"]
+        return ok, (f"personal paths: {personal}; dash={dash} (default {DEFAULTS['dialogue_dash_position']}); "
+                    "own settings belong in a file named by AMS_CONFIG")
+    check("shipped ams_config.json is generic", t_config_public,
+          "Keep ams_config.json as in ams_config.example.json; put your own paths in a file named by AMS_CONFIG.")
+
     # 6x) gender / number / grammar false alarms and misses found in review (2026-12)
     def t_gender_review_fixes():
         from gender_number_checks import AR_2_FEM, ar_plain, has_ar_2_dual, has_ar_2_fem_imp, lost_dual
