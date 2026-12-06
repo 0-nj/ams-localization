@@ -34,6 +34,7 @@ AMS Wire Packer & Unpacker (SRT, WebVTT & ASS)
 import argparse
 import datetime
 import hashlib
+import glob
 import json
 import os
 import re
@@ -763,7 +764,52 @@ def finish(out_dir, out_sub_path, force=False, cfg=None):
             if os.path.exists(out):
                 f.write(read_text(out).rstrip("\n") + "\n")
     cfg = style_overrides(state, cfg or load_config())
-    return unpack_file(merged, os.path.join(out_dir, state["wire_map"]), out_sub_path, force, cfg)
+    res = unpack_file(merged, os.path.join(out_dir, state["wire_map"]), out_sub_path, force, cfg)
+    if res.get("written"):
+        notes = write_notes(out_dir, os.path.join(out_dir, state["wire_map"]), out_sub_path)
+        if notes:
+            res["translator_notes"] = notes
+    return res
+
+
+# Translator's notes (optional, only when the user asked for them): the model writes
+# «<line id> | <short note>» lines to notes.txt in the work folder (or batch_NNN.notes.txt).
+# They go to a SEPARATE subtitle file shown at the top of the screen ({\an8}) with the line's
+# timing, so the viewer can switch them on or off; the translation itself stays clean.
+NOTE_LINE_RE = re.compile(r"^\s*\[?(\d+)\]?\s*[|:]\s*(.+?)\s*$")
+NOTE_MAX_CHARS = 90
+
+
+def write_notes(out_dir, map_path, out_sub_path):
+    files = [os.path.join(out_dir, "notes.txt")] + sorted(
+        glob.glob(os.path.join(out_dir, "batches", "*.notes.txt")) + glob.glob(os.path.join(out_dir, "batches", "notes.txt")))
+    notes = {}
+    for fp in files:
+        if os.path.exists(fp):
+            for line in read_text(fp).splitlines():
+                m = NOTE_LINE_RE.match(line)
+                if m:
+                    notes[int(m.group(1))] = m.group(2)[:NOTE_MAX_CHARS]
+    if not notes:
+        return None
+    cues = json.load(open(map_path, "r", encoding="utf-8"))["cues"]
+    at = {}
+    for c in cues:
+        wid = c.get("wire_id")
+        if wid in notes and wid not in at and c.get("start") is not None:
+            at[wid] = (c["start"], max(c["end"], c["start"] + 4.0))
+
+    def ts(v):
+        ms = int(round(v * 1000))
+        return "%02d:%02d:%02d,%03d" % (ms // 3600000, ms // 60000 % 60, ms // 1000 % 60, ms % 1000)
+    base = re.sub(r"\.(srt|ass|ssa|vtt)$", "", out_sub_path, flags=re.I)
+    base = re.sub(r"\.ar$", "", base)
+    path = base + ".notes.ar.srt"
+    rows = sorted((t, wid) for wid, t in at.items())
+    with open(path, "w", encoding="utf-8-sig") as f:
+        for i, ((s, e), wid) in enumerate(rows, 1):
+            f.write(f"{i}\n{ts(s)} --> {ts(e)}\n{{\\an8}}\u200f{notes[wid]}\n\n")
+    return {"file": path, "notes": len(rows), "unknown_ids": sorted(set(notes) - set(at))[:10]}
 
 
 # ---------------------------------------------------------------- unpack

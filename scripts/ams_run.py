@@ -181,7 +181,10 @@ def cmd_check(a):
                          ensure_ascii=False, indent=1))
         return 2
     review, res = qa(a.out, a, "review.csv")
-    out = {"written": a.out, "auto_line_breaks": fin.get("auto_wrapped"),
+    out = {"written": a.out, **({"translator_notes": {"file": fin["translator_notes"].get("file"),
+                                                       "count": fin["translator_notes"].get("notes")}}
+                                 if (fin or {}).get("translator_notes") else {}),
+           "auto_line_breaks": fin.get("auto_wrapped"),
            "qa_flags": res.get("flagged_count"), "by_type": short_stats(res)}
     if res.get("oracle_warning"):
         out["oracle_warning"] = res["oracle_warning"]
@@ -229,6 +232,19 @@ def strip_gender_marks(path):
     return n
 
 
+def fix_out_ext(a):
+    """The Arabic file is written in the SOURCE's format. «x.ar.srt» for an .ass source gave an ASS file
+    named .srt that players cannot read (field test, Kusuriya E09): keep the name, fix the extension."""
+    out, src = getattr(a, "out", None), getattr(a, "source", None)
+    if not out or not src:
+        return
+    s_ext, o_base = os.path.splitext(src)[1].lower(), os.path.splitext(out)
+    if s_ext in (".ass", ".ssa", ".srt", ".vtt") and o_base[1].lower() in (".ass", ".ssa", ".srt", ".vtt") \
+            and (o_base[1].lower() in (".ass", ".ssa")) != (s_ext in (".ass", ".ssa")):
+        a.out = o_base[0] + (".ass" if s_ext in (".ass", ".ssa") else s_ext)
+        print(f"note: output written as {os.path.basename(a.out)} (same format as the source)", file=sys.stderr)
+
+
 def cmd_apply(a):
     folder = os.path.dirname(os.path.abspath(a.out))
     sr = os.path.join(folder, "scene_review")
@@ -266,6 +282,9 @@ def cmd_apply(a):
             print(json.dumps({"patch_error": raw[-800:]}, ensure_ascii=False, indent=1))
             return 2
         out["patch"] = {k: v for k, v in pat.items() if k != "finish"}
+        tn = pat.get("finish", {}).get("translator_notes")
+        if tn:
+            out["translator_notes"] = {"file": tn.get("file"), "count": tn.get("notes")}
         if not pat.get("finish", {}).get("written"):
             out["finish_error"] = pat.get("finish")
             print(json.dumps(out, ensure_ascii=False, indent=1))
@@ -273,6 +292,12 @@ def cmd_apply(a):
     review, res = qa(a.out, a, "review_final.csv")
     if getattr(a, "no_gender_marks", False):  # after the checks, which need the marks
         out["gender_marks_removed"] = strip_gender_marks(a.out)
+    if getattr(a, "format", None):  # the user's chosen format; checks and fixes stay in the source's
+        from sub_convert import convert
+        path, n = convert(a.out, a.format)
+        if path != a.out:
+            out["final_file"] = path
+            out["converted_lines"] = n
     out["final_qa_flags"] = res.get("flagged_count")
     out["final_by_type"] = short_stats(res)
     left = ling_rows(review)
@@ -301,6 +326,11 @@ def doctor_report():
     cfg = load_config()
     tools = {t: bool(find_tool(t, cfg)) for t in ("alass", "ffmpeg", "ffprobe", "ffsubsync", "lapse")}
     try:
+        import numpy  # noqa: F401  the built-in aligner re-times helpers without alass
+        numpy_ok = True
+    except Exception:
+        numpy_ok = False
+    try:
         keys = load_api_keys(cfg)
     except Exception:
         keys = {}
@@ -311,13 +341,14 @@ def doctor_report():
         "download_subtitles": have["subdl"] or have["subsource"],
         "cast_names_movies_tv": have["tmdb"],
         "cast_names_anime": True,
-        "retime_helper_subtitles": tools["alass"],
+        "retime_helper_subtitles": tools["alass"] or numpy_ok,
         "subtitles_inside_videos": tools["ffmpeg"] and tools["ffprobe"],
         "sync_subtitle_to_video": tools["ffsubsync"] or tools["lapse"] or tools["alass"],
     }
     missing = {}
     for t, ok in tools.items():
-        if not ok and t not in ("ffprobe", "lapse") and not (t == "ffsubsync" and tools["lapse"]):
+        if not ok and t not in ("ffprobe", "lapse") and not (t == "ffsubsync" and tools["lapse"]) \
+                and not (t == "alass" and numpy_ok):
             missing[t] = DOWNLOADS[t]
     for k, ok in have.items():
         if not ok:
@@ -368,7 +399,8 @@ def cmd_prepare(a):
     # 1. metadata + draft cast (skipped when already there)
     if a.title and not os.path.exists(os.path.join(folder, "metadata.json")):
         args = [a.title, "--write-dir", folder] + (["--year", a.year] if a.year else []) + \
-               (["--type", a.type] if a.type else []) + (["--imdb", a.imdb] if a.imdb else [])
+               (["--type", a.type] if a.type else []) + (["--imdb", a.imdb] if a.imdb else []) + \
+               (["--fandom", a.fandom] if getattr(a, "fandom", None) else [])
         # an episode's own cast and guest stars (TMDB): explicit --season/--episode, else SxxEyy in the file name
         ms, me = (a.season, a.episode) if a.season and a.episode else parse_episode(os.path.basename(a.source), False)
         args += ["--season", ms, "--episode", me] if ms and me else []
@@ -631,6 +663,8 @@ def main():
     pr.add_argument("--batch-size", type=int, default=200)
     pr.add_argument("--genres", nargs="*")
     pr.add_argument("--style")
+    pr.add_argument("--fandom", help="the work's Fandom wiki (marvelcinematicuniverse): unknown cast genders "
+                    "come from it; guessed from the title when omitted")
     pr.add_argument("--carry-from", help="season mode: the previous episode's folder (its names and terms)")
     lf = sub.add_parser("learn-fixes")
     lf.add_argument("model")
@@ -647,10 +681,13 @@ def main():
         c.add_argument("--glossary")
         c.add_argument("--dossier")
         if name == "apply":
+            c.add_argument("--format", choices=["srt", "ass"],
+                           help="final file in this format (the work stays in the source's format)")
             c.add_argument("--no-gender-marks", action="store_true",
                            help="final file without the fatha/kasra on a word-final ك/ت (لكَ/لكِ -> لك)")
     a = ap.parse_args()
     sys.path.insert(0, HERE)
+    fix_out_ext(a)
     sys.exit({"start": cmd_start, "check": cmd_check, "apply": cmd_apply, "doctor": cmd_doctor,
               "prepare": cmd_prepare, "second": cmd_second, "merge": cmd_merge,
               "learn-fixes": cmd_learn_fixes}[a.cmd](a))

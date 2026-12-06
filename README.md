@@ -1,100 +1,120 @@
-# AMS — ترجمة الأنمي والأفلام والمسلسلات إلى العربية (`ams-localization`)
+# AMS — Arabic Subtitle Localization for Anime, Movies & Series (`ams-localization`)
 
-مهارة لمساعدات الذكاء الاصطناعي (Gemini / Claude / غيرها) تترجم ملفات الترجمة **`.srt` و`.ass` و`.vtt`** إلى عربية فصحى مبسطة. **الترجمة نفسها يكتبها النموذج** باتباع `SKILL.md`. والسكربتات تتولى كل ما حولها: جلب الترجمة وفحص جودتها، وتقسيمها إلى دفعات توفّر الاستهلاك، والتلميحات للتذكير والتأنيث والعدد، والفحص بعد الترجمة، وتطبيق التصحيحات.
+مهارة لمساعدات الذكاء الاصطناعي (Claude / Gemini / غيرها) لترجمة ملفات الترجمة **`.srt` و`.ass` و`.vtt`** إلى العربية الفصحى المبسطة. تتولى المهارة كل ما حول الترجمة: جلب الترجمة، وفحص جودتها، ومزامنتها مع الفيديو، وضغطها لتوفير التوكنز، والاستئناف عند الانقطاع، وتثبيت اتجاه النص العربي، وفحص الأخطاء بعد الترجمة، ولقطات للتحقق البصري. **الترجمة نفسها يقوم بها نموذج الذكاء الاصطناعي** باتباع `SKILL.md`.
 
-> **English:** an AI-assistant skill for Arabic subtitle localization (SRT/ASS/VTT). The model translates by following `SKILL.md`; Python scripts (standard library only) do everything around it: fetching and auditing the source, packing it into token-cheap batches, gender/number hints from helper subtitles in other languages, a human translator's style learned from episodes already translated, post-translation QA, and applying fixes. Start with `python scripts/ams_run.py doctor`, then `python scripts/self_test.py`. **Status: beta.**
-
----
-
-## 📦 التثبيت (في Antigravity أو أي مساعد ذكي)
-
-### الطريقة الأولى: التثبيت التلقائي عبر المساعد (الأسهل)
-انسخ رابط مستودع GitHub وأرسله إلى مساعدك الذكي (Antigravity / Gemini / Claude) واكتب له:
-> «ثبّت مهارة `ams-localization` من هذا الرابط داخل مجلد المهارات في Antigravity، ثم شغّل `scripts/ams_run.py doctor` و`scripts/self_test.py` وأخبرني بما ينقصني.»
-
-### الطريقة الثانية: التثبيت اليدوي
-1. حمّل المستودع (أو ملف `ams-localization-beta.zip` من Releases) وفك الضغط.
-2. انقل مجلد `ams-localization` إلى مسار المهارات في Antigravity:
-   - **ويندوز:** `C:\Users\<اسم_المستخدم>\.gemini\config\skills\ams-localization` (أو `%USERPROFILE%\.gemini\antigravity\skills\ams-localization`)
-   - **ماك / لينكس:** `~/.gemini/config/skills/ams-localization` (أو `~/.gemini/antigravity/skills/ams-localization`)
-3. شغّل الفحص والإعداد (اختياري):
-```
-python scripts/setup_ams.py             # إعداد مفاتيح API تلقائياً (اختياري)
-python scripts/ams_run.py doctor        # ماذا يعمل على جهازك وماذا ينقص
-python scripts/self_test.py             # يفحص كل أجزاء المهارة
-```
+> English summary: an AI-assistant skill for Arabic subtitle localization (SRT/ASS/VTT). Scripts handle fetching, auditing, pre-translation video sync, token-saving packing with resume, RTL anchoring, post-translation QA (incl. gender/number checks against a Spanish/Portuguese reference subtitle) and visual contact sheets. The translation itself is done by the AI model following `SKILL.md`. Start with `python scripts/self_test.py`.
 
 ---
-
-## ⚡ البدء السريع
-
-بعد التثبيت، اطلب من مساعدك: «ترجم هذا الملف إلى العربية باستخدام مهارة `ams-localization`»، مع مسار الملف.
 
 ## 1. المتطلبات
 
-| الأداة | ضرورية؟ | تُستخدم في |
+| الأداة | ضرورية؟ | لماذا |
 |---|---|---|
-| **Python 3.8+** | **نعم** | كل السكربتات. بلا مكتبات خارجية (`requirements.txt`) |
-| **alass** ([التنزيل](https://github.com/kaegi/alass/releases)) | موصى بها | ضبط توقيت الترجمات المساعدة على الإنجليزي (بلا فيديو) |
-| **ffmpeg + ffprobe** | اختيارية | استخراج الترجمات المدمجة في الفيديو، ولقطات التحقق |
-| **ffsubsync** (`pip install ffsubsync`) | اختيارية | مزامنة الترجمة مع صوت الفيديو |
-| lapse (ويندوز) | اختيارية | مزامنة أدق مع الفيديو عند الانحراف التدريجي |
-| مفاتيح مجانية: [SubDL](https://subdl.com/panel/api)، [SubSource](https://subsource.net)، [TMDB](https://www.themoviedb.org/settings/api) | اختيارية | تنزيل الترجمات، وأسماء شخصيات الأفلام والمسلسلات. الأنمي لا يحتاج مفتاحاً |
+| Python 3.8+ | **ضرورية** | كل السكربتات. لا تحتاج مكتبات خارجية |
+| ffmpeg + ffprobe (بنسخة فيها libass) | **ضرورية للتحقق البصري** | صورة اللقطات، واستخراج الترجمة من MKV/MP4 |
+| محرك مزامنة: lapse (الأفضل في اختباراتنا) أو `pip install ffsubsync` أو alass أو AutoSubSync | موصى بها | بوابة المزامنة قبل الترجمة |
+| مفاتيح API: SubDL، SubSource، TMDB | اختيارية | جلب الترجمات وقوائم الشخصيات تلقائياً. AniList لا يحتاج مفتاحاً |
+| خط عربي مثبت (افتراضياً Dubai) | لملفات `.ass` | يُستبدل به الخط اللاتيني في أنماط الحوار |
 
-ضع الأدوات في مجلد `bin/` داخل المهارة، أو على الـ PATH، أو اكتب مساراتها في `ams_config.json` ← `"tools"`. وأمر `doctor` يقول لك ما وجد وما ينقص.
+## 2. التثبيت (يمكن أن يتولاه مساعدك الذكي)
 
-**المفاتيح:** شغّل `python scripts/setup_ams.py` لإعدادها تلقائياً، أو أنشئ `~/.ams/api_keys.json` (أو المسار في `"api_keys_file"`) بصيغة `api_keys.example.json`، أو متغيرات البيئة `SUBDL_API_KEY` و`SUBSOURCE_API_KEY` و`TMDB_API_KEY`. **لا تضع ملف المفاتيح داخل مجلد المهارة.**
+1. انسخ مجلد `ams-localization` إلى مجلد المهارات عند مساعدك.
+2. انسخ `ams_config.example.json` إلى `ams_config.json` في جذر المهارة.
+3. ثبّت ffmpeg ومحرك مزامنة، ثم:
+   - ضعها في مجلد `bin/` داخل المهارة، **أو** على الـ PATH، **أو** اكتب مساراتها في `ams_config.json` ← `"tools"`.
+   - المهارة تبحث بهذا الترتيب: الإعداد، ثم `bin/`، ثم الـ PATH.
+4. (اختياري) أنشئ ملف المفاتيح بصيغة `api_keys.example.json` في المسار المكتوب في `"api_keys_file"` (الافتراضي `~/.ams/api_keys.json`)، أو استخدم متغيرات البيئة `SUBDL_API_KEY` و`SUBSOURCE_API_KEY` و`TMDB_API_KEY` و`TMDB_BEARER_TOKEN`.
+   **لا تضع ملف المفاتيح داخل مجلد المهارة** حتى لا يُنشر معها.
+5. شغّل الاختبار الذاتي:
+   ```
+   python scripts/self_test.py
+   ```
+   كل سطر `PASS` يعني أن الجزء يعمل، و`SKIP` أداة اختيارية غير موجودة، و`FAIL` شيء يجب إصلاحه، مع سطر يشرح الحل. ولمساعد ذكي استخدم `--json`.
 
-## 2. كيف تعمل
+**نص جاهز تعطيه لمساعدك:**
+> ثبّت مهارة ams-localization: اقرأ README.md، وانسخ ams_config.example.json إلى ams_config.json، وابحث عن ffmpeg ومحرك مزامنة على جهازي واكتب مساراتهما في "tools" إن لم يكونا على الـ PATH، وأنشئ ملف المفاتيح إن أعطيتك مفاتيح، ثم شغّل scripts/self_test.py وأخبرني بأي FAIL.
+
+## 3. سير العمل (ما يفعله المساعد خطوة بخطوة)
 
 | # | الخطوة | الأمر |
 |---|---|---|
-| 1 | **التحضير** (أمر واحد): بيانات العمل والشخصيات، والترجمات المساعدة، وأسلوب المترجم، والتقسيم إلى دفعات | `ams_run.py prepare <ملف المصدر> --title "..." [خيارات]` |
-| 2 | **الترجمة**: النموذج يكتب كل دفعة | — |
-| 3 | **الفحص**: دمج، وتقسيم الأسطر الطويلة، وكل الفحوص، وتحضير المراجعة | `ams_run.py check <work> <out.ar.srt> --source <المصدر>` |
-| 4 | **التطبيق**: تطبيق التصحيحات وإعادة الفحص | `ams_run.py apply ...` |
+| 1 | جلب الترجمة الإنجليزية + مرجع إسباني/برتغالي | `ams_subtitle_fetcher.py --query "<العنوان>" --video <الفيديو> [--season N --episode N] --download-top 2 --with-oracle` |
+| 2 | فحص جودة المصدر | `subtitle_quality_audit.py <en.srt>` |
+| 3 | قائمة الشخصيات وجنسها | `metadata_fetcher.py "<العنوان>" --year <السنة>` ← راجع `candidates` |
+| 4 | **المزامنة قبل الترجمة (بوابة)** | `ams_sync.py <video> <en.srt> --oracle <es.srt>` |
+| 5 | مطابقة المرجع للجنس والعدد | `dual_source_matcher.py <en.synced.srt> <es.synced.srt> --out oracle.json` |
+| 6 | الضغط إلى دفعات مشاهد | `wire_packer.py pack <en.synced.srt> --out-dir work --dossier characters_dossier.json` |
+| 7 | الترجمة دفعةً دفعة | المساعد يكتب `work/batches/batch_NNN.ar.txt`، و`wire_packer.py status work` يبيّن الناقص والتالي |
+| 8 | الإنهاء | `wire_packer.py finish work <out.ar.srt>` |
+| 9 | الفحص بعد الترجمة | `arabic_post_qa.py <out.ar.srt> --source <en> --oracle <es> --glossary glossary.json --review-csv review.csv` |
+| 9ب | **مراجعة المشاهد: من يكلّم من** | `scene_review.py prepare <out.ar.srt> --source <en> --oracle <es> --dossier characters_dossier.json --out scene_review` ← المساعد يملأ `batch_NNN.answer.jsonl` ← `scene_review.py check scene_review` ← أصلح `scene_review.csv`، وأجب عن أسئلة `av_questions.csv` |
+| 10 | التحقق البصري | `qa_contact_sheet.py <video> <out.ar.srt> --review-csv review.csv` |
+| 11 | بعد تعديلك اليدوي | `rtl_fix.py <out.ar.srt> --in-place`، ثم `diff_learner.py learn …` لتتعلم المهارة من تصحيحاتك |
 
-خيارات `prepare` المفيدة:
-- `--video <الفيديو>`: الترجمات المدمجة فيه تصير مساعدة.
-- `--fetch-helpers`: تنزيل ترجمة إسبانية وروسية/بولندية وإنجليزية للصم (تحتاج مفاتيح).
-- `--style-ref <E01.ar.ass>:<E01.en.srt> ...`: حلقات ترجمها مترجم بشري، فتُكمل المهارة بأسلوبه وأسمائه.
-- `--carry-from <مجلد الحلقة السابقة>`: وضع الموسم، تنتقل الأسماء والمصطلحات من حلقة لأخرى.
+- **المواسم:** مجلد عمل لكل حلقة داخل مجلد الموسم، و`wire_packer.py status <مجلد_الموسم>` يعرض تقدم كل الحلقات.
+- **الانقطاع:** إعادة `pack` على المصدر نفسه تستأنف ولا تمسح شيئاً.
 
-## 3. المزايا
+## 4. الإعدادات (`ams_config.json`)
 
-- **توفير الاستهلاك:** دفعات مضغوطة، وأمر تحضير واحد، وقواعد تمنع الهدر. في اختباراتنا: 2–5% من حد الاستخدام اليومي لفيلم كامل مع Gemini.
-- **التذكير والتأنيث والعدد** (أكثر أخطاء الترجمة إلى العربية):
-  - ترجمات مساعدة بلغات تبيّن الجنس: الإسبانية والبرتغالية (وتُفحص بها الترجمة آلياً)، والروسية والأوكرانية والبولندية (أفعالها تبيّن جنس «أنا» و«أنت»).
-  - ترجمة الصم الإنجليزية (SDH): اسم المتكلم يظهر للنموذج.
-  - فحص جنس الشخصيات المعروفة («أرسل دوكوغانريو» لشخصية أنثى)، وثبات المخاطَب في المشهد.
-  - الأسطر المشكوك فيها تُعرض على النموذج مع مشهدها وسبب الشك، فيصححها بدليل.
-- **أسلوب مترجم بشري:** من حلقة واحدة أو أكثر تتعلم المهارة أسماءه وعنوان العمل وجنس الشخصيات وشكل كتابته (الأرقام، والشرطة، والعامية).
-- **فحص جودة المصدر:** تكشف الإنجليزي المترجم آلياً والمكسّر، وتختار أفضل ترجمة من عدة تنزيلات.
-- **لغات المصدر:** الإنجليزية (الأساس)، والإسبانية والبرتغالية واليابانية.
-- **الطريقة الدقيقة (اختيارية):** ترجمة ثانية مستقلة للأسطر الحساسة في محادثة جديدة، ثم مقارنة.
-- **التعلم من تصحيحاتك:** `ams_run.py learn-fixes <ترجمة النموذج> <نسختك المصححة> --source <المصدر>`.
-- **`.ass`:** يحافظ على التنسيق واللوحات (`{\pos}`، `{\move}`، الكاريوكي...).
+| المفتاح | الافتراضي | المعنى |
+|---|---|---|
+| `max_cpl` / `max_lines` | 40 / 2 | الحد الأقصى للحروف في السطر، وعدد الأسطر |
+| `target_cps` / `max_cps` | 17 / 19 | سرعة القراءة المستهدفة والقصوى (حرف/ثانية) |
+| `dialogue_dash_position` | `"start"` | موضع شرطة المتحدث: `"start"` أول السطر (يمين، المعيار المتعارف عليه)، أو `"end"` آخره (يسار، بجانب ؟ و!) |
+| `allow_dialect` | false | السماح بالعامية دون إنذار |
+| `latin_allow` | OK، CEO… | كلمات لاتينية مسموحة في النص العربي |
+| `banned_phrases` / `dialect_phrases` | [] | عبارات إضافية يعلّمها الفاحص |
+| `sign_styles` | sign، os، on top… | أسماء أنماط `.ass` التي تُعامل كلوحات |
+| `ass_dialogue_font` / `ass_sign_font` / `ass_font_scale` | Dubai / Dubai Bold / 1.3 | الخط العربي البديل، وتكبير أنماط الحوار فقط |
+| `sync_max_shift_spread` | 90 | أقصى تفاوت (ثانية) في الإزاحة على امتداد الفيلم قبل اعتباره نسخة مختلفة |
+| `tools` | "" | مسارات الأدوات الخارجية، والفارغ = بحث تلقائي |
+| `api_keys_file` / `user_prefs_path` | `~/.ams/…` | ملف المفاتيح، وملف تفضيلاتك التي يتعلمها `diff_learner` |
 
-## 4. الحدود المعروفة (نسخة تجريبية)
+**اختيارات أسلوبية تختلف عن دليل Netflix للعربية:** تمنع المهارة النقطة في آخر السطر، وتستخدم 40 حرفاً و19 حرفاً/ثانية. أما Netflix فيستخدم النقطة، و42 حرفاً، و20 حرفاً/ثانية للكبار. غيّرها في الإعداد إن أردت مطابقة الدليل.
 
-- **مجرّبة أساساً مع Gemini** (Antigravity). مع نماذج أخرى قد تحتاج تعديلاً بسيطاً.
-- **لم تُجرَّب بعد على عمل حقيقي:** الترجمة من الإسبانية واليابانية، والترجمات المساعدة الروسية/البولندية، وترجمة الصم، والمزامنة بـ alass.
-- **الحوار بين رجال ونساء بلا أسماء** قد تبقى فيه أخطاء تذكير وتأنيث قليلة، لأن النص الإنجليزي لا يقول من يتكلم. ترجمة الصم تقلّلها كثيراً.
-- **جنس الشخصيات من قواعد البيانات:** AniList وMyAnimeList ناقصان للأنمي القديم، وTMDB يعطي جنس الممثل لا الشخصية (لذلك لا يؤخذ جنس شخصيات الرسوم المتحركة من TMDB، لأنه جنس مؤدي الصوت).
-- **MyAnimeList (Jikan)** قد يكون غير متاح أحياناً؛ المهارة تكمل بدونه.
+## 5. ما يكشفه الفاحص وما لا يكشفه — اقرأ هذا
 
-## 5. الملفات
+- **يكشف بثقة:** الطول والسرعة، والترقيم غير المثبت، والعامية والركاكة، والنفي الضائع، والأسماء المحرّفة، والكسر بعد حرف جر. ويكشف تعارض الجنس والعدد **حين يصرّح المرجع الإسباني** بهما (`estoy segura`، `sabes`، `vosotros`)، والمثنى الضائع.
+- **لا يكشف:** أخطاء «من يكلم من» حين لا يكشف المرجع الجنس (`tú`). وهذه أكثر أخطاء الجنس شيوعاً، وتتجمع في مشاهد كاملة.
+  - في اختباراتنا على فيلمين: التقط الفاحص نحو نصف أخطاء الجنس والعدد، بلا إنذارات كاذبة تقريباً. والباقي وُجد بمراجعة المشاهد.
+  - **راجع المشاهد التي فيها مخاطَب** (خاصة المجموعات والألعاب والمناجاة)، ولا تكتفِ بالأسطر المعلّمة.
+- **المرجع الإسباني المنحرف زمنياً** يُصحَّح تلقائياً (التمدد والإزاحة). وإذا كان من نسخة مختلفة تُعطَّل فحوصه مع تحذير.
 
-| المسار | المحتوى |
-|---|---|
-| `SKILL.md` | تعليمات النموذج (الترجمة العادية) |
-| `references/setup_and_sources.md` | التحضير، واللغات المساعدة، ولغة المصدر، وأسلوب المترجم، والطريقة الدقيقة |
-| `references/full_manual.md` | الدليل الكامل (يُفتح القسم المطلوب فقط) |
-| `references/genres/*.json` | مصطلحات وعامية حسب نوع العمل |
-| `scripts/ams_run.py` | الأوامر: `doctor`، `prepare`، `check`، `apply`، `second`، `merge`، `learn-fixes` |
-| `scripts/self_test.py` | الاختبار الذاتي |
-| `ams_config.json` | الحدود (40 حرفاً للسطر، سطران، 17–19 حرفاً في الثانية) ومسارات الأدوات |
+## 6. أخطاء شائعة وحلها
 
-## 6. الخصوصية
+| الرسالة | المعنى | الحل |
+|---|---|---|
+| `unsynced_source` | مررت الملف الأصلي وتوجد نسخة متزامنة | ترجم الملف `.synced` المذكور |
+| `sync_failed` / `different_cut` | التوقيت يتفاوت على امتداد الفيلم | الترجمة من نسخة أخرى: اجلب إصداراً يطابق الفيديو |
+| `source_changed` | المصدر تغيّر بعد الضغط | مجلد عمل جديد، أو `--force-new` (يؤرشف القديم) |
+| `unpack_report.json` / الرمز 2 | أرقام ناقصة أو وسوم ضائعة في الترجمة | أصلح الأسطر المذكورة ثم أعد `finish` |
+| `oracle_warning` / `oracle_unaligned` | المرجع الإسباني لا يطابق المصدر | زامن الملفين مع الفيديو (`ams_sync.py --oracle`) أو تخلَّ عن المرجع |
+| مربعات بدل الحروف في `.ass` | الخط العربي غير مثبت | ثبّت الخط أو غيّر `ass_dialogue_font`، وأرفقه مع MKV عند التوزيع |
 
-لا تُرسل المهارة ملفاتك لأي مكان. الاتصال بالإنترنت فقط عند طلب تنزيل ترجمات (SubDL / SubSource) أو بيانات العمل (AniList / MyAnimeList / TMDB). والمفاتيح تبقى في ملفك خارج مجلد المهارة.
+## 7. محتويات المجلد
+
+```
+SKILL.md                     تعليمات المساعد (سير العمل والقواعد)
+README.md                    هذا الملف
+ams_config.example.json      قالب الإعداد  ← انسخه إلى ams_config.json
+api_keys.example.json        قالب المفاتيح ← انسخه خارج مجلد المهارة
+references/                  القواعد اللغوية، ودليل تنسيق .ass
+scripts/
+  self_test.py               الاختبار الذاتي
+  ams_common.py              المكتبة المشتركة (التحليل، والإعداد، والمحاذاة)
+  ams_subtitle_fetcher.py    الجلب من SubDL/SubSource والاستخراج من الفيديو
+  subtitle_quality_audit.py  فحص جودة المصدر
+  metadata_fetcher.py        الشخصيات من TMDB/AniList
+  ams_sync.py                المزامنة وبوابة ما قبل الترجمة
+  dual_source_matcher.py     مطابقة المرجع الإسباني/البرتغالي
+  wire_packer.py             الضغط، والدفعات، والاستئناف، والإنهاء
+  arabic_post_qa.py          الفاحص بعد الترجمة
+  gender_number_checks.py    فحوص الجنس والعدد
+  qa_contact_sheet.py        صورة اللقطات
+  rtl_fix.py                 تثبيت الاتجاه وموضع الشرطة لملف جاهز
+  diff_learner.py            التعلّم من تصحيحاتك
+bin/                         (اختياري) ضع هنا ffmpeg / lapse / alass
+```
+
+## 8. بعد أي تعديل على السكربتات
+شغّل `python scripts/self_test.py`. إذا كان أي سطر `FAIL`، فالتعديل كسر شيئاً كان يعمل.

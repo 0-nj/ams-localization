@@ -299,7 +299,7 @@ SPEAKER_DASH_END = re.compile(r"[‎‏\s]+-[‎‏\s]*$")
 # a trailing dash after the end of a sentence («من هناك؟ -») is a speaker dash in visual order;
 # after a word («كنت سأقول -») it is an interrupted line
 DASH_AFTER_PUNCT = re.compile(r"[؟?!.…][\"»)]*[‎‏\s]+-[‎‏\s]*$")
-END_PUNCT = re.compile(r"[!؟?.,،؛:»\"…\-–—)]$")
+END_PUNCT = re.compile(r"[!؟?.,،؛:»\"…\-–—)\]}♪]$")
 
 
 def is_speaker_line(line):
@@ -623,9 +623,10 @@ ALASS_CMD = None  # tests replace the alass command here
 
 def resync_helper(primary_path, helper_path, cfg=None, ref=None):
     """A helper whose timing does not match the English (another release/cut) is re-timed onto
-    the English subtitle with alass, subtitle to subtitle: no video needed, works across
-    languages (it matches the rhythm of the lines, not their words). Returns the path to use
-    (the original, or <name>.alass.<ext> when that one aligns) and a note."""
+    the English subtitle, subtitle to subtitle: no video needed, works across languages (it matches
+    the rhythm of the lines, not their words). alass when installed, else (or when alass fails) the
+    built-in aligner (sub_align.py, numpy). Returns the path to use (the original, or
+    <name>.alass.<ext> / <name>.aligned.srt when that one aligns) and a note."""
     import subprocess
     cfg = cfg or load_config()
     ref = ref if ref is not None else [c for c in parse_subtitle(primary_path, cfg) if c["text"] and not c["is_sign"]]
@@ -633,24 +634,41 @@ def resync_helper(primary_path, helper_path, cfg=None, ref=None):
     if not ref or align_to(ref, cues)[1]["usable"]:
         return helper_path, None
     base, ext = os.path.splitext(helper_path)
-    if base.endswith(".alass"):
+    if base.endswith((".alass", ".aligned")):
         return helper_path, "unaligned"
+    notes = []
     out = base + ".alass" + (ext if ext.lower() in (".srt", ".ass", ".ssa") else ".srt")
-    if not (os.path.exists(out) and os.path.getmtime(out) >= os.path.getmtime(helper_path)):
-        alass = ALASS_CMD or ([find_tool("alass", cfg)] if find_tool("alass", cfg) else None)
-        if not alass:
-            return helper_path, "unaligned (alass not found)"
+    alass = ALASS_CMD or ([find_tool("alass", cfg)] if find_tool("alass", cfg) else None)
+    if alass:
+        if not (os.path.exists(out) and os.path.getmtime(out) >= os.path.getmtime(helper_path)):
+            try:
+                subprocess.run([*alass, primary_path, helper_path, out], capture_output=True, timeout=300,
+                               env=tool_env(cfg))
+            except Exception as e:
+                notes.append(f"alass failed: {str(e)[:80]}")
+        if os.path.exists(out):
+            moved = [c for c in parse_subtitle(out, cfg) if c["text"] and not c["is_sign"]]
+            if align_to(ref, moved)[1]["usable"]:
+                return out, "resynced with alass"
+            notes.append("alass result did not fit")
+    else:
+        notes.append("alass not found")
+    # built-in aligner (no external tool)
+    out2 = base + ".aligned.srt"
+    if not (os.path.exists(out2) and os.path.getmtime(out2) >= os.path.getmtime(helper_path)):
         try:
-            subprocess.run([*alass, primary_path, helper_path, out], capture_output=True, timeout=300,
-                           env=tool_env(cfg))
+            import sub_align
+            tup = lambda cs: [(c["start"], c["end"], "\n".join(c.get("lines") or [c["text"]])) for c in cs]
+            new, info = sub_align.align_cues(tup(ref), tup(cues))
+            if new is None:
+                return helper_path, f"unaligned ({'; '.join(notes + [str(info)])})"
+            sub_align.write_srt(new, out2)
         except Exception as e:
-            return helper_path, f"unaligned (alass failed: {str(e)[:80]})"
-    if not os.path.exists(out):
-        return helper_path, "unaligned (alass wrote nothing)"
-    moved = [c for c in parse_subtitle(out, cfg) if c["text"] and not c["is_sign"]]
+            return helper_path, f"unaligned ({'; '.join(notes + ['built-in aligner failed: ' + str(e)[:80]])})"
+    moved = [c for c in parse_subtitle(out2, cfg) if c["text"] and not c["is_sign"]]
     if align_to(ref, moved)[1]["usable"]:
-        return out, "resynced with alass"
-    return helper_path, "unaligned even after alass (different film/episode?)"
+        return out2, "resynced with the built-in aligner" + (f" ({'; '.join(notes)})" if notes else "")
+    return helper_path, "unaligned even after re-timing (different film/episode?)"
 
 
 def oracle_groups(paths, cfg=None, primary=None, source_lang=None):

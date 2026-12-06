@@ -847,8 +847,11 @@ def part_b(cfg, ffmpeg):
         cases = [(anchor_rtl("كنت سأقول -", "start"), lambda x: not x.startswith("-")),
                  (anchor_rtl("-5 درجات تحت الصفر", "end"), lambda x: x.startswith("-5") and not x.endswith("-")),
                  (anchor_rtl("أنا -\\Nمن؟ -", "start"), lambda x: all(l.startswith("- ") for l in x.split("\\N"))),
-                 (anchor_rtl("- أنا\\N- من؟", "end"), lambda x: all(l.endswith("-") for l in x.split("\\N")))]
+                 (anchor_rtl("- أنا\\N- من؟", "end"), lambda x: all(l.endswith("-") for l in x.split("\\N"))),
+                 (anchor_rtl("[هدير رعد]", "end"), lambda x: True)]
         bad = [rlm(a) for a, f in cases if not f(rlm(a))]
+        if not anchor_rtl("[هدير رعد]", "end").endswith("\u200f"):
+            bad.append("missing_trailing_rlm_on_bracket")
         return wrap_ok and not bad, f"tagged wrap ok={wrap_ok}; wrong dash: {bad}"
     check("wrap with tags / dash side", t_wrap_dash)
 
@@ -987,6 +990,121 @@ def part_b(cfg, ffmpeg):
         _, unanswered = ge.run_scene(ar_p, en_p, ans, None, None, work)
         return unanswered == 0, f"unanswered {unanswered} (stored .answer.txt answers must be read)"
     check("golden eval: stored short answers read", t_golden_answers)
+
+    def t_builtin_align():
+        import random
+        import ams_common as ac
+        import sub_align
+        if sub_align._get_np() is None:
+            return True, "numpy not installed: skipped (alass is still used when installed)"
+        rnd = random.Random(7)
+        t, en, es = 5.0, [], []
+        for i in range(240):
+            d = rnd.uniform(1.0, 4.0)
+            en.append((t, t + d, f"Line {i} here."))
+            es.append((t, t + d, f"Línea {i} aquí."))
+            t += d + rnd.uniform(0.3, 6.0)
+        offs = [4.0, 34.0, 9.0, 37.0]  # four parts of another edit, each moved differently
+        cut = [(s + offs[i * 4 // len(es)], e + offs[i * 4 // len(es)], x) for i, (s, e, x) in enumerate(es)]
+        new, info = sub_align.align_cues(en, cut)
+        exact = sum(abs(a[0] - b[0]) < 0.3 for a, b in zip(new or [], en))
+        # the resync path on a machine without alass: the helper is judged unaligned, then re-timed
+        pe, ph = write(p("al.en.srt"), srt(en)), write(p("al.es.srt"), srt(cut))
+        saved = (ac.ALASS_CMD, ac.find_tool, ac.align_to)
+        calls = []
+
+        def gate(ref, other, *a, **k):
+            calls.append(1)
+            moved, inf = saved[2](ref, other, *a, **k)
+            if len(calls) == 1:
+                inf = dict(inf, usable=False)
+            return moved, inf
+        ac.ALASS_CMD, ac.find_tool, ac.align_to = None, (lambda *a, **k: None), gate
+        try:
+            path, note = ac.resync_helper(pe, ph)
+        finally:
+            ac.ALASS_CMD, ac.find_tool, ac.align_to = saved
+        ok = exact >= 0.95 * len(en) and path.endswith(".aligned.srt") and "built-in" in (note or "")
+        return ok, f"4-part edit: {exact}/{len(en)} lines within 0.3 s ({info}); {os.path.basename(path)}: {note}"
+    check("helper re-timed without alass (built-in aligner)", t_builtin_align)
+
+    def t_convert():
+        from sub_convert import convert
+        ass = write(p("cv.ar.ass"), "[Script Info]\nScriptType: v4.00+\n\n[V4+ Styles]\nFormat: Name, Fontname, Fontsize, PrimaryColour, "
+                    "SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, "
+                    "BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding\nStyle: Default,Arial,50,&H00FFFFFF,"
+                    "&H000000FF,&H00000000,&H00000000,0,0,0,0,100,100,0,0,1,2,0,2,10,10,10,1\nStyle: Sign,Arial,50,&H00FFFFFF,&H000000FF,"
+                    "&H00000000,&H00000000,0,0,0,0,100,100,0,0,1,2,0,8,10,10,10,1\n\n[Events]\nFormat: Layer, Start, End, Style, Name, "
+                    "MarginL, MarginR, MarginV, Effect, Text\n"
+                    "Dialogue: 0,0:00:01.00,0:00:03.00,Default,,0,0,0,,{\\i1}مرحباً{\\i0}\\Nكيف حالك؟\n"
+                    "Dialogue: 0,0:00:04.00,0:00:06.00,Sign,,0,0,0,,{\\pos(100,100)}مدرسة\n"
+                    "Dialogue: 1,0:00:04.00,0:00:06.00,Sign,,0,0,0,,{\\pos(100,100)\\blur3}مدرسة\n"
+                    "Dialogue: 0,0:00:04.00,0:00:06.00,Sign,,0,0,0,,{\\p1}m 0 0 l 10 0 10 10\n")
+        sp, n1 = convert(ass, "srt")
+        st = open(sp, encoding="utf-8-sig").read()
+        ap_, n2 = convert(write(p("cv2.ar.srt"), srt([(1, 3, "<i>أهلاً</i>"), (4, 6, "سطر\nثانٍ")])), "ass")
+        at = open(ap_, encoding="utf-8-sig").read()
+        same, _ = convert(ass, "ass")
+        ok = (sp.endswith("cv.ar.srt") and n1 == 2 and "مرحباً\nكيف حالك؟" in st and "{\\an8}مدرسة" in st and "\\p1" not in st
+              and n2 == 2 and "{\\i1}أهلاً{\\i0}" in at and "سطر\\Nثانٍ" in at and ",178" in at and same == ass)
+        return ok, f"ass->srt {n1} lines (sign on top, layers and drawing dropped); srt->ass {n2} lines"
+    check("final file in the chosen format (srt/ass)", t_convert)
+
+    def t_notes():
+        import wire_packer as wp
+        src = write(p("nt.en.srt"), srt([(1, 3, "Remember Sokovia?"), (3.5, 5, "Sure.")]))
+        out = p("wn")
+        wp.pack_file(src, out, 17.0, 3.5, 0.1, None, 150, False, False)
+        write(os.path.join(out, "batches", "batch_001.ar.txt"), "[1] أتذكر سوكوفيا؟\n[2] طبعاً\n")
+        plain = wp.finish(out, p("nt.ar.srt"), False, cfg)
+        write(os.path.join(out, "notes.txt"), "1 | سوكوفيا: الدولة التي دمّرها ألترون في Age of Ultron\n")
+        withn = wp.finish(out, p("nt.ar.srt"), False, cfg)
+        nf = (withn.get("translator_notes") or {}).get("file", "")
+        txt = open(nf, encoding="utf-8-sig").read() if nf and os.path.exists(nf) else ""
+        main = open(p("nt.ar.srt"), encoding="utf-8-sig").read()
+        ok = ("translator_notes" not in plain and nf.endswith("nt.notes.ar.srt") and "{\\an8}" in txt
+              and "ألترون" in txt and "00:00:01,000" in txt and "ألترون" not in main)
+        return ok, f"no notes file without notes.txt; notes -> {os.path.basename(nf)}, main file untouched={'ألترون' not in main}"
+    check("translator notes: separate top file", t_notes)
+
+    def t_fandom():
+        import metadata_fetcher as mf
+        pages = {"Natasha Romanoff": {"title": "Natasha Romanoff", "categories": [{"title": "Category:Females"}, {"title": "Category:Avengers"}]},
+                 "Tony Stark": {"title": "Tony Stark", "categories": [{"title": "Category:Male characters"}]},
+                 "Happy Hogan": {"title": "Happy Hogan", "categories": [{"title": "Category:Drivers"}]}}
+        q3 = "'" * 3
+
+        def fake(wiki, params, timeout=12):
+            if wiki != "marvelcinematicuniverse":
+                return {"query": {"pages": [{"title": t, "missing": True} for t in params.get("titles", "").split("|")]}}
+            if params["action"] == "parse":
+                return {"parse": {"wikitext": "{{Infobox|gender = Male}} " + q3 + "Harold Hogan" + q3 + " is a driver."}}
+            titles = params["titles"].split("|")
+            red = [{"from": "Tony", "to": "Tony Stark"}] if "Tony" in titles else []
+            got = [pages.get(t, {"title": t, "missing": True}) for t in titles if t != "Tony"]
+            return {"query": {"redirects": red, "pages": got}}
+        old = mf.fandom_api
+        mf.fandom_api = fake
+        try:
+            res = {"characters": [{"name": "Natasha Romanoff / Black Widow", "gender": "UNKNOWN"},
+                                  {"character": "Tony Stark", "actor": "x", "gender": "UNKNOWN"},
+                                  {"name": "Happy Hogan", "gender": "UNKNOWN"},
+                                  {"name": "Nurse Joy", "gender": "UNKNOWN"},
+                                  {"name": "Tony", "gender": "UNKNOWN"},
+                                  {"name": "Pepper Potts", "gender": "FEMININE"}]}
+            n, wiki = mf.fill_from_fandom(res, "Marvel Cinematic Universe")
+            g = {c.get("name") or c.get("character"): c["gender"] for c in res["characters"]}
+            ok = (n == 4 and wiki == "marvelcinematicuniverse" and g["Tony Stark"] == "MASCULINE" and g["Tony"] == "MASCULINE"
+                  and g["Natasha Romanoff / Black Widow"] == "FEMININE" and g["Happy Hogan"] == "MASCULINE"
+                  and g["Nurse Joy"] == "UNKNOWN" and g["Pepper Potts"] == "FEMININE")
+            # an unrelated wiki of the same name (no pages for this cast) is not used
+            res2 = {"characters": [{"name": "Tom Townsend", "gender": "UNKNOWN"}, {"name": "Audrey Rouget", "gender": "UNKNOWN"}]}
+            n2, w2 = mf.fill_from_fandom(res2, "Metropolitan")
+            ok = ok and n2 == 0 and w2 is None
+        finally:
+            mf.fandom_api = old
+        return ok, f"filled {n} from {wiki}: {g}; unrelated wiki used={w2}"
+    check("cast genders from Fandom (offline fixture)", t_fandom)
 
     # 6x) gender / number / grammar false alarms and misses found in review (2026-12)
     def t_gender_review_fixes():

@@ -95,6 +95,119 @@ def gender_from_text(text):
     return None
 
 
+# ---------------------------------------------------------------- Fandom (any work with a wiki)
+# Fandom wikis tag character pages with categories such as «Females» / «Male characters», and their
+# infoboxes carry «gender = Female». They cover western films and series too, where TMDB gives only
+# the actor's gender and leaves small or animated roles unknown. Only UNKNOWN genders are filled.
+FANDOM_F_CAT = re.compile(r"\b(?:females?|women|girls|heroines|mothers|daughters|sisters|wives|queens|"
+                          r"princesses|actresses|female characters?)\b", re.I)
+FANDOM_M_CAT = re.compile(r"\b(?:males?|men|boys|heroes|fathers|sons|brothers|husbands|kings|princes|"
+                          r"actors|male characters?)\b", re.I)
+FANDOM_INFOBOX = re.compile(r"\|\s*(?:gender|sex)\s*=\s*\[*\s*(female|woman|male|man)\b", re.I)
+
+
+def fandom_api(wiki, params, timeout=12):
+    """One call to <wiki>.fandom.com/api.php (MediaWiki). Self-tests replace this function."""
+    q = urllib.parse.urlencode({**params, "format": "json", "formatversion": "2"})
+    req = urllib.request.Request(f"https://{wiki}.fandom.com/api.php?{q}",
+                                 headers={"User-Agent": "AMS-localization/1.0", "Accept": "application/json"})
+    with urllib.request.urlopen(req, timeout=timeout) as resp:
+        return json.loads(resp.read().decode("utf-8"))
+
+
+def fandom_candidates(title):
+    """Wiki names to try for a title: «The Lincoln Lawyer» -> lincolnlawyer, thelincolnlawyer, lincoln-lawyer."""
+    t = re.sub(r"\(\d{4}\)|[:\-–].*$", "", title or "").strip().lower()
+    words = re.findall(r"[a-z0-9]+", t)
+    core = [w for w in words if w not in ("the", "a", "an")] or words
+    out = ["".join(core), "".join(words), "-".join(core), core[0] if core else ""]
+    return [c for c in dict.fromkeys(out) if len(c) >= 3]
+
+
+def _fandom_name(c):
+    """A cast entry's name: «name» (AniList / MAL) or «character» (TMDB); «Natasha Romanoff / Black Widow»."""
+    n = c.get("name") or c.get("character") if isinstance(c, dict) else c
+    return re.split(r"\s*/\s*|\s*\(", n or "")[0].strip()
+
+
+def fandom_pages(wiki, names):
+    """{asked name: page dict with categories} for the names that have a page. Redirects followed;
+    several names may lead to one page («Milhouse» and «Milhouse Van Houten»): each gets it."""
+    found = {}
+    for i in range(0, len(names), 50):
+        chunk = names[i:i + 50]
+        d = fandom_api(wiki, {"action": "query", "titles": "|".join(chunk), "redirects": "1",
+                              "prop": "categories", "cllimit": "max"})
+        q = d.get("query", {})
+        step = {}
+        for kind in ("normalized", "redirects"):
+            for r in q.get(kind, []):
+                step[r["from"]] = r["to"]
+        by_title = {pg["title"]: pg for pg in q.get("pages", []) if not (pg.get("missing") or pg.get("invalid"))}
+        for name in chunk:
+            t, seen = name, set()
+            while t in step and t not in seen:
+                seen.add(t)
+                t = step[t]
+            if t in by_title:
+                found[name] = by_title[t]
+    return found
+
+
+def fandom_gender(wiki, page):
+    cats = " ".join(c.get("title", "").split(":", 1)[-1] for c in page.get("categories", []))
+    f, m = bool(FANDOM_F_CAT.search(cats)), bool(FANDOM_M_CAT.search(cats))
+    if f != m:
+        return "FEMININE" if f else "MASCULINE"
+    try:  # no gender category: the infobox, else the pronouns of the lead section
+        d = fandom_api(wiki, {"action": "parse", "page": page["title"], "prop": "wikitext", "section": "0"})
+        wt = (d.get("parse") or {}).get("wikitext") or ""
+        wt = wt.get("*", "") if isinstance(wt, dict) else wt
+    except Exception:
+        return None
+    mm = FANDOM_INFOBOX.search(wt)
+    if mm:
+        return "FEMININE" if mm.group(1).lower() in ("female", "woman") else "MASCULINE"
+    return gender_from_text(re.sub(r"\{\{.*?\}\}|\[\[(?:[^|\]]*\|)?([^\]]*)\]\]|'''?", r"\1", wt, flags=re.S))
+
+
+def fill_from_fandom(res, title, wiki=None, max_pages=60, max_parse=30):
+    """Fills UNKNOWN genders from the work's Fandom wiki. Returns (count, wiki or None).
+    A guessed wiki is used only when it has pages for several of the work's characters,
+    so an unrelated wiki of the same name is not used."""
+    chars = res.get("characters") or []
+    unknown = [c for c in chars if (c.get("gender") or "UNKNOWN") == "UNKNOWN" and _fandom_name(c)]
+    if not unknown:
+        return 0, None
+    probe = [_fandom_name(c) for c in chars if _fandom_name(c)][:20]
+    pages, used = {}, None
+    for cand in ([wiki] if wiki else fandom_candidates(title))[:4]:
+        try:
+            hits = fandom_pages(cand, probe)
+        except Exception:
+            continue
+        if wiki or (len(hits) >= 2 and len(hits) >= 0.25 * len(probe)):
+            used = cand
+            pages = fandom_pages(cand, [_fandom_name(c) for c in unknown][:max_pages])
+            break
+    if not used:
+        return 0, None
+    n = parsed = 0
+    for c in unknown:
+        pg = pages.get(_fandom_name(c))
+        if not pg:
+            continue
+        has_cat = bool(pg.get("categories"))
+        if not has_cat and parsed >= max_parse:
+            continue
+        parsed += 0 if has_cat else 1
+        g = fandom_gender(used, pg)
+        if g:
+            c["gender"], c["gender_from"] = g, "fandom"
+            n += 1
+    return n, used
+
+
 def fetch_anilist(title, year=None, media_id=None, max_chars=60):
     cands = []
     if not media_id:
@@ -513,6 +626,9 @@ def main():
     ap.add_argument("--imdb", help="IMDb id (tt0903747): exact TMDB lookup instead of a title search")
     ap.add_argument("--season", type=int, help="TV: with --episode, that episode's cast and guest stars come first")
     ap.add_argument("--episode", type=int)
+    ap.add_argument("--fandom", help="the work's Fandom wiki name (marvelcinematicuniverse for "
+                    "marvelcinematicuniverse.fandom.com); guessed from the title when omitted")
+    ap.add_argument("--no-fandom", action="store_true", help="do not ask Fandom for unknown genders")
     ap.add_argument("--max-chars", type=int, default=60, help="Max characters to fetch (default 60)")
     ap.add_argument("--out", help="Optional output JSON path")
     ap.add_argument("--write-dir", help="Write metadata.json and a draft characters_dossier.json (names and "
@@ -565,6 +681,13 @@ def main():
                 res = fetch_mal(args.title, args.year, None, args.max_chars)
     except Exception as e:
         errors.append(str(e))
+    if res and not args.no_fandom:
+        try:  # Fandom wikis fill genders that TMDB / AniList / MAL left unknown
+            n, wiki = fill_from_fandom(res, args.title, args.fandom)
+            if n:
+                res["genders_from_fandom"], res["fandom_wiki"] = n, wiki
+        except Exception as e:
+            errors.append(f"fandom: {e}")
     if errors and res:
         res["warnings"] = errors
     if not res:

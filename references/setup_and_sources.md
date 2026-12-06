@@ -25,6 +25,12 @@ Open only the section you need. SKILL.md has the everyday workflow.
   on TMDB gets no genders (they are the voice actors'): AniList, MAL or the user fills them.
   Anime: AniList first; a gender it lacks comes from the character's description (never from the voice actor),
   then from MyAnimeList (Jikan, no key) when genders are still unknown or few characters were found.
+  Any work: genders still unknown come from its Fandom wiki (categories «Females»/«Males», infobox
+  `gender =`). The wiki is guessed from the title and used only if it has pages for several of the cast;
+  give it with `--fandom <name>` (`marvelcinematicuniverse` for marvelcinematicuniverse.fandom.com) when the
+  title differs (a film of a franchise). `gender_from: fandom` marks them.
+- Helper subtitles from another release are re-timed onto the source: alass when installed, else the
+  built-in aligner (numpy; offsets, 23.976/24/25 speed, cut scenes).
   Without a title, write both by hand:
   `{"title": "...", "year": 2000, "genres": ["Crime"]}` and
   `{"characters": [{"name": "Carmen", "ar": "كارمن", "gender": "FEMININE", "aliases": []}]}`.

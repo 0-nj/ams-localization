@@ -128,7 +128,7 @@ TRANSLATIONESE = [
     (re.compile(r"انه من المستحيل"), "إنه من المستحيل ← يستحيل"),
 ]
 LATIN_WORD_RE = re.compile(r"[A-Za-z][A-Za-z'\-]{2,}")
-END_NEUTRAL_RE = re.compile(r"[!؟?.,،؛:…\-–—\"»)]$")
+END_NEUTRAL_RE = re.compile(r"[!؟?.,،؛:…\-–—\"»)\]}♪]$")
 LATIN_PUNCT_RE = re.compile(r"[ء-ي٠-٩]\s*[?,;]")
 AR_PREFIXES = ("وب", "ول", "وال", "فال", "بال", "لل", "ال", "و", "ف", "ب", "ل", "ك")
 
