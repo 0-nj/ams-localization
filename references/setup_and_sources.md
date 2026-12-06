@@ -28,7 +28,9 @@ Open only the section you need. SKILL.md has the everyday workflow.
   Any work: genders still unknown come from its Fandom wiki (categories «Females»/«Males», infobox
   `gender =`). The wiki is guessed from the title and used only if it has pages for several of the cast;
   give it with `--fandom <name>` (`marvelcinematicuniverse` for marvelcinematicuniverse.fandom.com) when the
-  title differs (a film of a franchise). `gender_from: fandom` marks them.
+  title differs (a film of a franchise). `gender_from: fandom` marks them. Only whole gender categories
+  count («Females», «Male characters», «Women»…), not words inside other names («People from Queens»).
+  All Fandom calls share a 30 s budget; `--no-fandom` (also on `ams_run.py prepare`) skips Fandom.
 - Helper subtitles from another release are re-timed onto the source: alass when installed, else the
   built-in aligner (numpy; offsets, 23.976/24/25 speed, cut scenes).
   Without a title, write both by hand:

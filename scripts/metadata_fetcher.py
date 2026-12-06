@@ -21,6 +21,7 @@ import json
 import re
 import os
 import sys
+import time
 import urllib.parse
 import urllib.request
 
@@ -99,10 +100,13 @@ def gender_from_text(text):
 # Fandom wikis tag character pages with categories such as «Females» / «Male characters», and their
 # infoboxes carry «gender = Female». They cover western films and series too, where TMDB gives only
 # the actor's gender and leaves small or animated roles unknown. Only UNKNOWN genders are filled.
-FANDOM_F_CAT = re.compile(r"\b(?:females?|women|girls|heroines|mothers|daughters|sisters|wives|queens|"
-                          r"princesses|actresses|female characters?)\b", re.I)
-FANDOM_M_CAT = re.compile(r"\b(?:males?|men|boys|heroes|fathers|sons|brothers|husbands|kings|princes|"
-                          r"actors|male characters?)\b", re.I)
+# Only a WHOLE gender category counts: words inside other names («People from Queens», «The Boys
+# members», «Men in Black agents», «Heroes») say nothing about the character's gender.
+FANDOM_F_CATS = ("Females", "Female", "Female characters", "Female Characters", "Women", "Female individuals")
+FANDOM_M_CATS = ("Males", "Male", "Male characters", "Male Characters", "Men", "Male individuals")
+FANDOM_F_CAT = frozenset(c.lower() for c in FANDOM_F_CATS)
+FANDOM_M_CAT = frozenset(c.lower() for c in FANDOM_M_CATS)
+FANDOM_BUDGET = 30.0  # seconds for all Fandom calls of one run (wiki guesses + pages + parses)
 FANDOM_INFOBOX = re.compile(r"\|\s*(?:gender|sex)\s*=\s*\[*\s*(female|woman|male|man)\b", re.I)
 
 
@@ -113,6 +117,16 @@ def fandom_api(wiki, params, timeout=12):
                                  headers={"User-Agent": "AMS-localization/1.0", "Accept": "application/json"})
     with urllib.request.urlopen(req, timeout=timeout) as resp:
         return json.loads(resp.read().decode("utf-8"))
+
+
+def _fandom_call(wiki, params, deadline=None):
+    """fandom_api within the run's time budget: no call once the budget is spent, and none longer than it."""
+    if deadline is None:
+        return fandom_api(wiki, params)
+    left = deadline - time.monotonic()
+    if left <= 0.5:
+        raise TimeoutError("Fandom time budget spent")
+    return fandom_api(wiki, params, timeout=min(12, left))
 
 
 def fandom_candidates(title):
@@ -130,20 +144,32 @@ def _fandom_name(c):
     return re.split(r"\s*/\s*|\s*\(", n or "")[0].strip()
 
 
-def fandom_pages(wiki, names):
-    """{asked name: page dict with categories} for the names that have a page. Redirects followed;
-    several names may lead to one page («Milhouse» and «Milhouse Van Houten»): each gets it."""
+def fandom_pages(wiki, names, deadline=None):
+    """{asked name: page dict with its gender categories} for the names that have a page. Redirects followed;
+    several names may lead to one page («Milhouse» and «Milhouse Van Houten»): each gets it.
+    Only the gender categories are asked for (clcategories), and «continue» is followed, so a page with
+    hundreds of categories on a big wiki does not push the others' out of the answer."""
     found = {}
+    cats = "|".join("Category:" + c for c in FANDOM_F_CATS + FANDOM_M_CATS)
     for i in range(0, len(names), 50):
         chunk = names[i:i + 50]
-        d = fandom_api(wiki, {"action": "query", "titles": "|".join(chunk), "redirects": "1",
-                              "prop": "categories", "cllimit": "max"})
-        q = d.get("query", {})
-        step = {}
-        for kind in ("normalized", "redirects"):
-            for r in q.get(kind, []):
-                step[r["from"]] = r["to"]
-        by_title = {pg["title"]: pg for pg in q.get("pages", []) if not (pg.get("missing") or pg.get("invalid"))}
+        base = {"action": "query", "titles": "|".join(chunk), "redirects": "1",
+                "prop": "categories", "cllimit": "max", "clcategories": cats}
+        params, step, by_title = base, {}, {}
+        for _ in range(20):
+            d = _fandom_call(wiki, params, deadline)
+            q = d.get("query", {})
+            for kind in ("normalized", "redirects"):
+                for r in q.get(kind, []):
+                    step[r["from"]] = r["to"]
+            for pg in q.get("pages", []):
+                if pg.get("missing") or pg.get("invalid"):
+                    continue
+                have = by_title.setdefault(pg["title"], dict(pg, categories=[]))
+                have["categories"] += pg.get("categories") or []
+            if not d.get("continue"):
+                break
+            params = {**base, **d["continue"]}
         for name in chunk:
             t, seen = name, set()
             while t in step and t not in seen:
@@ -154,13 +180,13 @@ def fandom_pages(wiki, names):
     return found
 
 
-def fandom_gender(wiki, page):
-    cats = " ".join(c.get("title", "").split(":", 1)[-1] for c in page.get("categories", []))
-    f, m = bool(FANDOM_F_CAT.search(cats)), bool(FANDOM_M_CAT.search(cats))
+def fandom_gender(wiki, page, deadline=None):
+    cats = {c.get("title", "").split(":", 1)[-1].strip().lower() for c in page.get("categories", [])}
+    f, m = bool(cats & FANDOM_F_CAT), bool(cats & FANDOM_M_CAT)
     if f != m:
         return "FEMININE" if f else "MASCULINE"
     try:  # no gender category: the infobox, else the pronouns of the lead section
-        d = fandom_api(wiki, {"action": "parse", "page": page["title"], "prop": "wikitext", "section": "0"})
+        d = _fandom_call(wiki, {"action": "parse", "page": page["title"], "prop": "wikitext", "section": "0"}, deadline)
         wt = (d.get("parse") or {}).get("wikitext") or ""
         wt = wt.get("*", "") if isinstance(wt, dict) else wt
     except Exception:
@@ -171,10 +197,12 @@ def fandom_gender(wiki, page):
     return gender_from_text(re.sub(r"\{\{.*?\}\}|\[\[(?:[^|\]]*\|)?([^\]]*)\]\]|'''?", r"\1", wt, flags=re.S))
 
 
-def fill_from_fandom(res, title, wiki=None, max_pages=60, max_parse=30):
+def fill_from_fandom(res, title, wiki=None, max_pages=60, max_parse=30, budget=FANDOM_BUDGET):
     """Fills UNKNOWN genders from the work's Fandom wiki. Returns (count, wiki or None).
     A guessed wiki is used only when it has pages for several of the work's characters,
-    so an unrelated wiki of the same name is not used."""
+    so an unrelated wiki of the same name is not used. All calls share one time budget
+    (seconds): a slow or silent wiki costs at most that, then the genders found so far are kept."""
+    deadline = time.monotonic() + budget
     chars = res.get("characters") or []
     unknown = [c for c in chars if (c.get("gender") or "UNKNOWN") == "UNKNOWN" and _fandom_name(c)]
     if not unknown:
@@ -183,12 +211,17 @@ def fill_from_fandom(res, title, wiki=None, max_pages=60, max_parse=30):
     pages, used = {}, None
     for cand in ([wiki] if wiki else fandom_candidates(title))[:4]:
         try:
-            hits = fandom_pages(cand, probe)
+            hits = fandom_pages(cand, probe, deadline)
         except Exception:
+            if time.monotonic() >= deadline:
+                break
             continue
         if wiki or (len(hits) >= 2 and len(hits) >= 0.25 * len(probe)):
             used = cand
-            pages = fandom_pages(cand, [_fandom_name(c) for c in unknown][:max_pages])
+            try:
+                pages = fandom_pages(cand, [_fandom_name(c) for c in unknown][:max_pages], deadline)
+            except Exception:
+                pages = hits
             break
     if not used:
         return 0, None
@@ -198,10 +231,10 @@ def fill_from_fandom(res, title, wiki=None, max_pages=60, max_parse=30):
         if not pg:
             continue
         has_cat = bool(pg.get("categories"))
-        if not has_cat and parsed >= max_parse:
+        if not has_cat and (parsed >= max_parse or time.monotonic() >= deadline):
             continue
         parsed += 0 if has_cat else 1
-        g = fandom_gender(used, pg)
+        g = fandom_gender(used, pg, deadline)
         if g:
             c["gender"], c["gender_from"] = g, "fandom"
             n += 1

@@ -1121,6 +1121,52 @@ def part_b(cfg, ffmpeg):
     check("shipped ams_config.json is generic", t_config_public,
           "Keep ams_config.json as in ams_config.example.json; put your own paths in a file named by AMS_CONFIG.")
 
+    def t_fandom_review():
+        import time as _t
+        import metadata_fetcher as mf
+        cats = lambda *n: {"title": "X", "categories": [{"title": "Category:" + c} for c in n]}  # noqa: E731
+        cases = {("People from Queens", "Avengers"): None, ("The Boys members", "Supes"): None,
+                 ("Men in Black agents",): None, ("Heroes", "Avengers"): None,
+                 ("Females", "People from Queens"): "FEMININE", ("Male characters", "Heroes"): "MASCULINE"}
+        old = mf.fandom_api
+        sent = []
+
+        def no_parse(wiki, params, timeout=12):
+            sent.append(params)
+            if params["action"] == "parse":
+                return {"parse": {"wikitext": ""}}
+            if "clcontinue" not in params:  # first answer: one page, the rest of its categories later
+                return {"query": {"pages": [{"title": "Peter Parker", "categories": [{"title": "Category:Spider-People"}]}]},
+                        "continue": {"clcontinue": "1|Males", "continue": "||"}}
+            return {"query": {"pages": [{"title": "Peter Parker", "categories": [{"title": "Category:Males"}]},
+                                        {"title": "MJ", "categories": [{"title": "Category:Females"}]}]}}
+        calls = []
+
+        def slow(wiki, params, timeout=12):
+            calls.append(timeout)
+            _t.sleep(0.25)
+            raise OSError("timed out")
+        mf.fandom_api = no_parse
+        try:
+            got = {k: mf.fandom_gender("w", cats(*k)) for k in cases}
+            wrong = {k: g for k, g in got.items() if g != cases[k]}
+            sent.clear()
+            pages = mf.fandom_pages("w", ["Peter Parker", "MJ"])
+            cont = (mf.fandom_gender("w", pages.get("Peter Parker", {})) == "MASCULINE"
+                    and mf.fandom_gender("w", pages.get("MJ", {})) == "FEMININE"
+                    and "Category:Females" in sent[0].get("clcategories", ""))
+            mf.fandom_api = slow
+            t0 = _t.monotonic()
+            res = {"characters": [{"name": f"Person {i}", "gender": "UNKNOWN"} for i in range(30)]}
+            n, w = mf.fill_from_fandom(res, "The Long Show Title", budget=0.6)
+            took = _t.monotonic() - t0
+        finally:
+            mf.fandom_api = old
+        ok = not wrong and cont and n == 0 and w is None and took < 0.9 and all(t <= 0.6 for t in calls)
+        return ok, (f"word-in-name categories wrong: {wrong}; continue followed + clcategories: {cont}; "
+                    f"budget 0.6 s -> {took:.2f} s, {len(calls)} call(s)")
+    check("Fandom: whole gender categories, continue, time budget", t_fandom_review)
+
     # 6x) gender / number / grammar false alarms and misses found in review (2026-12)
     def t_gender_review_fixes():
         from gender_number_checks import AR_2_FEM, ar_plain, has_ar_2_dual, has_ar_2_fem_imp, lost_dual

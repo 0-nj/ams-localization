@@ -400,7 +400,8 @@ def cmd_prepare(a):
     if a.title and not os.path.exists(os.path.join(folder, "metadata.json")):
         args = [a.title, "--write-dir", folder] + (["--year", a.year] if a.year else []) + \
                (["--type", a.type] if a.type else []) + (["--imdb", a.imdb] if a.imdb else []) + \
-               (["--fandom", a.fandom] if getattr(a, "fandom", None) else [])
+               (["--fandom", a.fandom] if getattr(a, "fandom", None) else []) + \
+               (["--no-fandom"] if getattr(a, "no_fandom", False) else [])
         # an episode's own cast and guest stars (TMDB): explicit --season/--episode, else SxxEyy in the file name
         ms, me = (a.season, a.episode) if a.season and a.episode else parse_episode(os.path.basename(a.source), False)
         args += ["--season", ms, "--episode", me] if ms and me else []
@@ -665,6 +666,7 @@ def main():
     pr.add_argument("--style")
     pr.add_argument("--fandom", help="the work's Fandom wiki (marvelcinematicuniverse): unknown cast genders "
                     "come from it; guessed from the title when omitted")
+    pr.add_argument("--no-fandom", action="store_true", help="do not ask Fandom for unknown cast genders")
     pr.add_argument("--carry-from", help="season mode: the previous episode's folder (its names and terms)")
     lf = sub.add_parser("learn-fixes")
     lf.add_argument("model")
