@@ -1207,6 +1207,34 @@ def part_b(cfg, ffmpeg):
         return ok, f"RLM after the end of a mixed note={anchored}; <=60 chars={shortened}; report={summ}"
     check("translator notes: RTL anchoring, 60-char limit, unknown ids shown", t_notes_review)
 
+    def t_resync_cache():
+        import ams_common as ac
+        en1 = [(i * 4.0, i * 4.0 + 3, f"Line number {i} here.") for i in range(40)]
+        en2 = [(20 + i * 5.7 + (i % 3), 20 + i * 5.7 + (i % 3) + 2, f"Line number {i} here.") for i in range(40)]
+        es = [((i * 7.3) % 150 + 500, (i * 7.3) % 150 + 502, f"Línea número {i} aquí, gracias.") for i in range(40)]
+        p1, p2, hp = write(p("rc.en1.srt"), srt(en1)), write(p("rc.en2.srt"), srt(en2)), write(p("rc.es.srt"), srt(es))
+        count = p("rc_calls.txt")
+        tool = write(p("fake_alass_rc.py"), "import sys,re\nR=r'\\d+:\\d+:\\d+,\\d+ --> \\d+:\\d+:\\d+,\\d+'\n"
+                     f"open({count!r},'a').write('x')\n"
+                     "ref=open(sys.argv[1],encoding='utf-8-sig').read()\noth=open(sys.argv[2],encoding='utf-8-sig').read()\n"
+                     "it=iter(re.findall(R,ref))\nopen(sys.argv[3],'w',encoding='utf-8').write(re.sub(R,lambda m: next(it),oth))\n")
+        ac.ALASS_CMD = [sys.executable, tool]
+        try:
+            first, _ = ac.resync_helper(p1, hp, cfg)
+            t0 = os.path.getmtime(first)
+            os.utime(hp, (t0 - 20, t0 - 20))
+            os.utime(first, (t0 - 10, t0 - 10))
+            os.utime(p2, (t0, t0))  # another English release chosen after the helper was re-timed
+            second, note = ac.resync_helper(p2, hp, cfg)
+            fits = ac.align_to([c for c in ac.parse_subtitle(p2, cfg) if c["text"]],
+                               [c for c in ac.parse_subtitle(second, cfg) if c["text"]])[1]["usable"]
+        finally:
+            ac.ALASS_CMD = None
+        runs = len(open(count).read()) if os.path.exists(count) else 0
+        ok = first.endswith(".alass.srt") and second.endswith(".alass.srt") and runs == 2 and fits
+        return ok, f"alass runs={runs} (cache older than the new English is not reused); {note}; fits new English={fits}"
+    check("re-timed helper cache follows the English file", t_resync_cache)
+
     # 6x) gender / number / grammar false alarms and misses found in review (2026-12)
     def t_gender_review_fixes():
         from gender_number_checks import AR_2_FEM, ar_plain, has_ar_2_dual, has_ar_2_fem_imp, lost_dual

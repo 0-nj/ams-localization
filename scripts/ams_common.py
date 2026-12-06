@@ -637,11 +637,17 @@ def resync_helper(primary_path, helper_path, cfg=None, ref=None):
     if base.endswith((".alass", ".aligned")):
         return helper_path, "unaligned"
     notes = []
+    # a cached result counts only when newer than BOTH files: after a switch to another English release
+    # the old one was timed to the old English and is made again
+    newest = max(os.path.getmtime(helper_path), os.path.getmtime(primary_path))
+    fresh = lambda p: os.path.exists(p) and os.path.getmtime(p) >= newest  # noqa: E731
     out = base + ".alass" + (ext if ext.lower() in (".srt", ".ass", ".ssa") else ".srt")
     alass = ALASS_CMD or ([find_tool("alass", cfg)] if find_tool("alass", cfg) else None)
     if alass:
-        if not (os.path.exists(out) and os.path.getmtime(out) >= os.path.getmtime(helper_path)):
+        if not fresh(out):
             try:
+                if os.path.exists(out):  # stale: never read it if alass fails this time
+                    os.remove(out)
                 subprocess.run([*alass, primary_path, helper_path, out], capture_output=True, timeout=300,
                                env=tool_env(cfg))
             except Exception as e:
@@ -655,7 +661,7 @@ def resync_helper(primary_path, helper_path, cfg=None, ref=None):
         notes.append("alass not found")
     # built-in aligner (no external tool)
     out2 = base + ".aligned.srt"
-    if not (os.path.exists(out2) and os.path.getmtime(out2) >= os.path.getmtime(helper_path)):
+    if not fresh(out2):
         try:
             import sub_align
             tup = lambda cs: [(c["start"], c["end"], "\n".join(c.get("lines") or [c["text"]])) for c in cs]
