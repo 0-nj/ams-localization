@@ -1167,6 +1167,46 @@ def part_b(cfg, ffmpeg):
                     f"budget 0.6 s -> {took:.2f} s, {len(calls)} call(s)")
     check("Fandom: whole gender categories, continue, time budget", t_fandom_review)
 
+    def t_out_ext():
+        import contextlib
+        import io
+        import types
+        from ams_run import fix_out_ext
+        got = {}
+        for s, o in (("e.en.vtt", "e.ar.srt"), ("e.en.ass", "e.ar.srt"), ("e.en.srt", "e.ar.vtt"),
+                     ("e.en.ssa", "e.ar.ass"), ("e.en.srt", "e.ar.srt"), ("e.en.ass", "e.ar.ssa")):
+            a = types.SimpleNamespace(source=s, out=o)
+            with contextlib.redirect_stderr(io.StringIO()):
+                fix_out_ext(a)
+            got[f"{s}>{o}"] = a.out
+        want = {"e.en.vtt>e.ar.srt": "e.ar.vtt", "e.en.ass>e.ar.srt": "e.ar.ass", "e.en.srt>e.ar.vtt": "e.ar.srt",
+                "e.en.ssa>e.ar.ass": "e.ar.ass", "e.en.srt>e.ar.srt": "e.ar.srt", "e.en.ass>e.ar.ssa": "e.ar.ssa"}
+        bad = {k: v for k, v in got.items() if want[k] != v}
+        return not bad, f"wrong: {bad}" if bad else f"{len(got)} source/output pairs keep the source's format"
+    check("output extension follows the source format (vtt too)", t_out_ext)
+
+    def t_notes_review():
+        import wire_packer as wp
+        from ams_run import notes_summary
+        src = write(p("nr.en.srt"), srt([(1, 3, "Remember Sokovia?"), (3.5, 5, "Sure.")]))
+        out = p("wnr")
+        wp.pack_file(src, out, 17.0, 3.5, 0.1, None, 150, False, False)
+        write(os.path.join(out, "batches", "batch_001.ar.txt"), "[1] أتذكر سوكوفيا؟\n[2] طبعاً\n")
+        long_note = "ملاحظة طويلة جداً " * 8
+        write(os.path.join(out, "notes.txt"), "1 | سوكوفيا: دمّرها ألترون في Age of Ultron.\n"
+              f"2 | {long_note}\n77 | رقم لا يوجد\n")
+        res = wp.finish(out, p("nr.ar.srt"), False, cfg)
+        tn = res.get("translator_notes") or {}
+        txt = open(tn.get("file", ""), encoding="utf-8-sig").read() if tn.get("file") else ""
+        summ = notes_summary(tn) if tn else {}
+        anchored = "Age of Ultron.‏" in txt and "{\\an8}‏" in txt
+        shortened = all(len(ln.replace("‏", "").replace("{\\an8}", "")) <= wp.NOTE_MAX_CHARS
+                        for ln in txt.splitlines() if ln.startswith("{")) and "…" in txt
+        ok = anchored and shortened and summ.get("unknown_ids") == [77] and summ.get("shortened_ids") == [2] \
+            and wp.NOTE_MAX_CHARS == 60
+        return ok, f"RLM after the end of a mixed note={anchored}; <=60 chars={shortened}; report={summ}"
+    check("translator notes: RTL anchoring, 60-char limit, unknown ids shown", t_notes_review)
+
     # 6x) gender / number / grammar false alarms and misses found in review (2026-12)
     def t_gender_review_fixes():
         from gender_number_checks import AR_2_FEM, ar_plain, has_ar_2_dual, has_ar_2_fem_imp, lost_dual

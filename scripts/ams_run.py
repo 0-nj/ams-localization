@@ -171,6 +171,16 @@ def ling_rows(review_csv, limit=40):
     return rows[:limit]
 
 
+def notes_summary(tn):
+    """Translator's notes for the report: the file and count, plus the notes.txt ids that match no line
+    (a typo in the id: that note is not in the file) and the ids of notes cut to the length limit."""
+    out = {"file": tn.get("file"), "count": tn.get("notes")}
+    for k in ("unknown_ids", "shortened_ids"):
+        if tn.get(k):
+            out[k] = tn[k]
+    return out
+
+
 def cmd_check(a):
     folder = os.path.dirname(os.path.abspath(a.out))
     code, fin, raw = run("wire_packer.py", "finish", a.work, a.out)
@@ -181,8 +191,7 @@ def cmd_check(a):
                          ensure_ascii=False, indent=1))
         return 2
     review, res = qa(a.out, a, "review.csv")
-    out = {"written": a.out, **({"translator_notes": {"file": fin["translator_notes"].get("file"),
-                                                       "count": fin["translator_notes"].get("notes")}}
+    out = {"written": a.out, **({"translator_notes": notes_summary(fin["translator_notes"])}
                                  if (fin or {}).get("translator_notes") else {}),
            "auto_line_breaks": fin.get("auto_wrapped"),
            "qa_flags": res.get("flagged_count"), "by_type": short_stats(res)}
@@ -234,14 +243,15 @@ def strip_gender_marks(path):
 
 def fix_out_ext(a):
     """The Arabic file is written in the SOURCE's format. «x.ar.srt» for an .ass source gave an ASS file
-    named .srt that players cannot read (field test, Kusuriya E09): keep the name, fix the extension."""
+    named .srt that players cannot read (field test, Kusuriya E09), and a .vtt source gave VTT text
+    named .srt: keep the name, fix the extension (.ssa and .ass are one format, written as .ass)."""
     out, src = getattr(a, "out", None), getattr(a, "source", None)
     if not out or not src:
         return
     s_ext, o_base = os.path.splitext(src)[1].lower(), os.path.splitext(out)
-    if s_ext in (".ass", ".ssa", ".srt", ".vtt") and o_base[1].lower() in (".ass", ".ssa", ".srt", ".vtt") \
-            and (o_base[1].lower() in (".ass", ".ssa")) != (s_ext in (".ass", ".ssa")):
-        a.out = o_base[0] + (".ass" if s_ext in (".ass", ".ssa") else s_ext)
+    fmt = {".ass": ".ass", ".ssa": ".ass", ".srt": ".srt", ".vtt": ".vtt"}
+    if s_ext in fmt and o_base[1].lower() in fmt and fmt[o_base[1].lower()] != fmt[s_ext]:
+        a.out = o_base[0] + fmt[s_ext]
         print(f"note: output written as {os.path.basename(a.out)} (same format as the source)", file=sys.stderr)
 
 
@@ -284,7 +294,7 @@ def cmd_apply(a):
         out["patch"] = {k: v for k, v in pat.items() if k != "finish"}
         tn = pat.get("finish", {}).get("translator_notes")
         if tn:
-            out["translator_notes"] = {"file": tn.get("file"), "count": tn.get("notes")}
+            out["translator_notes"] = notes_summary(tn)
         if not pat.get("finish", {}).get("written"):
             out["finish_error"] = pat.get("finish")
             print(json.dumps(out, ensure_ascii=False, indent=1))

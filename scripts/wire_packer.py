@@ -766,7 +766,7 @@ def finish(out_dir, out_sub_path, force=False, cfg=None):
     cfg = style_overrides(state, cfg or load_config())
     res = unpack_file(merged, os.path.join(out_dir, state["wire_map"]), out_sub_path, force, cfg)
     if res.get("written"):
-        notes = write_notes(out_dir, os.path.join(out_dir, state["wire_map"]), out_sub_path)
+        notes = write_notes(out_dir, os.path.join(out_dir, state["wire_map"]), out_sub_path, cfg)
         if notes:
             res["translator_notes"] = notes
     return res
@@ -777,19 +777,33 @@ def finish(out_dir, out_sub_path, force=False, cfg=None):
 # They go to a SEPARATE subtitle file shown at the top of the screen ({\an8}) with the line's
 # timing, so the viewer can switch them on or off; the translation itself stays clean.
 NOTE_LINE_RE = re.compile(r"^\s*\[?(\d+)\]?\s*[|:]\s*(.+?)\s*$")
-NOTE_MAX_CHARS = 90
+# 60 visible characters = two lines at max_cpl 40, the limit SKILL.md gives the model. A longer note is cut
+# at a word and ends with «…»; its ids come back as «shortened_ids» so the model can rewrite it.
+NOTE_MAX_CHARS = 60
 
 
-def write_notes(out_dir, map_path, out_sub_path):
+def short_note(text, limit=NOTE_MAX_CHARS):
+    if len(text) <= limit:
+        return text, False
+    cut = text[:limit - 1]
+    cut = cut[:cut.rfind(" ")] if " " in cut[limit // 2:] else cut
+    return cut.rstrip(" ،,.:؛") + "…", True
+
+
+def write_notes(out_dir, map_path, out_sub_path, cfg=None):
     files = [os.path.join(out_dir, "notes.txt")] + sorted(
         glob.glob(os.path.join(out_dir, "batches", "*.notes.txt")) + glob.glob(os.path.join(out_dir, "batches", "notes.txt")))
-    notes = {}
+    notes, shortened = {}, set()
     for fp in files:
         if os.path.exists(fp):
             for line in read_text(fp).splitlines():
                 m = NOTE_LINE_RE.match(line)
                 if m:
-                    notes[int(m.group(1))] = m.group(2)[:NOTE_MAX_CHARS]
+                    wid = int(m.group(1))
+                    notes[wid], cut = short_note(m.group(2))
+                    shortened.discard(wid)
+                    if cut:
+                        shortened.add(wid)
     if not notes:
         return None
     cues = json.load(open(map_path, "r", encoding="utf-8"))["cues"]
@@ -806,10 +820,17 @@ def write_notes(out_dir, map_path, out_sub_path):
     base = re.sub(r"\.ar$", "", base)
     path = base + ".notes.ar.srt"
     rows = sorted((t, wid) for wid, t in at.items())
+    dash_pos = (cfg or load_config()).get("dialogue_dash_position", "end")
     with open(path, "w", encoding="utf-8-sig") as f:
         for i, ((s, e), wid) in enumerate(rows, 1):
-            f.write(f"{i}\n{ts(s)} --> {ts(e)}\n{{\\an8}}\u200f{notes[wid]}\n\n")
-    return {"file": path, "notes": len(rows), "unknown_ids": sorted(set(notes) - set(at))[:10]}
+            # the same RTL anchoring as the translation: mixed Arabic/English notes («… في Age of Ultron.»)
+            # keep their end punctuation on the left
+            note = anchor_rtl_common(notes[wid], dash_pos)
+            f.write(f"{i}\n{ts(s)} --> {ts(e)}\n{{\\an8}}{note if note.startswith(chr(0x200F)) else chr(0x200F) + note}\n\n")
+    res = {"file": path, "notes": len(rows), "unknown_ids": sorted(set(notes) - set(at))[:10]}
+    if shortened:
+        res["shortened_ids"] = sorted(shortened)[:10]
+    return res
 
 
 # ---------------------------------------------------------------- unpack
