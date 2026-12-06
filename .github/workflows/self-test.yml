@@ -1,0 +1,42 @@
+name: self-test
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  self-test:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        numpy: [with, without]
+    name: ${{ matrix.os }} / numpy ${{ matrix.numpy }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      # self_test.py reports FAIL when ffmpeg (with libass) or ffprobe is missing
+      - name: Install ffmpeg (Linux)
+        if: runner.os == 'Linux'
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends ffmpeg
+
+      - name: Install ffmpeg (Windows)
+        if: runner.os == 'Windows'
+        run: choco install ffmpeg -y --no-progress
+
+      # the built-in subtitle aligner (scripts/sub_align.py) is tested only when numpy is installed
+      - name: Install numpy
+        if: matrix.numpy == 'with'
+        run: python -m pip install numpy
+
+      - name: Self-test
+        run: python scripts/self_test.py

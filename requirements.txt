@@ -1,4 +1,9 @@
 # Core AMS Localization scripts require Python 3.8+ standard library only (no pip packages required).
 #
+# Optional: the built-in subtitle aligner (scripts/sub_align.py) re-times a helper subtitle whose
+# timing does not match the English one, without alass. Without numpy, alass is used when installed,
+# otherwise the helper is kept as it is.
+# numpy
+#
 # Optional tools (install only if you need audio/video syncing):
 # ffsubsync
